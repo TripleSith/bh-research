@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script src="portal.js" defer></script><script src="barra.js" data-root="" data-id="v03" defer></script><link href="ajustes.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BH Research · Agujeros negros de colores</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090f19;--panel:#101a29;--muted:#9bacc1;--line:#243146;--white:#f1f5ff;--a:#74ead0;--gold:#ffc083;--deep:#0b1220}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.44 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1520px;width:94%;margin:auto}header{border-bottom:1px solid var(--line);background:#0c1421}
+.mast,.brand,.actions,.title,.line,.topbar,.time,.captions,.preset{display:flex;align-items:center;gap:10px}
+.mast,.title,.line,.topbar,.captions{justify-content:space-between}.mast{height:67px}.brand{font-size:20px;letter-spacing:-.6px;font-weight:650}.brand span{letter-spacing:.3px;padding:2px 7px;border:1px solid #345350;border-radius:6px;color:var(--a);font-size:12px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a)}button,select{border:1px solid #334158;border-radius:8px;background:#141f30;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:500}
+button:hover,select:hover{border-color:var(--a);background:#1a2c3c}button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.primary{background:var(--a);border-color:transparent;color:#082f2e;font-weight:650}.primary:hover{background:#adffeb}
+.title{margin:22px 0 21px}h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:clamp(26px,2.25vw,36px);letter-spacing:-1px;line-height:1.2}h2{font-size:18px;font-weight:600;letter-spacing:-.35px}h3{font-weight:600;font-size:15px}
+.title p,.preset,.detail p,footer{color:var(--muted);font-size:14px;margin-top:5px}.preset select{min-width:212px;padding:10px 15px;color:var(--white)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,29vw,417px);gap:18px;align-items:start}
+.panel,.frame,.metrics{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.panel{padding:19px 21px}.screen{display:grid;gap:14px;min-width:0}
+.stage{height:clamp(300px,25vw,404px);position:relative;background:#050917}
+canvas{display:block;width:100%;height:100%}
+.topbar,.captions{position:absolute;left:0;right:0;padding:14px 20px;pointer-events:none}
+.topbar{top:0;background:linear-gradient(#070e1c88,transparent)}.captions{bottom:0;background:linear-gradient(transparent,#060a14de);padding-top:22px}
+.captions strong{font-weight:600;display:block}.captions div:last-child{text-align:right}.captions small{font-size:13px;color:#c0cce0}.captions .center{text-align:center;flex:1}
+.topbar .switch{pointer-events:auto}#live{font:600 11px/1.2 'Segoe UI',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--a)}
+#live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 8px 1px 0;background:var(--a);box-shadow:0 0 12px #4cd9bb}
+.switch{display:flex;align-items:center;gap:2px;background:#080f1ddd;border:1px solid var(--line);border-radius:10px;padding:3px}
+.switch button{flex:1;white-space:nowrap;background:transparent;border:1px solid transparent;color:#adbed5;padding:5px 10px;font-size:13px;border-radius:7px}
+.switch button[aria-pressed=true]{background:#203748;color:var(--a);border-color:#31505d;font-weight:600}.switch button:hover{color:white}
+.time{padding:11px 18px;gap:14px;border-top:1px solid var(--line)}.time button,.time select{font-size:13px;padding:5px 9px}
+.time .play{width:36px;height:36px;border-radius:50%;flex:none;font-size:16px;padding:0}.stamped{white-space:nowrap;min-width:74px;font-size:14px;color:var(--muted)}.stamped b{color:var(--white)}
+input[type=range]{appearance:none;height:5px;background:linear-gradient(to right,var(--a) var(--progress,0%),#2d3c51 var(--progress,0%));border-radius:5px;width:100%;margin:10px 0;cursor:pointer;min-width:40px;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#d7fff4;box-shadow:0 0 0 3px #5fe8c92a;border-radius:100%}
+input[type=range]::-moz-range-thumb{border:none;width:15px;height:15px;background:#d7fff4;border-radius:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0}.metrics div{padding:0 17px;border-right:1px solid var(--line)}.metrics div:last-child{border:none}
+.metrics span,.metrics small{display:block;font-size:13px;color:var(--muted)}.metrics b{display:block;font-size:clamp(21px,1.8vw,29px);line-height:1.5;font-weight:600;letter-spacing:-.7px}.metrics em{font-size:14px;font-style:normal;font-weight:400;letter-spacing:0;color:#c1ccda}.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;margin:0 8px 1px 0}
+.controls{position:sticky;top:10px}.link{border:none;background:none;color:var(--a);padding:3px;font-size:13px}.controls .switch{margin:16px 0 4px}.controls .switch button{padding:7px 4px}
+.field{padding:13px 0 10px;border-bottom:1px solid var(--line)}.field .line{gap:4px}.field label{font-size:14px;font-weight:500}.field .number{display:flex;align-items:center;color:#b6c4d8;font-size:12px;gap:7px}
+input[type=number]{background:var(--deep);color:var(--white);border:1px solid #2c3b51;border-radius:6px;padding:4px 6px;text-align:right;width:87px;font-size:14px;-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{appearance:none}
+.field input[type=range]{margin-top:17px;margin-bottom:8px}.bounds{display:flex;justify-content:space-between;color:#93a6bf;font:12px/1.2 'Segoe UI',sans-serif}
+.controlFooter{margin-top:15px;color:#b1bfd2;font-size:13px;line-height:1.6}.controlFooter b{font-weight:600;color:var(--a)}.controlFooter p+p{margin-top:6px}
+.curves{padding:14px 18px}.legend,.foot{font-size:12px;color:#adbed5}.legend{margin:6px 0 0}.legend span{white-space:nowrap;margin-right:18px}.legend span:before{content:"";display:inline-block;width:16px;height:3px;margin:0 6px 3px 0;background:var(--s);border-radius:4px}
+#curve{height:clamp(145px,12vw,230px);cursor:crosshair;touch-action:pan-y}
+.detail{margin-top:18px}#readout{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+#readout h3{color:var(--a);margin-bottom:6px}#readout .line{font-size:13px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #213044;color:#b4c2d4}
+#readout b{text-align:right;color:var(--white);font-weight:500}#readout small{display:block;color:var(--gold);font-size:12px}
+footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1px solid #405671;border-radius:15px;width:min(94%,660px);padding:24px}dialog::backdrop{background:#040810cb}dialog p{margin-top:16px;color:#c1d2e6}dialog b{color:var(--white)}
+#invalid{position:absolute;inset:0;background:#0c1425f7;padding:12% 8%;color:#ffd6a9}#invalid button{margin:10px 5px 0 0}
+#message{padding:10px;margin:0 0 10px;background:#34281d;color:var(--gold);border-radius:8px}
+@media(max-width:1080px){.wrap{width:96%}.work{gap:12px;grid-template-columns:minmax(0,1fr) 320px}.controls{padding:14px}.metrics div{padding:0 10px}.metrics small{font-size:11px}.switch button{padding:5px 6px}.field label{font-size:13px}.field .number{gap:4px}.field input[type=number]{width:75px}.curves{padding:12px}.title p{font-size:13px}}
+@media(max-width:875px){.wrap{width:94%}.work{display:flex;flex-direction:column}.screen{display:contents}.work>*:not(.screen),.frame,.metrics,.curves{width:100%}.controls{position:static;order:2}.curves{order:3}.stage{height:clamp(258px,48vw,350px)}#fields{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.title{align-items:start;flex-direction:column;margin:14px 0}.title p{display:none}.preset{width:100%;justify-content:space-between}.mast{height:auto;padding:10px 0;flex-wrap:wrap}.mast button{padding:6px 8px;font-size:13px}#readout{grid-template-columns:1fr}.metrics small{font-size:12px}}
+@media(max-width:590px){.brand{font-size:17px}.brand svg{width:30px;height:30px}.brand span{font-size:11px}.actions{width:100%;gap:6px;justify-content:space-between}.actions button{flex:auto}.title{gap:4px}.preset select{padding:7px}.metrics{grid-template-columns:1fr 1fr;gap:9px 0}.metrics b{font-size:20px;line-height:1.3}.metrics span,.metrics small{font-size:12px}.metrics div{padding-left:14px}.metrics div:nth-child(2){border:none}.captions,.topbar{padding:9px 10px}.captions strong{font-size:13px}.captions small{font-size:11px}#live{font-size:9px;letter-spacing:.5px}.time{gap:6px;padding:9px}.time button,.time select{padding:4px}.time .play{width:30px;height:30px}.stamped{min-width:65px;font-size:12px}.switch button{font-size:12px}#fields{display:block}.field{padding:8px 0 5px}.curves .line{display:block}.curves h2{margin-bottom:8px}.curves .switch button{padding:6px 2px}.detail{padding:14px}.detail h2{font-size:16px}.detail button{font-size:12px;padding:6px}.stage{height:245px}#invalid{padding:8% 6%;font-size:14px}#readout{gap:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg width="41" height="40" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="#edf6ff" stroke-width="3"/><ellipse cx="21" cy="21" rx="21" ry="5.5" transform="rotate(-32 21 21)" fill="none" stroke="#6ee8ce" stroke-width="2.4"/><circle cx="33" cy="8" r="2" fill="#6ee8ce"/></svg>BH Research <span>v0.3</span></div>
+<div class="actions"><button id="help">Guía</button><button id="load">Abrir JSON</button><input type="file" id="json" accept=".json" hidden>
+<button id="save">Guardar</button><button id="export" class="primary">↓ <span>Curva </span>CSV</button></div>
+</div></header>
+<main class="wrap">
+<div class="title"><div><h1>Agujeros negros de colores</h1><p>Explorá cómo se combinan la luz estelar y la emisión de la acreción.</p></div>
+<label class="preset">Escenario<select id="preset" aria-label="Escenario">
+<option value="binary">Binaria irradiada</option><option value="cold">Sin calentamiento</option><option value="jet">Disco con chorro</option><option value="quiet">Acreción apagada</option><option value="pulse">Pulsación de prueba</option>
+</select></label>
+</div>
+<div id="message" role="status" hidden></div>
+<div class="work">
+<div class="screen">
+<section class="frame" id="frame">
+<div class="stage">
+<canvas id="sky" aria-label="Esquema ilustrativo del sistema binario"></canvas>
+<div class="topbar"><span id="live">Simulación</span><div class="switch" id="view"><button data-view="scene">Sistema</button><button data-view="orbit">Órbita</button><button data-view="point">Luz total</button></div></div>
+<div class="captions" id="captions"></div>
+<div id="invalid" hidden role="alert"></div>
+</div>
+<div class="time">
+<button class="play primary" id="play" aria-label="Reproducir evolución">▶</button><label class="stamped" for="clock">Día <b id="day"></b></label>
+<input id="clock" type="range" min="0" max="10000" value="4000" aria-label="Tiempo">
+<button id="max" title="Ir al máximo de acreción">Pico</button>
+<select id="speed" aria-label="Velocidad de reproducción"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+</section>
+<section class="metrics" id="metrics" aria-label="Mediciones sintéticas"></section>
+<section class="panel curves">
+<div class="line"><h2 id="chartTitle">Evolución</h2><div class="switch" id="plots">
+<button data-plot="color">Color</button><button data-plot="g">Brillo</button><button data-plot="temp">Temp.</button><button data-plot="size">Tamaño</button><button data-plot="sed">Espectro</button></div></div>
+<div class="legend" id="legend"></div>
+<canvas id="curve" aria-label="Curvas de la estrella y del sistema"></canvas>
+<div class="foot" id="chartNote"></div></section>
+</div>
+<aside class="panel controls">
+<div class="line"><h2>Parámetros</h2><button id="reset" class="link">↺ Restablecer</button></div>
+<div class="switch" id="groups"><button data-group="star">Estrella</button><button data-group="bh">Acreción</button><button data-group="orbit">Órbita</button><button data-group="time">Evento</button></div>
+<div id="fields"></div>
+<div class="controlFooter" id="controlNote"></div>
+</aside>
+</div>
+<section class="panel detail">
+<div class="line"><h2>Lecturas físicas</h2><button id="pin">Fijar referencia</button></div>
+<p id="pinNote">Fijá los valores actuales para compararlos mientras movés los controles.</p>
+<div id="readout"></div></section>
+<footer>BH Research · Laboratorio binario 0.3 &nbsp; / &nbsp; Modelo sintético. La imagen representa mecanismos y colores aproximados. <button class="link" id="limits">Supuestos y límites</button></footer>
+</main>
+<dialog id="guide"><div class="line"><h2>Cómo explorar el sistema</h2><button id="close">Cerrar</button></div>
+<p>Arrastrá un control o escribí el valor. Los paneles recalculan el mismo instante. Con <b>▶</b> recorrés todo el evento en 24 segundos a 1×. Podés elegir un día en la curva o ir directo al pico de acreción. El máximo óptico puede ocurrir en otra fase.</p>
+<p><b>Experimento de color.</b> Elegí Binaria irradiada y fijá una referencia. Bajá la irradiación a cero. Compará el aporte estelar, la magnitud g y el color de la estrella con el conjunto. Después variá el chorro en Acreción.</p>
+<p><b>Tamaño.</b> R☉ indica radios solares. En Sistema se exageran las escalas y se orienta la cara caliente hacia el disco. Órbita proyecta las distancias y radios externos a la misma escala, con un marcador para el centro. Luz total muestra el punto sin resolver con una escala de brillo comprimida. El color en pantalla es orientativo. La magnitud y el índice g − r son las salidas cuantitativas.</p>
+<p><b>La estrella.</b> El calentamiento afecta a un hemisferio. La pulsación es una oscilación de radio impuesta a luminosidad propia constante. No presupone una causa gravitatoria. La estimación de marea se informa aparte. No se resuelven atmósferas, evolución estelar, eclipses ni sombras.</p>
+<p><b>La acreción.</b> Se combina disco térmico, corona y un chorro opcional. El horizonte permanece oscuro. El dibujo del disco es ilustrativo. La luz de su entorno puede mezclarse con la estelar. No se modelan la dinámica de un chorro, el transporte relativista ni vientos variables. El perfil de acreción es prescrito, con incertidumbre especial por debajo de 0,01 y por encima de 1 en unidades de Eddington.</p>
+<p><b>Archivos.</b> Guardar descarga un JSON v0.3 con parámetros y tiempo. Abrir JSON recupera ese formato. Curva CSV descarga toda la serie calculada, con punto decimal y unidades en la cabecera. Los cálculos se realizan localmente.</p></dialog>
+<script>const FILTERS={"weights":[[760.0,0.0,7.1393785334317485e-06],[761.0,0.0,0.0007932481503477876],[762.0,0.0,0.025422945678389163],[763.0,0.0,0.063953125935351],[764.0,0.0,0.06996008335091868],[765.0,0.0,0.0704138539220571],[766.0,0.0,0.070791136314518],[767.0,0.0,0.07157671050013847],[768.0,0.0,0.07169550283766517],[769.0,0.0,0.07071393793306768],[770.0,0.0,0.06841499286920268],[771.0,0.0,0.07040170767438308],[772.0,0.0,0.07003536638747829],[773.0,0.0,0.07112066381959506],[774.0,0.0,0.07003539096242963],[775.0,0.0,0.0692511894462281],[776.0,4.626982672447244e-06,0.05633066207647741],[777.0,9.067794622822948e-05,0.00899601899422224],[778.0,0.00922511430097423,8.542775581971982e-05],[779.0,0.05174627510925942,8.96013177064739e-07],[780.0,0.060044551733341195,0.0],[781.0,0.060492615615376374,0.0],[782.0,0.06072919370754023,0.0],[783.0,0.06072973561157166,0.0],[784.0,0.06061891261574662,0.0],[785.0,0.061253477829472464,0.0],[786.0,0.06091298721212547,0.0],[787.0,0.06167899384203867,0.0],[788.0,0.0617312032235485,0.0],[789.0,0.061812448292064684,0.0],[790.0,0.0612956354572364,0.0],[791.0,0.06096343833610522,0.0],[792.0,0.06265615255227387,0.0],[793.0,0.061378055181086195,0.0],[794.0,0.0580399638199139,0.0],[795.0,0.022832738414709647,0.0],[796.0,0.0007582190916075647,0.0],[797.0,0.00015648095866745447,0.0],[798.0,0.00015268252535287092,0.0],[799.0,0.00017057986523434676,0.0],[800.0,0.000200656724695786,0.0],[801.0,0.00023371892704233575,0.0],[802.0,9.086412411416266e-05,0.0]],"normJet":940128863644560.2,"normCorona":2.1216980106990802e+18};
+// Binary subset of BHEF, SI internally. All quantities returned in documented units.
+const Model = (() => {
+ const {PI:pi,cos,sin,sqrt,log,log10,exp,abs,min,max}=Math;
+ const G=6.6743e-11,c=299792458,h=6.62607015e-34,k=1.380649e-23,sigma=5.670374419e-8;
+ const MS=1.98847e30,RS=6.957e8,LS=3.828e26,pc=3.085677581491367e16,D=86400,kev=1.602176634e-16/h;
+ const grids=Array.from({length:1900},(_,i)=>10**(9+14*i/1899));
+ function node(nu,av) {
+   const um=c/nu*1e6,e=nu/kev;
+   const dust=av*(max(um,.001)/.55)**-1.2/(1+(.06/um)**10)*log(10)/2.5;
+   const gas=.24*e**-2.65/(1+(.0136/e)**16);
+   const trans=exp(-min(700,dust+gas));
+   return {nu,x:h*nu/k,y:2*pi*h*nu**3/c**2/sigma*trans,
+    jet:exp(-((nu/3e16)**2))/(1+(nu/1e14)**.8)/FILTERS.normJet*trans,
+    cor:e**(-.8)*exp(-e/100)/(1+(.05/e)**4)/FILTERS.normCorona*trans};
+ }
+ let prev;
+ function optics(av) {
+   if(prev?.av===av)return prev;
+   const nodes=FILTERS.weights.map(([i,g,r])=>({...node(grids[i],av),g,r}));
+   // Tabulate luminosity-normalized Planck integrals. Interpolate only in log T.
+   const table=[new Float64Array(2401),new Float64Array(2401)];
+   for(let i=0;i<=2400;i++){
+     const T=10**(2+i/300);
+     let g=0,r=0;
+     for(const a of nodes){
+       const b=a.y/Math.expm1(a.x/T);
+       g+=b*a.g;r+=b*a.r;
+     }
+     table[0][i]=g/T**4;table[1][i]=r/T**4;
+   }
+   const parts=key=>['g','r'].map(b=>nodes.reduce((z,a)=>z+a[b]*a[key],0));
+   prev={av,table,jet:parts('jet'),cor:parts('cor')};
+   return prev;
+ }
+ function isco(a){
+   const z=1+Math.cbrt(1-a*a)*(Math.cbrt(1+a)+Math.cbrt(1-a)),u=sqrt(3*a*a+z*z);
+   return 3+u-Math.sign(a)*sqrt((3-z)*(3+z+2*u));
+ }
+ function roche(q){
+   const u=Math.cbrt(q);
+   return .49*u*u/(.6*u*u+Math.log1p(u));
+ }
+ const mag=f=>-2.5*log10(f/3.631e-23);
+ const coord=T=>max(0,min(2399.99999,(log10(T)-2)*300));
+ const interp=(v,x)=>v[x|0]+(x-(x|0))*(v[(x|0)+1]-v[x|0]);
+ function create(p){
+   const gm=G*MS*p.M,rg=gm/c**2,q=p.m/p.M,P=p.period*D,inc=p.inc*pi/180;
+   const sep=Math.cbrt(gm*(1+q)*(P/(2*pi))**2),a=sep/RS;
+   const RL1=a*roche(1/q),RL2=a*roche(q),outer=rg*p.outer/RS;
+   const peakR=p.R*(1+p.amp/100),active=p.base+p.peak>0;
+   const factor=max(peakR/RL2,active?outer/RL1:0);
+   if(factor>1) {
+     const value=p.period*factor**1.5;
+     return {invalid:peakR>RL2?'El radio máximo de la estrella supera su lóbulo de Roche ('+RL2.toFixed(3)+' R☉).':'El disco excede el lóbulo del agujero negro ('+RL1.toFixed(3)+' R☉).',
+       minPeriod:value,RL1,RL2};
+   }
+   const ri=isco(p.spin),eta=1-sqrt(1-2/(3*ri)),edd=4*pi*gm*c/.034;
+   const md0=edd/(eta*c*c),dist=4*pi*(pc*p.dist)**2;
+   const K2=2*pi*sep/P*sin(inc)/(1+q),fm=P*K2**3/(2*pi*G*MS);
+   const r0=ri*rg,radii=Array.from({length:144},(_,j)=>r0*1.000001*(p.outer/(ri*1.000001))**(j/143));
+   const weights=[],temperatures=[];
+   let sum=0;
+   for(const [j,r] of radii.entries()){
+     let dr=((radii[j+1]??r)-(radii[j-1]??r))/2;
+     const T4=3*gm*md0/(8*pi*sigma*r**3)*(1-sqrt(r0/r));
+     weights.push(dr*r*T4);sum+=dr*r*T4;
+     temperatures.push(1.7*T4**.25);
+   }
+   for(let j=0;j<144;j++)weights[j]/=sum;
+   const op=optics(p.av),b0=op.table[0],b1=op.table[1];
+   const peakDay=p.day*p.duration/100;
+   const jet=p.jet/100,cor=p.corona/100;
+   const info={a,RL1,RL2,outer,eta,edd,ri,rg_km:rg/1000,K2:K2/1000,fm,peakDay,
+     horizon_km:rg*(1+sqrt(1-p.spin**2))/1000};
+   function state(t) {
+     const phase=(t/p.period+p.phase/360)%1,theta=phase*2*pi;
+     const R=p.R*(1+p.amp/100*sin(2*pi*t/p.pulse)),rr=R*RS;
+     const baseT=p.T*sqrt(p.R/R),star=4*pi*(p.R*RS)**2*sigma*p.T**4;
+     const md=p.base+p.peak*exp(-abs(t-peakDay)/(t<peakDay?p.rise:p.decay));
+     const L=edd*(md<.01?md*md/.01:md<=1?md:1+log(md));
+     const heat=L*(1-jet)*.5*(1-sqrt(1-(R/a)**2))*p.eff/100;
+     const direct=L*(1-jet)-heat;
+     const hot=baseT*(1+2*heat/star)**.25,lit=(1+sin(inc)*cos(theta))/2;
+     const coldL=star*(1-lit),hotL=(star+2*heat)*lit;
+     const diskL=direct*(1-cor)*2*cos(inc),jetL=L*jet,corL=direct*cor;
+     const cool=coord(baseT),warm=coord(hot),mult=md**.25;
+     const sg=coldL*interp(b0,cool)+hotL*interp(b0,warm);
+     const sr=coldL*interp(b1,cool)+hotL*interp(b1,warm);
+     let dg=0,dr=0;
+     if(diskL>0)for(let j=0;j<144;j++){
+       const u=coord(temperatures[j]*mult);
+       dg+=weights[j]*interp(b0,u);dr+=weights[j]*interp(b1,u);
+     }
+     const gL=sg+dg*diskL+corL*op.cor[0]+jetL*op.jet[0];
+     const rL=sr+dr*diskL+corL*op.cor[1]+jetL*op.jet[1];
+     const g=mag(gL/dist),r=mag(rL/dist),fill=R/RL2,tidal=(R/a)**3/q;
+     const mass=md0*D*(p.base*t+p.peak*(p.rise*(exp((min(t,peakDay)-peakDay)/p.rise)-exp(-peakDay/p.rise))
+       -p.decay*Math.expm1(-max(0,t-peakDay)/p.decay)));
+     // Support of the projected circular disk and sphere along the apparent line of centres.
+     const dx=sin(theta),dy=cos(theta)*cos(inc),proj=Math.hypot(dx,dy),gap=a*proj;
+     const hd=diskL>0?outer*Math.hypot(dx,dy*cos(inc))/proj:0;
+     const span=diskL>0?max(2*R,2*hd,gap+R+hd):2*R;
+     const uas=RS/(pc*p.dist)*206264806247;
+     return {t,phase,R,fill,md,inflow:md*md0,mass,star,L,heat,baseT,hot,lit,g,r,color:g-r,
+       gap:gap*uas,extent:span*uas,starWidth:2*R*uas,skyR:span,
+       gs:mag(sg/dist),rs:mag(sr/dist),cs:-2.5*log10(sg/sr),share:sg/gL,jetShare:jetL*op.jet[0]/gL,
+       diskShare:dg*diskL/gL,corShare:corL*op.cor[0]/gL,solar:(star+L)/LS,starSolar:(star+heat)/LS,
+       rv:-K2*sin(theta)/1e3,echo:sep/c*(1+sin(inc)*cos(theta)),
+       tide:fill<.8&&tidal<.05?1.287*tidal*sin(inc)**2:null,
+       coldL,hotL,diskL,jetL,corL,mult};
+   }
+   function spectrum(s){
+     const temps=temperatures.map(v=>max(1,v*s.mult));
+     function planck(a,T){return a.y/Math.expm1(a.x/T)/T**4}
+     function point(nu){
+       const a=node(nu,p.av);
+       let disk=0;
+       if(s.diskL)for(let j=0;j<144;j++)disk+=weights[j]*planck(a,temps[j]);
+       const star=(planck(a,s.baseT)*s.coldL+planck(a,s.hot)*s.hotL)/dist;
+       const total=star+(disk*s.diskL+a.jet*s.jetL+a.cor*s.corL)/dist;
+       return {nu,star,total};
+     }
+     const optical=Array.from({length:121},(_,i)=>{const nm=350+4*i;return {...point(c/(nm*1e-9)),nm}});
+     function integrate(lo,hi){
+       const xs=[lo,...grids.filter(f=>f>lo&&f<hi),hi];
+       let f0=point(lo).total,z=0;
+       for(let j=1;j<xs.length;j++){
+         const f=point(xs[j]).total;z+=.5*(f+f0)*(xs[j]-xs[j-1]);f0=f;
+       }
+       return z;
+     }
+     return {optical,soft:integrate(.3*kev,2*kev),hard:integrate(15*kev,50*kev)};
+   }
+   const N=max(240,Math.ceil(32*p.duration/min(p.period,p.amp?p.pulse:Infinity)));
+   const ts=new Set(Array.from({length:N+1},(_,i)=>p.duration*i/N));
+   for(let j=-40;j<=40;j++){
+     const t=peakDay+j*(j<0?p.rise:p.decay)/10;
+     if(t>=0&&t<=p.duration)ts.add(t);
+   }
+   const rows=[...ts].sort((a,b)=>a-b).filter((v,j,x)=>!j||v-x[j-1]>1e-10).map(state);
+   if(rows.at(-1).mass>MS)return {invalid:'Se agotó la reserva de una masa solar.'};
+   return {info,state,spectrum,rows};
+ }
+ return {create};
+})();
+
+// Local, schematic canvas rendering. Photometry comes only from model.js.
+const Art=(()=>{
+ const {PI:pi,cos,sin,sqrt,abs,min,max,exp,log10}=Math;
+ const tau=2*pi;
+ function context(canvas){
+   const w=canvas.clientWidth,h=canvas.clientHeight,d=min(2,devicePixelRatio||1);
+   if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+     canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+   }
+   const ctx=canvas.getContext('2d');
+   ctx.setTransform(d,0,0,d,0,0);
+   ctx.clearRect(0,0,w,h);
+   return {ctx,w,h};
+ }
+ function random(seed){
+   return ()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+ }
+ function rgb(a,alpha=1){return 'rgba('+a.map(v=>Math.round(min(255,v))).join(',')+','+alpha+')'}
+ function mix(a,b,u){return a.map((v,j)=>v+(b[j]-v)*u)}
+ function palette(x,stops){
+   for(let j=1;j<stops.length;j++)if(x<=stops[j][0]){
+     const [u,a]=stops[j-1],[v,b]=stops[j];return mix(a,b,max(0,(x-u)/(v-u)));
+   }
+   return stops.at(-1)[1];
+ }
+ function temperature(T){return palette(T,[[2000,[255,77,18]],[4400,[255,160,71]],[6000,[255,226,182]],[8500,[245,248,255]],[20000,[148,202,255]],[60000,[116,163,255]]])}
+ function colorIndex(v){return palette(v,[[-.5,[139,184,255]],[.1,[219,236,255]],[.38,[255,248,228]],[.8,[255,207,147]],[1.5,[255,136,67]],[2.4,[246,77,31]]])}
+ function glow(ctx,x,y,r,col,k){
+   if(r<=0)return;
+   const g=ctx.createRadialGradient(x,y,0,x,y,r);
+   g.addColorStop(0,rgb(col,k));g.addColorStop(.35,rgb(col,.52*k));g.addColorStop(.7,rgb(col,.12*k));g.addColorStop(1,rgb(col,0));
+   ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+ }
+ const paint=document.createElement('canvas'),pw=320;
+ paint.width=paint.height=pw;
+ const pen=paint.getContext('2d'),pixels=pen.createImageData(pw,pw);
+ let rnd=random(75);
+ const granules=[];
+ for(let j=0;j<pw*pw;j++){
+   const x=((j%pw)+.5)*2/pw-1,y=((j/pw|0)+.5)*2/pw-1;
+   if(x*x+y*y>=1)continue;
+   const z=sqrt(1-x*x-y*y);
+   const f=sin(24*x+5*sin(y*14))*sin(17*y+sin(13*z))*.035+sin(70*x+4*cos(26*y))*sin(82*y+sin(34*x))*.06;
+   granules.push([j*4,x,z,(.45+.64*sqrt(z))*(1+f+(rnd()-.5)*.15)]);
+ }
+ function star(ctx,x,y,r,s,angle){
+   const night=temperature(s.baseT),day=temperature(s.hot),uz=2*s.lit-1,ux=sqrt(max(0,1-uz*uz));
+   const flux=min(1.12,max(.45,1.04-(s.gs-15)*.044));
+   const fade=.58+.42*(s.baseT/s.hot)**.5;
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+   ctx.globalCompositeOperation='lighter';
+   glow(ctx,-.32*r,0,2.25*r,night,.36*flux);
+   glow(ctx,.42*r,0,2.38*r,day,(.2+.54*s.lit)*flux);
+   const rng=random(17);
+   ctx.strokeStyle=rgb(mix(night,day,s.lit),.095);
+   for(let j=0;j<195;j++){
+     const a=tau*rng(),d=.04+.11*rng();
+     ctx.beginPath();ctx.moveTo(.98*r*cos(a),.98*r*sin(a));
+     ctx.quadraticCurveTo(r*(1+1.6*d)*cos(a+d),r*(1+1.6*d)*sin(a+d),r*.99*cos(a+1.6*d),r*.99*sin(a+1.6*d));ctx.stroke();
+   }
+   ctx.globalCompositeOperation='source-over';
+   const data=pixels.data;
+   for(const [i,u,z,b] of granules){
+     const mu=ux*u+uz*z,lit=max(0,min(1,.5+mu*2.2));
+     const shade=fade+(1-fade)*lit;
+     for(let j=0;j<3;j++)data[i+j]=(night[j]*(1-lit)+day[j]*lit)*b*flux*shade;
+     data[i+3]=255;
+   }
+   pen.putImageData(pixels,0,0);
+   ctx.shadowBlur=14;ctx.shadowColor=rgb(day,.6);
+   ctx.drawImage(paint,-r,-r,2*r,2*r);
+   ctx.restore();
+ }
+ function disk(ctx,x,y,r,s,p,scaleMode){
+   ctx.save();ctx.translate(x,y);
+   const inclination=cos(p.inc*pi/180),ratio=scaleMode?inclination:.17+.44*inclination;
+   const power=s.L?max(.16,min(1,(log10(s.L)-26)/4.4)):0;
+   const hole=scaleMode?3:r*(.166+.005*p.M);
+   if(power){
+     const outer=[98,147,255],inner=[255,197,146];
+     if(!scaleMode)ctx.rotate(-.14);
+     ctx.globalCompositeOperation='lighter';
+     if(s.jetL>0){
+       const plume=min(1,.18+sqrt(p.jet/10))*power;
+       for(const sign of [-1,1]){
+         ctx.save();ctx.scale(1,sign);
+         const len=r*(.45+1.25*sin(p.inc*pi/180));
+         for(let i=1;i<=6;i++){
+           const g=ctx.createLinearGradient(0,0,0,len);
+           g.addColorStop(0,rgb([209,240,255],plume*.45));
+           g.addColorStop(.55,rgb([98,183,255],plume*.14));g.addColorStop(1,rgb(outer,0));
+           ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);
+           const width=.022*r*i;ctx.lineTo(-width,len);ctx.lineTo(width,len);ctx.fill();
+         }
+         ctx.restore();
+       }
+     }
+     glow(ctx,0,0,r*1.22,outer,.25*power);
+     if(s.diskL>0){
+     const rng=random(147);
+     ctx.save();ctx.scale(1,ratio);
+     glow(ctx,0,0,1.4*r,[117,139,255],.48*power);
+     glow(ctx,0,0,.76*r,inner,.6*power);
+     for(let i=0;i<560;i++){
+       const k=.14+.86*rng(),a=tau*rng(),arc=.2+2*rng();
+       const col=palette(k,[[.14,[255,238,187]],[.4,[255,145,82]],[.68,[159,166,255]],[1,[71,102,209]]]);
+       ctx.strokeStyle=rgb(col,(1-k)*(.07+.16*rng())*(.96+.45*cos(a))*power);ctx.lineWidth=max(.4,r*.021*rng());
+       ctx.beginPath();ctx.arc(0,0,r*k,a,a+arc);ctx.stroke();
+     }
+     ctx.restore();
+     if(!scaleMode){
+       for(let j=0;j<35;j++){
+         const k=rng();
+         ctx.strokeStyle=rgb(inner,power*.12*(1-k));ctx.lineWidth=r*.01;
+         ctx.beginPath();ctx.ellipse(0,0,hole*(1.18+k*.54),hole*(1.06+k*.5),0,pi,2*pi);ctx.stroke();
+       }
+     }
+     }
+     ctx.globalCompositeOperation='source-over';
+   }
+   ctx.fillStyle='#010208';ctx.beginPath();ctx.arc(0,0,hole,0,tau);ctx.fill();
+   ctx.lineWidth=scaleMode?1.3:1.7;
+   ctx.strokeStyle=power?rgb([255,207,154],power):'#7e96bc';
+   if(!power)ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+   if(s.diskL&&!scaleMode){
+     ctx.globalCompositeOperation='lighter';
+     ctx.shadowBlur=10;ctx.shadowColor='#ffa458';ctx.strokeStyle=rgb([255,204,147],power);
+     ctx.beginPath();ctx.arc(0,0,hole*1.04,0,tau);ctx.stroke();
+     for(let j=-9;j<=9;j++){
+       ctx.strokeStyle=rgb([255,192,139],power*.35*exp(-j*j/17));
+       ctx.beginPath();ctx.ellipse(0,j*.9,hole*1.95,hole*.72*ratio,0,0,pi);ctx.stroke();
+     }
+   }
+   ctx.restore();
+ }
+ function draw(canvas,p,m,s,view) {
+   const {ctx,w,h}=context(canvas);
+   ctx.fillStyle='#04091a';ctx.fillRect(0,0,w,h);
+   glow(ctx,w*.7,h*.45,w*.52,[51,66,133],.18);
+   const rng=random(33);
+   for(let i=0;i<w*h/365;i++){
+     const x=w*rng(),y=h*rng(),r=rng()**4*1.1+.2;
+     ctx.fillStyle=rgb([198,220,255],rng()*.6+.08);ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+   }
+   if(!s)return;
+   const cy=h*.49;
+   if(view==='point'){
+     const col=colorIndex(s.color),r=h*min(.21,max(.015,.095*10**((16-s.g)/12)));
+     glow(ctx,w/2,cy,r*5.5,col,.22);glow(ctx,w/2,cy,r*2.4,col,.8);
+     glow(ctx,w/2,cy,r,col,1);glow(ctx,w/2,cy,r*.42,[255,255,255],.96);
+   }else if(view==='orbit'){
+     const q=p.m/p.M,ci=cos(p.inc*pi/180),phi=tau*s.phase;
+     const extent=max(m.a/(1+q)+p.R*(1+p.amp/100),m.a*q/(1+q)+(s.L?m.outer:0));
+     const k=min(.45*w/extent,.295*h/(m.a/(1+q)*ci+p.R*(1+p.amp/100)),.3*h/((m.a*q/(1+q)+(s.L?m.outer:0))*ci));
+     const a=k*m.a/(1+q),dx=a*sin(phi),dy=a*ci*cos(phi);
+     ctx.setLineDash([4,5]);ctx.strokeStyle='#657895';
+     for(const r of [a,a*q]){ctx.beginPath();ctx.ellipse(w/2,cy,r,r*ci,0,0,tau);ctx.stroke()}
+     ctx.setLineDash([]);
+     const one=()=>star(ctx,w/2+dx,cy+dy,s.R*k,s,Math.atan2(-dy,-dx));
+     const two=()=>disk(ctx,w/2-q*dx,cy-q*dy,m.outer*k,s,p,true);
+     if(cos(phi)>0){one();two()}else{two();one()}
+     const bar=10**Math.floor(log10(.18*w/k));
+     ctx.strokeStyle='#b4c0d9';ctx.beginPath();ctx.moveTo(18,h-65);ctx.lineTo(18+k*bar,h-65);ctx.stroke();
+     ctx.fillStyle='#bac6dd';ctx.font='12px Segoe UI';ctx.fillText(bar+' R☉',18,h-71);
+   }else{
+     const r=min(h*.245,w*.144)*min(1.11,.79*(s.R/.806)**.46);
+     const d=min(w*.26,h*.59)*min(1.03,.88*(m.outer/1.8)**.25);
+     disk(ctx,w*.705,cy,d,s,p,false);
+     star(ctx,w*.258,cy,r,s,0);
+   }
+ }
+ return {draw,context,rgb,colorIndex};
+})();
+
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x==null?'—':x.toLocaleString('es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sci=(x,d=2)=>x===0?'0':x.toExponential(d).replace('.',',');
+const base={M:8.5,spin:0,m:.6,R:.806,T:4500,period:.68549,phase:0,inc:60,dist:3000,av:.8,
+ base:.0003,peak:.04,eff:50,jet:0,corona:22,outer:100000,amp:0,pulse:.6,rise:.28,decay:.9,day:40,duration:3};
+const presets={binary:{},cold:{eff:0},jet:{jet:3},quiet:{peak:0,base:0},pulse:{peak:0,base:0,amp:12,pulse:.6}};
+const groups={
+ star:[
+  ['T','Temperatura inicial','K',2500,25000,10],
+  ['R','Radio medio','R☉',.1,6,.001,1],
+  ['m','Masa estelar','M☉',.1,20,.01,1],
+  ['eff','Irradiación absorbida','%',0,100,1],
+  ['amp','Pulsación radial','%',0,25,.5],
+  ['pulse','Período del pulso','d',.1,5,.01,1]],
+ bh:[
+  ['M','Masa del agujero','M☉',3,40,.1],
+  ['spin','Espín','a*',-.998,.998,.001],
+  ['base','Acreción de base','ṁ',0,1,.000001,1],
+  ['peak','Aumento al pico','ṁ',0,5,.000001,1],
+  ['outer','Radio del disco','GM/c²',1000,500000,100,1],
+  ['corona','Fracción coronal','%',0,100,1],
+  ['jet','Luz del chorro','%',0,20,.1]],
+ orbit:[
+  ['period','Período orbital','d',.15,30,.00001,1],
+  ['inc','Inclinación','°',0,85,1],
+  ['phase','Fase inicial','°',0,360,1],
+  ['dist','Distancia','pc',10,30000,1,1],
+  ['av','Extinción Aᵥ','mag',0,6,.01]],
+ time:[
+  ['duration','Duración simulada','d',.5,15,.1],
+  ['day','Momento del pico','%',0,100,.5],
+  ['rise','Tiempo de ascenso','d',.02,10,.01,1],
+  ['decay','Tiempo de caída','d',.02,20,.01,1],
+  ['peak','Aumento al pico','ṁ',0,5,.000001,1],
+  ['base','Acreción de base','ṁ',0,1,.000001,1]]
+};
+const schema=Object.fromEntries(Object.values(groups).flat().map(v=>[v[0],v]));
+let p={...base},t=1.2,mode='scene',group='star',plot='color',model,ref=null,current,playing=false,then=0,pending=false;
+let needsModel=true,timer;
+function status(msg){
+ clearTimeout(timer);$('message').textContent=msg;$('message').hidden=false;
+ timer=setTimeout(()=>$('message').hidden=true,5500);
+}
+function toggle(id,key,v){
+ for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset[key]===v));
+}
+function progress(el){
+ el.style.setProperty('--progress',100*(el.value-el.min)/(el.max-el.min)+'%');
+}
+function edit(key,val){
+ const pct=t/p.duration;p[key]=val;t=p.duration*pct;
+ if(!playing)$('message').hidden=true;
+ $('preset').selectedOptions[0].textContent=$('preset').selectedOptions[0].textContent.replace(/ · editado$/,'')+' · editado';
+ schedule(true);
+}
+function controls(){
+ toggle('groups','group',group);
+ $('fields').replaceChildren();
+ for(const [key,name,unit,lo,hi,step,log] of groups[group]){
+   const box=document.createElement('div');box.className='field';
+   const id='n-'+key;
+   box.innerHTML='<div class="line"><label for="'+id+'">'+name+'</label><div class="number"><input type="number" id="'+id+'" min="'+lo+'" max="'+hi+'" step="any" aria-label="'+name+' en '+unit+'">'+unit+'</div></div><input type="range" min="0" max="10000" step="1" id="s-'+key+'" aria-label="'+name+'"><div class="bounds"><span>'+fmt(lo,Number.isInteger(lo)?0:lo===-.998?3:2)+'</span><span>'+fmt(hi,Number.isInteger(hi)?0:hi===.998?3:2)+'</span></div>';
+   $('fields').append(box);
+   const num=$(id),bar=$('s-'+key),offset=lo?0:step*10;
+   const encode=v=>log?Math.log((v+offset)/(lo+offset))/Math.log((hi+offset)/(lo+offset)):(v-lo)/(hi-lo);
+   const decode=u=>log?(lo+offset)*((hi+offset)/(lo+offset))**u-offset:lo+u*(hi-lo);
+   function sync(){
+     bar.value=10000*encode(p[key]);bar.setAttribute('aria-valuetext',p[key]+' '+unit);progress(bar);
+   }
+   num.value=p[key];sync();
+   bar.onkeydown=e=>{
+     const dir={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+     if(!dir)return;
+     e.preventDefault();
+     const v=p[key]+dir*step*(e.shiftKey?10:1);
+     num.value=Number(Math.max(lo,Math.min(hi,v)).toPrecision(9));
+     edit(key,+num.value);sync();
+   };
+   bar.oninput=()=>{
+     const v=Math.round(decode(+bar.value/10000)/step)*step;
+     num.value=Number(Math.max(lo,Math.min(hi,v)).toPrecision(9));
+     edit(key,+num.value);sync();
+   };
+   num.oninput=()=>{
+     if(num.value!==''&&num.validity.valid){edit(key,+num.value);sync()}
+   };
+   num.onblur=()=>{if(num.value===''||!num.validity.valid)status('Valor fuera de rango para '+name+'. Se conserva el último válido.');num.value=p[key]};
+   num.onkeydown=e=>{if(e.key==='Enter')num.blur()};
+ }
+}
+function note(m,s){
+ const notes={
+   star:'La irradiación indica qué fracción de la luz interceptada se vuelve calor. El pulso modifica el radio a luminosidad propia constante.',
+   bh:'ṁ usa la tasa de Eddington con eficiencia del ISCO. El chorro recibe una parte del total y la corona una parte de la emisión directa restante.',
+   orbit:'A 0° el sistema se ve de frente. La fase 0 sitúa a la estrella detrás del agujero. La distancia y el polvo cambian el brillo observado.',
+   time:'La tasa suma una base y un episodio exponencial. El pico se fija como porcentaje del intervalo. Para una tasa constante llevá el aumento a cero.'
+ };
+ const line=group==='star'?'Radio máximo permitido por la órbita: '+fmt(m.RL2,3)+' R☉':group==='orbit'?'Separación: '+fmt(m.a)+' R☉':group==='time'?'Pico de acreción: día '+fmt(m.peakDay,3):'Tasa de pico: '+fmt(p.peak+p.base,5)+' ṁ';
+ $('controlNote').innerHTML='<p><b>'+line+'</b></p><p>'+notes[group]+'</p>'+
+ (s.md>1?'<p>Régimen supercrítico aproximado.</p>':s.md>0&&s.md<.01?'<p>Eficiencia reducida aproximada a baja tasa.</p>':'');
+}
+function chart(s,sp){
+ const {ctx,w,h}=Art.context($('curve'));
+ const sed=plot==='sed';
+ const list=sed?sp.optical:model.rows;
+ const x0=sed?350:0,x1=sed?830:p.duration;
+ const labels={
+   color:['g − r · mag','Más abajo indica un color más azul. La escala horizontal representa días.'],
+   g:['g · mag AB','Menor magnitud significa mayor brillo. Tiempo en días.'],
+   temp:['Temperatura · K','Temperaturas de ambos hemisferios en función del tiempo en días.'],
+   size:['Ancho aparente · µas','En microsegundos de arco sobre el eje entre los centros. El ancho orbital puede variar aunque el radio estelar sea fijo. Tiempo en días.'],
+   sed:['Fν · mJy','Longitud de onda en nm. Continuo observado con extinción, sin líneas espectrales.']
+ };
+ const series={
+   color:[['Sistema',v=>v.color],['Estrella',v=>v.cs]],
+   g:[['Sistema',v=>v.g],['Estrella',v=>v.gs]],
+   temp:[['Cara expuesta',v=>v.hot],['Sin irradiar',v=>v.baseT]],
+   size:[['Estrella + disco',v=>v.extent],['Estrella',v=>v.starWidth]],
+   sed:[['Sistema',v=>v.total*1e29],['Estrella',v=>v.star*1e29]]
+ }[plot];
+ const colors=['#71ead2','#ffba7c'];
+ $('chartTitle').textContent=sed?'Espectro':'Evolución';
+ $('legend').innerHTML=series.map(([name],j)=>'<span style="--s:'+colors[j]+'">'+name+'</span>').join('')+labels[plot][0];
+ $('chartNote').textContent=labels[plot][1];
+ const values=series.flatMap(([,f])=>list.map(f));
+ let a=Math.min(...values),b=Math.max(...values);
+ const margin=Math.max((b-a)*.1,plot==='temp'?10:sed?Math.abs(b)*.01:plot==='size'?.005:.025);
+ a-=margin;b+=margin;
+ if(sed)a=Math.max(0,a);
+ const left=60,right=w-13,top=14,bottom=h-25;
+ const X=u=>left+(right-left)*(u-x0)/(x1-x0);
+ const Y=v=>top+(bottom-top)*(plot==='g'?(v-a):(b-v))/(b-a);
+ ctx.font='12px Segoe UI';ctx.textBaseline='middle';ctx.textAlign='right';
+ for(let j=0;j<=4;j++){
+   const v=a+(b-a)*j/4;
+   ctx.strokeStyle='#253349';ctx.beginPath();ctx.moveTo(left,Y(v));ctx.lineTo(right,Y(v));ctx.stroke();
+   ctx.fillStyle='#a4b4cb';ctx.fillText((Math.abs(v)>9999||b-a<.01)?sci(v,1):fmt(v,b-a>50?0:b-a<.1?3:2),left-7,Y(v));
+ }
+ ctx.textAlign='center';
+ const steps=w<430?4:6;
+ for(let j=0;j<=steps;j++){
+   const v=x0+(x1-x0)*j/steps;
+   ctx.fillText(sed?String(v):fmt(v,Number.isInteger(v)?0:2),Math.min(w-17,X(v)),h-10);
+ }
+ for(const k of [1,0]){
+   const f=series[k][1];
+   ctx.strokeStyle=colors[k];ctx.lineWidth=k===0?2.4:1.8;ctx.setLineDash(k?[5,4]:[]);
+   ctx.beginPath();
+   list.forEach((v,i)=>ctx[i?'lineTo':'moveTo'](X(sed?v.nm:v.t),Y(f(v))));
+   ctx.stroke();ctx.setLineDash([]);
+ }
+ if(!sed){
+   ctx.strokeStyle='#a6bcd4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(t),top);ctx.lineTo(X(t),bottom);ctx.stroke();
+   series.forEach(([,f],j)=>{ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(X(t),Y(f(s)),4,0,Math.PI*2);ctx.fill()});
+ }
+ $('curve').style.cursor=sed?'default':'crosshair';
+}
+function values(m,s,sp){
+ const f=fmt;
+ return {
+ 'Estrella compañera':{
+ 'Radio':f(s.R,4)+' R☉','Diámetro angular':f(s.starWidth,3)+' µas',
+ 'Temperatura sin irradiar':f(s.baseT,0)+' K','Cara caliente':f(s.hot,0)+' K',
+ 'Cara caliente visible':f(100*s.lit,1)+' %','Luminosidad propia':sci(s.star/3.828e26)+' L☉',
+ 'Con calor absorbido':sci(s.starSolar)+' L☉','Potencia absorbida':sci(s.heat)+' W',
+ 'Color g − r':f(s.cs,3),'Magnitud g':f(s.gs,3),'Magnitud r':f(s.rs,3)},
+ 'Órbita y agujero negro':{
+ 'Separación':f(m.a,3)+' R☉','Separación proyectada':f(s.gap,3)+' µas',
+ 'Llenado de Roche':f(100*s.fill,1)+' %','Fase orbital':f(s.phase,4),
+ 'Velocidad radial':f(s.rv,1)+' km/s','Semiamplitud K₂':f(m.K2,1)+' km/s','Función de masa':f(m.fm,3)+' M☉',
+ 'Semiamplitud elipsoidal':s.tide===null?'Fuera de dominio':f(s.tide*100,3)+' %',
+ 'Eco geométrico':f(s.echo,2)+' s','Radio del horizonte':f(m.horizon_km,2)+' km',
+ 'ISCO ecuatorial':f(m.ri*m.rg_km,2)+' km','Radio exterior del disco':s.L?f(m.outer,3)+' R☉':'Sin emisión'},
+ 'Sistema y acreción':{
+ 'Brillo g / r':f(s.g,3)+' / '+f(s.r,3),'Color g − r':f(s.color,3),
+ 'Ancho estrella + disco':f(s.extent,3)+' µas',
+ 'Estrella en g':f(s.share*100,2)+' %','Disco en g':f(s.diskShare*100,2)+' %','Chorro en g':f(s.jetShare*100,2)+' %','Corona en g':sci(s.corShare*100)+' %',
+ 'Potencia de acreción':sci(s.L)+' W','Luminosidad total':sci(s.solar)+' L☉',
+ 'Entrada de masa':sci(s.inflow)+' kg/s','Masa consumida':sci(s.mass)+' kg',
+ '0,3–2 keV':sci(sp.soft)+' W/m²','15–50 keV':sci(sp.hard)+' W/m²'}
+ };
+}
+function show(m,s,sp){
+ $('captions').innerHTML=mode==='scene'?'<div><strong>Estrella</strong><small>'+fmt(s.R,3)+' R☉ · '+fmt(s.baseT,0)+' K de base</small></div><div><strong>Agujero negro'+(s.diskL?' y disco':'')+'</strong><small>'+fmt(p.M,1)+' M☉ · Esquema sin escala</small></div>':
+ '<div class="center"><strong>'+(mode==='point'?'Fuente sin resolver':'Proyección orbital · '+fmt(s.extent,2)+' µas')+'</strong><small>'+(mode==='point'?'Color ilustrativo · Brillo comprimido':'Radios externos a escala · Centro ampliado')+'</small></div>';
+ const items=[
+ ['Color total g − r','<i class="swatch" style="background:'+Art.rgb(Art.colorIndex(s.color))+'"></i>'+fmt(s.color,3),'','Estrella '+fmt(s.cs,3)],
+ ['Brillo en g',fmt(s.g,2),'mag','Estrella '+fmt(s.gs,2)+' mag'],
+ ['Cara expuesta',fmt(s.hot,0),'K','Sin irradiar '+fmt(s.baseT,0)+' K'],
+ ['Aporte estelar',fmt(s.share*100,1),'%','En la banda g']
+ ];
+ $('metrics').innerHTML=items.map(([label,n,u,sub])=>'<div><span>'+label+'</span><b>'+n+' <em>'+u+'</em></b><small>'+sub+'</small></div>').join('');
+ current=values(m,s,sp);
+ $('readout').innerHTML=Object.entries(current).map(([title,rows])=>'<div><h3>'+title+'</h3>'+Object.entries(rows).map(([label,v])=>'<div class="line"><span>'+label+'</span><b>'+v+(ref?'<small>Ref. '+ref[title][label]+'</small>':'')+'</b></div>').join('')+'</div>').join('');
+}
+function halt(){
+ playing=false;$('play').textContent='▶';$('play').setAttribute('aria-label','Reproducir evolución');
+}
+function render(){
+ pending=false;
+ if(needsModel){model=Model.create(p);needsModel=false}
+ const bad=!!model.invalid;
+ for(const id of ['play','clock','max','pin','export','save'])$(id).disabled=bad;
+ $('invalid').hidden=!bad;
+ $('day').textContent=fmt(t,3);$('clock').value=t/p.duration*10000;progress($('clock'));
+ if(bad){
+   halt();$('invalid').textContent=model.invalid;
+   if(model.minPeriod){
+     const fixed=Math.ceil(model.minPeriod*1e5)/1e5;
+     $('invalid').append(' La órbita requiere al menos '+fmt(fixed,5)+' días. ');
+     if(fixed<=30){
+       const fix=document.createElement('button');fix.textContent='Ampliar período';
+       fix.onclick=()=>{edit('period',fixed);controls()};$('invalid').append(fix);
+     }
+   }
+   $('invalid').append(document.createElement('br'));
+   const reset=document.createElement('button');reset.textContent='Restablecer escenario';reset.onclick=()=>loadPreset();$('invalid').append(reset);
+   for(const id of ['metrics','legend','chartNote','readout','captions'])$(id).replaceChildren();
+   $('controlNote').textContent='La configuración está fuera del dominio. Ajustá el radio, el disco o el período.';
+   Art.context($('curve'));Art.context($('sky'));return;
+ }
+ const s=model.state(t),sp=model.spectrum(s);
+ note(model.info,s);show(model.info,s,sp);chart(s,sp);Art.draw($('sky'),p,model.info,s,mode);
+}
+function schedule(rebuild=false){needsModel||=rebuild;if(!pending){pending=true;requestAnimationFrame(render)}}
+function choose(v){
+ mode=v;toggle('view','view',mode);schedule();
+}
+function graph(v){plot=v;toggle('plots','plot',v);schedule()}
+const originalNames=Array.from($('preset').options,o=>o.textContent);
+function loadPreset(){
+ halt();const name=$('preset').value;
+ Array.from($('preset').options).forEach((o,i)=>o.textContent=originalNames[i]);
+ p={...base,...presets[name]};t=p.day*p.duration/100;controls();schedule(true);
+}
+function jump(u){halt();t=Math.max(0,Math.min(1,u))*p.duration;schedule()}
+$('clock').oninput=e=>jump(+e.target.value/10000);
+$('max').onclick=()=>jump(p.day/100);
+$('preset').onchange=loadPreset;$('reset').onclick=loadPreset;
+for(const b of $('view').children)b.onclick=()=>choose(b.dataset.view);
+for(const b of $('plots').children)b.onclick=()=>graph(b.dataset.plot);
+for(const b of $('groups').children)b.onclick=()=>{group=b.dataset.group;controls()};
+function scrub(e){
+ if(plot!=='sed'&&!model.invalid)jump((e.offsetX-60)/($('curve').clientWidth-73));
+}
+$('curve').onpointerdown=e=>{$('curve').setPointerCapture(e.pointerId);scrub(e)};
+$('curve').onpointermove=e=>{if($('curve').hasPointerCapture(e.pointerId))scrub(e)};
+function step(now){
+ if(!playing)return;
+ const dt=Math.min(150,now-then);then=now;
+ t=Math.min(p.duration,t+dt*p.duration/24000*Number($('speed').value));
+ if(t>=p.duration)halt();
+ schedule();
+ if(playing)requestAnimationFrame(step);
+}
+$('play').onclick=()=>{
+ if(playing){halt();return}
+ if(t>=p.duration)t=0;
+ playing=true;then=performance.now();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pausar evolución');requestAnimationFrame(step);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+$('help').onclick=$('limits').onclick=()=>{halt();$('guide').showModal()};
+$('close').onclick=()=>$('guide').close();
+$('pin').onclick=()=>{
+ ref=ref?null:current;
+ $('pin').textContent=ref?'Quitar referencia':'Fijar referencia';
+ $('pinNote').textContent=ref?'Referencia en ámbar · Día '+fmt(t,3)+' · '+$('preset').selectedOptions[0].textContent:'Fijá los valores actuales para compararlos mientras movés los controles.';
+ schedule();
+};
+function download(name,mime,body){
+ const a=document.createElement('a');a.download=name;
+ a.href=URL.createObjectURL(new Blob([body],{type:mime}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('save').onclick=()=>download('BH03.json','application/json',JSON.stringify({version:'0.3',preset:$('preset').value,p,t},null,2));
+$('load').onclick=()=>{halt();$('json').click()};
+$('json').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+   if(file.size>32000)throw Error();
+   const v=JSON.parse(await file.text());
+   if(v.version!=='0.3'||!Object.hasOwn(presets,v.preset)||typeof v.preset!=='string'||Object.keys(v.p).length!==Object.keys(schema).length)throw Error();
+   for(const [key,[,,,lo,hi]] of Object.entries(schema)){
+     if(!Number.isFinite(v.p[key])||v.p[key]<lo||v.p[key]>hi)throw Error();
+   }
+   if(!Number.isFinite(v.t)||v.t<0||v.t>v.p.duration||Model.create(v.p).invalid)throw Error();
+   $('preset').value=v.preset;loadPreset();p=v.p;t=v.t;controls();
+   $('preset').selectedOptions[0].textContent+=' · JSON';schedule(true);
+ }catch{status('El archivo no contiene una configuración válida de BH Research 0.3. Se mantiene el caso actual.')}
+ finally{e.target.value=''}
+};
+$('export').onclick=()=>{
+ const columns={day:'t',phase:'phase',g_AB:'g',r_AB:'r',g_r:'color',star_g_AB:'gs',star_r_AB:'rs',star_g_r:'cs',star_g_fraction:'share',disk_g_fraction:'diskShare',jet_g_fraction:'jetShare',corona_g_fraction:'corShare',Tday_K:'hot',Tbase_K:'baseT',Rstar_Rsun:'R',diameter_uas:'starWidth',extent_uas:'extent',separation_uas:'gap',Lstar_heated_Lsun:'starSolar',Ltotal_Lsun:'solar',Lacc_W:'L',Lheat_W:'heat',inflow_kg_s:'inflow',consumed_kg:'mass',rv_kms:'rv',echo_s:'echo',fill:'fill',tide_amp:'tide'};
+ const params=Object.keys(base);
+ const lines=[[...Object.keys(columns),...params.map(k=>'input_'+k)].join(',')];
+ for(const s of model.rows)lines.push([...Object.values(columns).map(k=>s[k]),...params.map(k=>p[k])].join(','));
+ download('BH03-curva.csv','text/csv',lines.join('\r\n'));
+};
+window.addEventListener('resize',()=>schedule());
+controls();choose(mode);graph(plot);schedule(true);
+</script>
+</body></html>

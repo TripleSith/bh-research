@@ -1,0 +1,5 @@
+#bh-sim,#upload{width:100%;max-width:100%}
+#bh-message{color:#ffcb95}
+@media(max-width:600px){
+ body:has(bh-tools) input[type=file]{min-width:0;max-width:100%}
+}

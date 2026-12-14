@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="portal.js" defer></script><script src="barra.js" data-root="" data-id="guia" defer></script><link href="ajustes.css" rel="stylesheet"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía · BH Research</title><link rel="stylesheet" href="portada.css"></head>
+<body><noscript>Activá JavaScript para utilizar los laboratorios y la ayuda.</noscript><main class="read"><small>BH RESEARCH · GUÍA</small><h1>Tu primera comparación</h1>
+<ol><li>Abrí el <a href="observatorio.html">Observatorio virtual</a>. Elegí Camuflaje óptico. Cambiá una sola condición de observación y anotá si cambia la posibilidad de distinguir las fuentes.</li>
+<li>En <a href="transferencia.html">Transferencia de materia</a>, elegí Lóbulo de Roche · L1, variá la distancia entre la fotosfera y el lóbulo, observá la respuesta del gas y exportá la curva CSV. Conservá los parámetros de la ejecución.</li>
+<li>Volvé al Observatorio. Desplegá <strong>Comparar con fotometría propia</strong>. Elegí el archivo en <strong>Curva de simulación</strong>. Mirá los puntos rosas y la diferencia cuadrática media expresada como raíz (RMS) en cada banda. Al cambiar de página se pierde el estado en memoria.</li></ol>
+<h2>Qué archivos se pueden intercambiar</h2>
+<div class="scroll"><table><thead><tr><th>Origen</th><th>Uso en el Observatorio</th></tr></thead><tbody>
+<tr><td>Fotometría propia</td><td>Primer selector. CSV de cinco columnas, hasta 1 MB y 5.000 pares. El ejemplo descargable es sintético.</td></tr>
+<tr><td>Curvas 0.3 a 0.5 y Observatorio 1.10</td><td>Segundo selector. Conservá la cabecera completa. Se leen day, g_AB y r_AB, hasta 48 MB y 40.000 puntos en la ventana. En la 1.10 se usa solo la serie model. Se dibujan hasta 3.000 puntos, con posible pérdida de picos. El RMS usa todos los pares admitidos.</td></tr>
+<tr><td>Otros CSV científicos</td><td>Revisá unidades, filtros, época y errores antes de convertirlos. Las tablas de parámetros o catálogos requieren un análisis propio.</td></tr>
+<tr><td>Escenarios JSON</td><td>Configuración del motor de origen. Guardá la versión y las unidades junto con el archivo.</td></tr></tbody></table></div>
+<h2>Ejemplo de formato fotométrico</h2>
+<pre>day,g,r,eg,er
+0,16.42,16.10,0.03,0.04
+1.5,16.21,16.05,0.04,0.04</pre>
+<p>Valores ilustrativos. Día relativo entre 0 inclusive y 120 exclusivo, magnitudes AB g y r emparejadas, errores positivos de hasta 10 mag. Coma entre campos, punto decimal. Una magnitud menor implica mayor brillo. Un color g − r menor indica una fuente relativamente más azul.</p>
+<p>Se mantiene una comparación por vez en el navegador. Al cargar un archivo válido se reemplaza la serie anterior. Usá el botón para quitarla antes de empezar otro ensayo. Los archivos se leen localmente.</p>
+<p class="warning">El RMS es una diferencia descriptiva sin ponderar. Comprobá distancia, extinción, época, bandas y estado del sistema. Una superposición visual o un RMS pequeño no determina la naturaleza del compacto. Los puntos importados no intervienen en la decisión simulada.</p>
+<h2>Ayuda y navegación</h2><p>Usá <strong>Ayuda</strong> o F1 dentro de cada página y Esc para cerrar. Con <strong>Módulos</strong> podés cambiar de herramienta. Las referencias externas requieren conexión. Si descargaste un ZIP, extraé la carpeta completa y abrí <code>index.html</code> en un navegador moderno con JavaScript.</p></main>
+
+<footer>BH Research · Demostración sintética · Resultados exploratorios &nbsp; / &nbsp; <a href="guia.html">Guía de uso</a> &nbsp; / &nbsp; <a href="index.html">Inicio</a><br>Dario Giménez · 2026 · <a href="https://github.com/TripleSith/bh-research">Código y licencias</a></footer></body></html>
