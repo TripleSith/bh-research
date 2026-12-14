@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><script src="portal.js?v=2.0" defer></script><script src="barra.js?v=2.0" data-root="" data-id="viento" defer></script><link href="ajustes.css?v=2.0" rel="stylesheet"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BH Research · Fotosferas de viento · Huellas 2.0</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1016;--frame:#262b35;--ink:#f3f5fb;--muted:#9ba5b5;--gold:#ffc083;--success:#7ae2bc;--mono:"Cascadia Mono",Consolas,monospace;--pad:clamp(18px,1.65vw,32px);--gap:clamp(13px,2.15vh,28px);--head:66px}
+body{margin:0;font:14px/1.4 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#080b10}
+header,.brand,.product,.actions,button,h2,h3,.pick,.sectionTitle,.viewtop,.viewfoot,.seg,.tool,.pair,.row,.comparetitle,#transport,.clock,#flag,.toggle,.ctrl label,.tabs{display:flex;align-items:center}
+header{height:var(--head);border-bottom:1px solid var(--frame);padding:0 var(--pad);background:#0c0f15;gap:24px}
+.brand{gap:10px;font-size:21px;letter-spacing:-.85px;font-weight:660;white-space:nowrap}
+.brand svg{color:var(--gold)}
+.product{gap:12px;border-left:1px solid #343841;padding-left:24px;color:#c2c9d6;font-size:15px}
+small,.kicker,.caps{font:11px var(--mono);letter-spacing:1.35px;text-transform:uppercase;color:var(--muted)}
+small{border:1px solid var(--frame);padding:3px 6px;border-radius:5px;letter-spacing:0;text-transform:none}
+.actions{margin-left:auto;gap:16px}
+button,select{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;transition:background .18s,color .18s}
+button{justify-content:center;gap:8px;font-weight:500;padding:8px 11px;border-radius:7px;color:#c3cbd7;white-space:nowrap;font-size:13px}
+button:hover,.pick:hover,select:hover{color:white;background-color:#ffffff0e}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:disabled{cursor:default;opacity:.5}
+svg.ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.icon{padding:7px;color:var(--muted)}
+button[aria-pressed=true]{color:var(--gold)}
+#csv{border:1px solid #404550;color:#edf0f7;padding:9px 15px}
+#mobile,[hidden]{display:none!important}
+main{display:grid;grid-template-columns:clamp(266px,21.4vw,348px) minmax(0,1fr) clamp(287px,22.4vw,370px);min-height:calc(100dvh - var(--head));max-width:2000px;margin:auto}
+aside{background:var(--bg);padding:var(--pad);min-width:0}
+#left{border-right:1px solid var(--frame)}
+#right{border-left:1px solid var(--frame)}
+.sectionTitle,.viewtop,.viewfoot,.pair,.row,.comparetitle{justify-content:space-between}
+.sectionTitle{margin-bottom:var(--gap)}
+h2,h3,p{margin:0}
+h2{font-weight:600;font-size:17px;letter-spacing:-.4px;gap:10px}
+h2 .ic,h3 .ic{color:var(--gold)}
+h3{font-size:14px;font-weight:600;gap:8px}
+.kicker{display:block;margin-bottom:9px}
+.pick,select#speed{border:1px solid #333a46;border-radius:8px;background:#161b24;position:relative}
+.pick>.ic{position:absolute;right:10px;pointer-events:none;color:var(--muted);width:16px}
+.pick select{appearance:none;position:relative;width:100%;min-width:0;padding:12px 24px 12px 38px;border-radius:inherit;font-weight:550;font-size:14px;text-overflow:ellipsis}
+option{background:#1a202b;color:var(--ink)}
+#gem{position:absolute;left:14px;width:13px;height:13px;background:radial-gradient(circle at 40% 35%,white,var(--gem) 55%,#364358);box-shadow:0 0 12px color-mix(in srgb,var(--gem),transparent 50%);border-radius:100%}
+.group,#observer,.rule,#durations{border-top:1px solid var(--frame);margin-top:calc(var(--gap) + 4px);padding-top:var(--gap)}
+.group h3,summary{color:#dfe4f0;gap:8px;font-size:14px;font-weight:600}
+.group h3 .ic,summary .ic{color:var(--muted);width:16px}
+.ctrl{margin-top:var(--gap)}
+.ctrl label{justify-content:space-between;gap:2px;font-size:13px;color:#bdc5d2;flex-wrap:wrap}
+.val{display:flex;align-items:baseline;gap:5px}
+.val input{padding:0;border:0;border-bottom:1px dashed transparent;background:transparent;color:var(--gold);font:13px var(--mono);text-align:right;max-width:114px}
+.val input:hover{border-bottom-color:var(--gold)}
+.val i{font:12px "Segoe UI",sans-serif;color:var(--muted)}
+input[type=range]{appearance:none;background:transparent;border:none;width:100%;display:block;margin:7px 0 0;height:16px;cursor:pointer;accent-color:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--gold) var(--fill),#343a45 var(--fill));border-radius:2px;height:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ffbd7b;box-shadow:0 0 0 2px #11151c;margin-top:-4.5px;transition:box-shadow .16s}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #ffbd7b21}
+summary{display:flex;align-items:center;cursor:pointer}
+summary:after{content:'';width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;margin-left:auto;transform:rotate(45deg);margin-right:7px}
+details[open] summary:after{transform:rotate(225deg)}
+#studio{display:flex;flex-direction:column;min-width:0;background:#0b0f16;align-self:start;position:sticky;top:0;height:calc(100dvh - var(--head));min-height:690px}
+#stage{min-height:345px;flex:1;isolation:isolate;position:relative;background:#04070e;overflow:hidden}
+#stage canvas,#hud,#stage:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage:after{content:'';background:linear-gradient(#03050a63,transparent 20%,transparent 82%,#03060da8);z-index:0}
+#hud{z-index:1;font:12px var(--mono)}
+.viewtop,.viewfoot{position:absolute;left:var(--pad);right:var(--pad);z-index:2}
+.viewtop{top:19px}
+.viewfoot{bottom:16px;color:#adb8ca;font-size:12px;gap:10px}
+#phase{display:flex;gap:9px;align-items:center;color:#dfe6f2}
+#phase:before{content:'';width:6px;height:6px;background:var(--phase,#9dbffa);border-radius:50%;box-shadow:0 0 10px var(--phase,#9dbffa)}
+.seg,.tool{border:1px solid #ffffff24;padding:3px;gap:2px;background:#0d121dce;border-radius:9px;backdrop-filter:blur(8px)}
+.seg button{font-size:12px;padding:6px 11px;color:#a8b3c4}
+.seg button[aria-pressed=true]{background:#293140;color:white;box-shadow:inset 0 0 0 1px #ffffff14}
+.seg .ic,.tool .ic{width:16px;height:16px}
+#empty{position:absolute;inset:50% 0 auto;text-align:center;transform:translateY(-50%);color:#bcc8db;font:12px var(--mono);z-index:1}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:var(--gap) 0;border-block:1px solid var(--frame);background:#10141d}
+#metrics div{padding-left:clamp(13px,1.65vw,32px)}
+#metrics div+div{border-left:1px solid #2e3441}
+#metrics span{font-size:12px;color:#abb4c3;display:block;margin-bottom:5px}
+#metrics b{font-size:clamp(19px,1.65vw,31px);letter-spacing:-.7px;font-weight:550;white-space:nowrap}
+#metrics i{font:14px "Segoe UI",sans-serif;letter-spacing:0;color:#a5adbe}
+#timeline{padding:16px var(--pad);background:#0c1017}
+#timeline .sectionTitle{margin-bottom:7px}
+.variable select{font-size:12px;padding:6px 30px 6px 10px;font-weight:450}
+#graph{height:clamp(115px,15.5vh,210px);position:relative}
+#graph svg,#time{position:absolute;width:100%;height:100%;margin:0;inset:0;overflow:visible}
+#time{opacity:0;touch-action:none;cursor:crosshair}
+#graph:focus-within{outline:1px dashed #9ba5b5}
+#hover{position:absolute;pointer-events:none;background:#101621f7;border:1px solid #404a5d;border-radius:6px;top:1px;padding:6px 10px;font:12px var(--mono);white-space:pre}
+#transport{gap:8px;margin-top:9px}
+#play{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#160f0b}
+#play:hover{background:#ffdfbd}
+#play .ic{width:19px;height:19px}
+.clock{gap:8px;font:13px var(--mono);margin-left:8px}
+.clock span{color:var(--muted)}
+#loop{margin-left:auto}
+select#speed{padding:5px;font:12px var(--mono)}
+.tabs{gap:16px;border-bottom:1px solid var(--frame);margin-bottom:var(--gap)}
+.tabs button{padding:0 2px 10px;border-radius:0;font-size:13px;color:var(--muted);margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--gold)}
+#colorchip{margin-left:auto;width:12px;height:12px;border-radius:50%;box-shadow:0 0 9px #a8bbff3a}
+#spectrum{display:block;width:100%;margin:7px 0}
+.row{font-size:13px;color:#acb5c5;padding:4px 0;gap:5px}
+.row b,#type,.delta code{color:#e1e7f2;font:13px var(--mono);white-space:nowrap}
+#type{font:600 24px "Segoe UI",sans-serif;color:#c5d9ff;letter-spacing:-.5px}
+p{color:var(--muted);font-size:12px;line-height:1.5}
+.comparetitle{margin-bottom:10px}
+.comparetitle p{margin-top:3px}
+.delta code{font-size:12px;width:58px;text-align:right}
+.delta span{width:36px}
+.track{flex:1;background:#262d39;height:5px;position:relative;border-radius:2px}
+.track:after{content:'';position:absolute;top:-3px;height:11px;background:#8e97a6;width:1px;left:50%}
+.track i{position:absolute;height:5px;background:#a9c9ff;border-radius:3px;min-width:1px}
+#notice{border-radius:8px;background:color-mix(in srgb,currentColor 6%,transparent);padding:12px 13px;margin-top:var(--gap);color:var(--gold)}
+#flag{gap:7px;font-size:13px;font-weight:600}
+#flag .ic{width:16px;height:16px}
+#notice p{color:#c3cbd5;margin-top:5px}
+#notice.pass,.row .pass{color:var(--success)}
+.row .fail{color:var(--gold)}
+#durations h3,#physpane h3{margin-bottom:9px}
+#durations .ic{width:16px;height:16px;color:var(--muted)}
+#checks{margin-bottom:21px}
+#physpane .row{padding:10px 0;border-bottom:1px solid #ffffff0d}
+dialog{background:#111721;max-width:min(510px,94vw);color:inherit;padding:24px;border:1px solid #414a57;border-radius:15px}
+dialog::backdrop{background:#030611bb;backdrop-filter:blur(6px)}
+dialog p,.toggle{font-size:14px;color:#c0c8d2;margin:8px 0 16px;line-height:1.6}
+.toggle{gap:8px;cursor:pointer}
+#motion{accent-color:var(--gold)}
+a{color:var(--gold)}
+body.zoom #studio{position:fixed;inset:0;z-index:5;height:100dvh;overflow:auto;min-height:0}
+body.zoom{overflow:hidden}
+@media(min-width:1051px) and (max-height:850px){
+ :root{--head:58px;--gap:13px;--pad:17px}
+ #studio{min-height:642px}#stage{min-height:315px}
+ #timeline{padding-block:11px}#metrics{padding-block:14px}
+ #spectrum{height:90px;margin:4px 0}.row{padding:3px 0}#notice{padding:9px}
+}
+@media(max-width:1170px){:root{--pad:15px}.ctrl label{font-size:12px}#metrics b{font-size:18px}#metrics i{font-size:12px}#metrics div{padding-left:10px}#metrics span{font-size:11px}}
+@media(max-width:1050px){
+ :root{--head:58px;--pad:clamp(14px,3vw,28px);--gap:15px}
+ #mobile{display:flex!important;justify-content:center;gap:12px;border-bottom:1px solid var(--frame);background:var(--bg);padding:3px}
+ #mobile button[aria-pressed=true]{color:var(--gold)}
+ main{display:block;min-height:0}
+ aside{max-width:640px;margin:auto;border:0!important}
+ #studio{position:relative;height:calc(100dvh - var(--head) - 42px);min-height:680px}
+ body:not(.zoom) main>*:not(.chosen){display:none}
+ body.zoom #studio{display:flex}
+ #metrics div{padding-left:var(--pad)}#metrics b{font-size:23px}
+ #spectrum{max-height:145px}
+}
+@media(max-width:670px){
+ header{gap:7px}.product{display:none}.actions{gap:5px}.brand{font-size:18px;gap:5px}.brand svg{width:36px}
+ #csv{padding:8px 10px}#help span{display:none}
+ #mobile{gap:4px}#mobile button{gap:5px;font-size:12px;padding-inline:8px}
+ #metrics{grid-template-columns:1fr 1fr;gap:11px 0;padding:12px 0}
+ #metrics div:nth-child(3){border:none}#metrics span{margin-bottom:0;font-size:12px}#metrics b{font-size:19px}
+ #stage{min-height:320px}.viewtop{top:12px}.viewfoot{font-size:11px;bottom:11px}
+ #studio{min-height:683px}#timeline{padding-block:11px}#graph{height:119px}
+ #transport{gap:3px}.clock{font-size:11px;gap:5px;margin:0 auto}.icon{padding:6px}#play{width:34px;height:34px}
+ #speed{max-width:63px}#loop{margin:0}
+ #timeline h2{font-size:15px}#timeline h2 .ic{display:none}
+ .seg button{font-size:12px;padding:6px 8px}
+}
+@media(max-width:385px){#last,.seg .ic,#mobile .ic,#csv span{display:none}#metrics span{font-size:11px}.clock{font-size:10px}#metrics div{padding-left:10px}}
+#studio,#timeline,#graph{min-width:0}
+#graph{contain:layout}
+#metrics b{display:block;overflow-wrap:anywhere}
+#observer .ctrl:last-child{margin-bottom:16px}
+@media(min-width:1051px){aside{max-height:calc(100dvh - var(--head));min-height:642px;overflow:auto;scrollbar-width:thin;scrollbar-color:#394251 transparent}
+ #right{--gap:clamp(12px,1.65vh,24px)}
+ #right:has(#physpane:not([hidden])) .row{padding-block:clamp(4px,.85vh,10px)}
+}
+@media(min-width:1051px) and (max-height:805px){
+ #right{--gap:11px}#right .row{padding-block:2px}#notice p{line-height:1.35}
+ #spectrum{height:83px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.views{display:flex;align-items:center;gap:4px;background:#080b11;border:1px solid #292f3b;border-radius:8px;padding:3px}
+.views a{padding:6px 15px;font-size:13px;font-weight:550;border-radius:5px;color:#bac6d8;text-decoration:none}
+.views a[aria-current]{background:#28303e;color:#ffe2b9}
+.views a:hover{color:white}
+@media(max-width:720px){header{gap:8px;padding:0 10px}.views a{padding:5px 8px}#csv span,#help span{display:none}.actions{gap:2px}#csv{padding:7px}.brand{font-size:16px}.brand svg{width:27px}}
+@media(max-width:420px){.brand{font-size:0;gap:0}.brand svg{width:34px}}
+#atlas{color:#ffcb96;background:#ffbe780d;border:1px solid #ffc08345;padding:8px 13px}
+#book{white-space:nowrap;color:#aad1ff;font-size:13px}
+@media(max-width:400px){#explorer .atlasTop small{max-width:100px}#book,#explorer #exportList{font-size:11px}}
+#atlas:hover,.quick:hover,#moreSignals:hover{background:#ffbe781a}
+#pill{background:var(--gold);color:#14101a;border-radius:50%;padding:1px 5px;font:600 11px var(--mono)}
+#ranking{background:linear-gradient(125deg,#141d2b,#111822);border:1px solid #2a394e;border-radius:10px;margin:14px 0;padding:9px}
+.rankHeader,.quick,.atlasTop,.atlasFoot,.indexItem,.mini div,#thresholds label{display:flex;align-items:center}
+.rankHeader,.atlasTop,.mini div,#thresholds label{justify-content:space-between}
+.rankHeader{margin-bottom:4px;color:var(--muted);font:11px var(--mono)}
+#moreSignals,#undo{color:#ffd1a1;padding:4px;font:600 12.5px 'Segoe UI',sans-serif}
+#undo{color:#93c4ff}
+.quick,.tracked{width:100%;font-size:12px;text-align:left;justify-content:flex-start;padding:4px;color:#dbe4f4;white-space:normal}
+.tracked{color:#95c9ff;border-top:1px solid var(--frame);margin-top:4px}
+.tag{display:inline-flex;align-items:center;justify-content:center;flex:none;font:11px var(--mono);background:#212937;color:#96a5bb;width:26px;height:19px;border-radius:4px}
+.t1{color:#8ff6ce;background:#1c3936}.t2{color:#9ccfff;background:#1d324a}.t3{color:#ffcb96;background:#3b3026}
+#watch{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);z-index:3;background:#0a1423ef;border:1px solid #607c9c;color:#d1e8ff;font-size:12px;max-width:94%;white-space:normal}
+#explorer{background:#0f141e;padding:0;width:min(1010px,96vw);max-width:none;height:min(800px,94dvh);max-height:96dvh;overflow:hidden;border:1px solid #354052}
+#explorer[open]{display:flex;flex-direction:column}
+#explorer h2{font-size:20px}#explorer small{border:0;padding:0;color:var(--gold);font:12px var(--mono)}
+.atlasTop,.atlasFoot{padding:16px 22px;background:#101723;gap:12px}
+.atlasTop{border-bottom:1px solid #2a3546}.atlasFoot{border-top:1px solid #2a3546}
+.atlasFoot>div{flex:1;min-width:0}
+#recipeHint,#request{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:3px 0;font-size:13px}
+#recipeHint{color:#9faec4}
+#explorer button.gold{background:#ffc083;color:#201b19;font-weight:650;padding:10px 15px}
+#explorer button.gold:hover{background:#ffd6ae}
+.atlasGrid{display:grid;grid-template-columns:35% 65%;flex:1;min-height:0}
+.atlasIndex,.atlasSheet{overflow:auto;scrollbar-width:thin;scrollbar-color:#3b4d64 transparent;overscroll-behavior:contain;min-width:0}
+.atlasIndex{padding:16px 12px;border-right:1px solid #2a3546;background:#0d121b}
+#query,#thresholds input{background:#171f2b;color:#f2f5fb;border:1px solid #374153;padding:10px 12px;border-radius:6px;font:inherit;width:100%}
+#count{margin:11px 5px;font-size:12px;color:#acb9ce}
+.indexItem{border-radius:7px;padding:1px 6px;gap:4px;margin:2px 0}
+.indexItem.reading{background:#23334b;box-shadow:inset 2px 0 #91c6ff}
+.indexItem input{width:15px;height:15px;accent-color:var(--gold);cursor:pointer;flex:none}
+.indexItem button{flex:1;justify-content:flex-start;white-space:normal;text-align:left;min-height:37px;color:#e1e6ee;font-weight:450;padding:6px}
+.atlasSheet{padding:24px 30px}
+#reading .kicker{color:#89dcbc;letter-spacing:1px}
+#reading h2{font-size:26px;line-height:1.2}
+.readingValue{font:22px var(--mono);color:#ffd2a2;margin:8px 0}
+#reading .ruleText,#reading .signalWarn{font-size:13px;color:#a9bad2;margin-top:6px}
+#reading .signalWarn{color:#ffbf89}
+#reading h3,#solutions h3{font-size:15px}
+#reading p,#solutions p,#method p{font-size:14px;line-height:1.55;margin:6px 0 15px}
+#science,#method,#solutions details{padding:12px 0;border-top:1px solid #2b3747}
+#science summary,#method summary,#solutions summary{color:#add3ff}
+#science p,#method p{margin-top:12px}
+.mini{padding:12px 15px;background:#121e2d;margin:15px 0;border-radius:8px}
+.mini svg{display:block;width:100%;height:62px;margin:4px auto}
+.mini span,.mini b{color:#b1c3dc;font-size:12px}
+#locate,#exportList{padding:8px 12px;border:1px solid #384c67;color:#c2dfff}
+#locate{margin-bottom:14px}
+#thresholds input{width:110px;padding:5px}
+#thresholds label{margin:7px 0}
+#recipes{width:min(540px,92vw);max-height:86dvh;overscroll-behavior:contain}
+#solutions section{border:1px solid #344356;padding:16px;border-radius:9px;margin-top:12px}
+#solutions .row{flex-wrap:wrap}#solutions .row b{white-space:normal}
+#solutions .resultValues{color:#88dfc1}
+@media(min-width:1051px) and (max-height:1020px){
+ #left{--gap:12px}#ranking{padding:7px;margin:10px 0}#params .ctrl,#params2 .ctrl{margin-top:12px}
+}
+@media(max-width:850px){header{gap:10px}#csv span,#help span{display:none}#atlas{padding:7px}#explorer .atlasSheet{padding:16px}.atlasGrid{grid-template-columns:40% 60%}}
+@media(max-width:680px){
+ .brand{font-size:0;gap:0}.brand svg{width:31px}
+ #explorer{height:96dvh}.atlasGrid{grid-template-columns:100%;grid-template-rows:35% 65%}
+ .atlasIndex{padding:8px 12px;border-bottom:1px solid #39465a}
+ .atlasTop,.atlasFoot{padding:9px 12px;gap:6px}
+ #explorer h2{font-size:16px}#explorer small{font-size:10px}
+ .atlasFoot{flex-wrap:wrap;justify-content:space-between}.atlasFoot>div{flex-basis:100%}
+ #recipeHint{font-size:11px}#query{padding:6px 9px}#count{margin:5px}
+ #reading h2{font-size:21px}
+ #closeAtlas,#exportList{padding:6px}
+ #explorer .actions{gap:5px}.mini div{flex-wrap:wrap}
+}
+@media(max-width:440px){.brand{display:none}#atlas{gap:4px;font-size:12px}.actions{gap:1px}.views a{padding:5px 6px}header{gap:5px;padding:0 7px}#help,#csv{padding:6px}#explorer small{display:block;max-width:145px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}
+
+@media(max-width:550px){header .brand{display:none}.views a{font-size:12px;padding:4px}.views{gap:0}header{padding:0 4px;gap:3px}#atlas,#help,#csv{padding:5px}}</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="46" height="36" viewBox="0 0 48 38" aria-hidden="true"><g transform="rotate(-24 24 19)" fill="none" stroke="currentColor"><circle cx="24" cy="19" r="12" stroke-width="3"/><ellipse cx="24" cy="19" rx="24" ry="5.4" stroke-width="1.6"/><ellipse cx="24" cy="19" rx="20" ry="3" stroke-width="1.5"/><path fill="#0c0f15" stroke="none" d="M14 19a10 10 0 0 1 20 0Z"/></g></svg>BH Research</div>
+ <nav class="views"><a href="colores.html" >Binaria</a><a href="viento.html" aria-current="page">Viento</a><a href="huella.html">Curvas</a></nav>
+ <button id="atlas" aria-label="Abrir atlas de huellas">Huellas <b id="pill"></b></button><div class="actions"><button id="help" aria-label="Guía del visor" data-icon="help"><span>Guía</span></button><button id="csv" data-icon="download" aria-label="Exportar CSV"><span>Exportar CSV</span></button></div>
+</header>
+<nav id="mobile"><button data-panel="studio" data-icon="orbit">Visor</button><button data-panel="left" data-icon="sliders">Parámetros</button><button data-panel="right" data-icon="wave">Análisis</button></nav>
+<main>
+<aside id="left">
+ <div class="sectionTitle"><h2 data-icon="sliders">Parámetros</h2><button class="icon" title="Restaurar escenario" aria-label="Restaurar escenario" id="reset" data-icon="reset"></button></div>
+ <label class="kicker" for="mode">Escenario</label>
+ <div class="pick" data-icon="down"><span id="gem"></span><select id="mode"></select></div>
+ <a style="display:block;padding:10px 15px;font:600 12px system-ui;color:#7ce1d1;text-decoration:none;background:#10212a" href="observatorio.html">Umbral de observación ↗</a> <a style="display:block;padding:10px 15px;font:600 12px system-ui;color:#7ce1d1;text-decoration:none;background:#10212a" href="huella.html">Comparar las cuatro huellas ↗</a><section id="ranking"></section><div id="controls"></div>
+ <details id="observer"><summary data-icon="eye">Observación</summary><div id="viewInputs"></div></details>
+</aside>
+<div id="studio">
+ <section id="stage">
+  <div class="viewtop">
+   <div class="seg"><button id="outside" data-icon="orbit" aria-pressed="true">Exterior</button><button id="cut" data-icon="layers" aria-pressed="false">Corte</button></div>
+   <div class="tool"><button id="labels" class="icon" data-icon="ruler" title="Mostrar medidas" aria-label="Mostrar medidas" aria-pressed="true"></button><button id="focus" class="icon" title="Ampliar visor" aria-label="Ampliar visor" data-icon="expand"></button></div>
+  </div>
+  <canvas id="sky" aria-hidden="true"></canvas><canvas id="world" aria-label="Simulación del viento y su fotosfera"></canvas>
+  <svg id="hud" aria-hidden="true"></svg>
+  <div id="empty" hidden></div>
+  <button hidden id="watch" title="Quitar seguimiento"></button><div class="viewfoot"><span id="phase"></span><span id="legend">Color intrínseco</span></div>
+ </section>
+ <div id="metrics"></div>
+ <section id="timeline">
+  <div class="sectionTitle"><h2 data-icon="chart">Evolución</h2>
+    <div class="pick variable" data-icon="down"><select id="axis" aria-label="Variable del gráfico"><option>Brillo aparente · V</option><option>Radio · R☉</option><option>Temperatura · K</option><option>Luminosidad · L☉</option></select></div></div>
+  <div id="graph"><svg id="plot"></svg><svg id="marker"></svg><input type="range" min="0" id="time" aria-label="Instante de la simulación"><output id="hover" hidden></output></div>
+  <div id="transport">
+   <button id="start" data-icon="start" class="icon" aria-label="Volver al inicio" title="Inicio"></button>
+   <button id="play" class="icon"></button>
+   <button id="ref" data-icon="end" class="icon" aria-label="Ir al fin del suministro" title="Fin del suministro"></button>
+   <div class="clock"><b id="when"></b><span id="last"></span></div>
+   <button id="loop" aria-pressed="false" aria-label="Repetir recorrido" title="Repetir recorrido" class="icon" data-icon="repeat"></button>
+   <select id="speed" title="Velocidad" aria-label="Velocidad del recorrido"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+ </section>
+</div>
+<aside id="right">
+ <div class="sectionTitle"><h2 data-icon="wave">Análisis</h2><button class="icon" id="info" title="Interpretar los datos" aria-label="Interpretar los datos" data-icon="info"></button></div>
+ <div class="tabs"><button id="photo" aria-pressed="true">Fotometría</button><button id="physics" aria-pressed="false">Pruebas físicas</button></div>
+ <div id="photopane">
+  <h3>Espectro visible <span id="colorchip"></span></h3>
+  <svg id="spectrum" viewBox="0 0 270 118" role="img" aria-label="Intensidad relativa del espectro térmico entre 380 y 780 nanómetros"></svg>
+  <div id="indices"></div>
+  <div class="rule"></div>
+  <div class="comparetitle"><div><h3>Parecido estelar</h3><p>39 plantillas de Pickles</p></div><span id="type"></span></div>
+  <div id="diff"></div>
+ </div>
+ <div id="physpane" hidden><h3>Condiciones del viento</h3><div id="checks"></div><h3>Radios del modelo</h3><div id="radii"></div></div>
+ <div id="notice"><strong id="flag"></strong><p id="alert"></p></div>
+ <div id="durations"><h3 data-icon="clock">Duración del episodio</h3><div id="days"></div></div>
+</aside>
+</main>
+<dialog id="guide"><div class="sectionTitle"><h2 data-icon="help">Guía del simulador</h2><button id="close" class="icon" aria-label="Cerrar" data-icon="close"></button></div>
+<h3>Explorá el viento</h3><p>Elegí un escenario y ajustá los controles. Pulsá un valor para escribirlo con precisión. La reserva de materia alimenta tanto al viento como a la acreción. La absorción es una hipótesis del modelo.</p>
+<h3>Exterior y corte</h3><p>La esfera representa gas alrededor del agujero negro. Su borde está en la profundidad óptica 2/3. El tono parte del color CIE del continuo intrínseco. La textura, el halo y el movimiento de las partículas son ilustrativos. El brillo de pantalla está comprimido y la escala se adapta al escenario. El polvo sólo afecta a las magnitudes aparentes.</p>
+<p>El corte sitúa la capa de termalización y la base del viento a sus radios relativos. El punto central identifica al agujero negro y exagera su tamaño. El radio equivalente corresponde al cuerpo negro que emitiría la misma luminosidad a la temperatura de color.</p>
+<h3>Tiempo y controles</h3><p>Arrastrá sobre la curva o usá las flechas del teclado con el gráfico seleccionado. La escala amplía el inicio y la cola del episodio. La línea discontinua marca el fin del suministro. En magnitudes V los valores menores significan más brillo. La tecla espacio reproduce y pausa. Escape sale de la vista ampliada.</p>
+<label class="toggle"><input type="checkbox" id="motion"> Animar la textura y el viento</label>
+<h3>Cómo leer los resultados</h3><p>El espectro muestra Bλ de Planck normalizado al máximo visible. Las barras comparan los colores del modelo con la plantilla más próxima, con V como referencia. El centro equivale a cero y los extremos a ±0,20 mag. Los valores numéricos conservan la diferencia completa.</p>
+<p>La duración del parecido UBVRI exige visibilidad, controles físicos y diferencias de hasta 0,10 mag respecto de la plantilla elegida al fin del suministro. Una coincidencia de colores no identifica una estrella. El ensayo de GRO compara el instante elegido con una única visita de Swift.</p>
+<p>Viento esférico · <a href="guia.html#fuentes">Método y fuentes</a> · <a href="transferencia.html">Transferencia</a></p>
+</dialog>
+<dialog id="explorer" aria-labelledby="atlasTitle">
+<div class="atlasTop">
+ <div><small id="scope"></small><h2 id="atlasTitle">Atlas de huellas</h2></div>
+ <div class="actions"><a href="guia.html#fuentes" style="color:#8fe0d4;font-size:12px">Fuentes</a><a id="book" href="atlas.html" target="_blank" rel="noopener">20 fichas</a><button id="exportList">↓ Informe</button><button id="closeAtlas" aria-label="Cerrar atlas">✕</button></div>
+</div>
+<div class="atlasGrid">
+ <div class="atlasIndex">
+  <input id="query" type="search" aria-label="Filtrar huellas" placeholder="Buscar huella o concepto…">
+  <p id="count"></p>
+  <div id="signalList"></div>
+ </div>
+ <div class="atlasSheet">
+  <div id="reading"></div>
+  <details id="method"><summary>Prioridades y umbrales</summary>
+   <p>P1 destaca una amplitud de al menos dos veces el umbral, una función de masa ≥ 3 M☉ o un parecido UBVRI ≤ 0,05 mag al corte. P2 marca los demás umbrales superados y las transiciones de imagen o eclipses casi acromáticos. P3 reúne geometría, controles y alertas del modelo.</p>
+   <p>Dentro de cada grupo se ordena por múltiplo del umbral. Las reglas fijas P1 y P2 usan 2 y 1, respectivamente. La prioridad organiza la exploración. No estima probabilidades ni precisión instrumental. Una alerta física limita la interpretación independientemente de su puesto.</p>
+   <div id="thresholds"></div>
+  </details>
+ </div>
+</div>
+<div class="atlasFoot"><div><b id="request"></b><p id="recipeHint">Marcá las casillas para exigir varias huellas a la vez.</p></div>
+ <button id="clearSelection">Limpiar</button><button id="inverse" class="gold">Buscar combinación</button></div>
+<dialog id="recipes" aria-label="Combinaciones"><div class="sectionTitle"><h2>Combinaciones</h2><button id="back" aria-label="Volver a las huellas">✕</button></div><div id="solutions"></div></dialog>
+</dialog>
+
+<script src="fotometria.js?v=2.0"></script><script>
+// BHEF 1.0. Spherical finite wind. Rates in solar masses / yr, times in days, internal SI.
+const Wind=(()=>{
+ const {PI:pi,exp,log,log10,max,min,sqrt,hypot,abs,floor}=Math
+ const G=6.67430e-11,c=299792458,Ms=1.98847e30,Rs=6.957e8,Ls=3.828e26,
+  sigma=5.670374419e-8,day=86400,year=365.25*day,es=.034
+ const presets={
+  mimic:{M:6.3,acc:2.5e-7,wind:8e-5,v:1200,r0:20000,abs:.01,fuel:1.6e-5,d:3200,av:0,limit:20},
+  blue:{M:10,acc:1e-6,wind:1e-4,v:1500,r0:1e5,abs:.01,fuel:3e-5,d:3200,av:0,limit:20},
+  dense:{M:10,acc:3e-6,wind:4e-4,v:650,r0:1e5,abs:.015,fuel:1e-4,d:3200,av:0,limit:20},
+  cool:{M:10,acc:4e-6,wind:.001,v:300,r0:1e5,abs:.02,fuel:.0001,d:3200,av:0,limit:20},
+  scatter:{M:10,acc:1e-6,wind:1e-4,v:1500,r0:1e5,abs:1e-7,fuel:3e-5,d:3200,av:0,limit:20},
+  thin:{M:10,acc:1e-7,wind:1e-8,v:1500,r0:1e5,abs:.001,fuel:1e-7,d:3200,av:0,limit:20},
+  red:{M:10,acc:4e-6,wind:.002,v:300,r0:1e5,abs:.02,fuel:.001,d:3200,av:0,limit:20},
+  deficit:{M:10,acc:1e-8,wind:.0001,v:3000,r0:1e4,abs:.01,fuel:.00002,d:3200,av:0,limit:20},
+  gro:{M:6.3,acc:2e-7,wind:1e-5,v:500,r0:1e5,abs:.01,fuel:1.6e-6,d:3200,av:3.72,limit:20}
+ }
+ function bracket(T){
+  const x=160*log10(T/1000)
+  const i=max(0,min(639,floor(x)))
+  return [i,x-i]
+ }
+ function mags(T,r,av=0){
+  if(!(T>=1000&&T<=1e7&&r>0&&av>=0&&av<=6))return null
+  const [i,f]=bracket(T),j=min(29,floor(5*av)),g=av*5-j,a=ATLAS.phot[i],b=ATLAS.phot[i+1],offset=5*log10(r)
+  return a[j].map((v,l)=>(1-f)*((1-g)*v+g*a[j+1][l])+f*((1-g)*b[j][l]+g*b[j+1][l])-offset)
+ }
+ function rgb(T){
+  if(!(T>=1000&&T<=1e7))return '#56617a'
+  const [i,f]=bracket(T),[x,y,z]=ATLAS.cie[i].map((v,k)=>v*(1-f)+f*ATLAS.cie[i+1][k])
+  const v=[3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z]
+  return '#'+v.map(a=>max(0,a)/max(...v)).map(t=>Math.round(255*(t<.0031308?12.92*t:1.055*t**(1/2.4)-.055)).toString(16).padStart(2,'0')).join('')
+ }
+ function matches(M){
+   if(!M)return []
+   return ATLAS.refs.map(([type,id,...m])=>{
+     const diff=m.map((v,i)=>M[i]-M[2]-v)
+     return {type,id,bv:m[1],diff,err:max(...diff.map(abs)),rms:hypot(...diff)/2}
+   }).sort((a,b)=>a.err-b.err)
+ }
+ // Hydrogen-only, LTE sensitivity check. Does not change the adopted opacities.
+ function ion(T,rho){
+  const S=(2*pi*9.1093837e-31*1.380649e-23*T/(6.62607015e-34)**2)**1.5*exp(-157803/T)*1.6726219e-27/(.7*rho)
+  return S===0?0:2/(1+sqrt(1+4/S))
+ }
+ function setup(p){
+  for(const k of Object.keys(presets.blue))if(!Number.isFinite(p[k]))throw Error(k)
+  if(!(p.M>0&&p.acc>0&&p.wind>=0&&p.fuel>0&&p.r0>=100&&p.v>0&&p.v<=10000&&p.abs>=0&&p.d>0&&p.av>=0&&p.av<=6))throw Error('Parámetros fuera de dominio')
+  const gm=G*p.M*Ms,rg=gm/(c*c),r0=p.r0*rg,v=p.v*1000,mw=p.wind*Ms/year,
+   massrate=p.acc*Ms/year,engine=p.fuel/(p.acc+p.wind)*365.25,
+   Edd=4*pi*gm*c/es,power=.1*massrate*c*c,md=power/Edd,mech=mw*(v*v/2+gm/r0),
+   L=min(max(0,power-mech),md<=1?power:Edd*(1+log(md))),
+   A=mw/(4*pi*v),k=es+p.abs,ke=sqrt(3*p.abs*k),K=k*A,Ke=ke*A,rt=K*v/c,
+   steady=1.5*K,baseTime=r0/v/day
+  const front=r0+engine*day*v
+  const tauMax=K*(1/r0-1/front),effMax=Ke*(1/r0-1/front)
+  const crit=max(2/3/k,ke>0?1/ke:Infinity)
+  const need=4*pi*v*crit/(1/r0-1/front)*year/Ms
+  const force=L>0?mw*(v+gm/(r0*v))*c/(max(tauMax,1e-50)*L):Infinity
+  const gamma=L/Edd*k/es
+  // Simultaneous tau and tau_eff conditions, including the hollow shell after switch-off.
+  const b=A/crit,thick=b>r0&&p.wind>=need
+  const on=thick?baseTime*r0/(b-r0):null
+  const width=v*day*engine
+  const off=thick?engine+(2*b/(1+sqrt(1+4*b/width))-r0)/v/day:null
+  const status=mech>=power?'energy':tauMax<2/3?'thin':!thick?'scatter':'ready'
+  return {gm,rg,r0,v,mw,massrate,engine,Edd,power,md,mech,L,A,k,ke,K,Ke,rt,steady,baseTime,tauMax,effMax,need,on,off,status,force,gamma}
+ }
+ function geometry(b,t){
+   const dr=b.v*day,rin=b.r0+dr*max(0,t-b.engine),rout=b.r0+dr*t
+   const column=(rout-rin)/(rout*rin),tau=b.K*column,eff=b.Ke*column
+   const thick=tau>=2/3-1e-10&&eff>=1-1e-10
+   const rp=tau>=2/3-1e-10?1/(1/rout+(2/3)/b.K):0
+   const rth=thick?1/(1/rout+1/b.Ke):0
+   const trap=b.rt?max(rin,1/(1/rout+1/b.rt)):rin
+   const rc=thick?min(rp,max(rth,trap)):0
+   const td=rp>rin?(b.K*log(rp/rin)+rp-rin)/c:0
+   const retained=(trap/rin)**(-2/3)
+   const q=thick&&t<=b.engine?b.L*(-Math.expm1(-eff))*retained:0
+   return {t,rin,rout,tau,eff,rp,rth,trap,rc,td,retained,q,thick}
+ }
+ function observe(p,b,g,L){
+   const s={...g,L,te:0,T:0,rbb:0,ion:null,M:null,m:null,ok:false}
+   if(!g.thick||!(L>0))return s
+   const r=g.rp
+   s.te=(L/(4*pi*sigma*r*r))**.25
+   // Spherical grey diffusion matched to Teff at tau=2/3. Clamp when thermalization is exterior.
+   const hard=(1+b.K/(4*r)*max(0,(r/g.rc)**3-1))**.25
+   s.T=s.te*hard;s.rbb=r/hard**2
+   s.ion=ion(s.te,b.A/(r*r))
+   s.M=mags(s.T,s.rbb/Rs)
+   if(!s.M)return s
+   s.m=mags(s.T,s.rbb/Rs,p.av).map(x=>x+5*log10(p.d/10))
+   s.ok=s.ion>=.9&&g.t<=b.engine&&g.rp>=.9*b.steady&&g.t*day>=3*g.td&&g.rth>=g.trap&&b.force<=1&&b.gamma>=1
+   return s
+ }
+ function times(b,n){
+   const grid=new Set([0,b.engine])
+   function loggrid(lo,hi,fun){
+     if(!(hi>lo&&lo>0))return
+     for(let i=0;i<n;i++)grid.add(fun(lo*(hi/lo)**(i/n)))
+   }
+   loggrid(min(b.baseTime*.0001,b.engine*1e-7),b.engine,t=>t)
+   for(let j=1;j<n;j++)grid.add(b.engine*j/n)
+   if(b.on!=null){
+     grid.add(b.on);grid.add(b.off)
+     const dt=b.off-b.engine
+     loggrid(min(b.baseTime*1e-5,dt*1e-5),dt,x=>b.engine+x)
+     for(const mult of [1,3,9,19]){let t=(b.steady*mult-b.r0)/(day*b.v);if(t>0&&t<b.engine)grid.add(t)}
+   }
+   return [...grid].sort((a,b)=>a-b)
+ }
+ function simulate(p,n=160){
+   const b=setup(p),peakGeo=geometry(b,b.engine),reference=observe(p,b,peakGeo,peakGeo.q)
+   let E=0,thermal=0,injected=0,observable=0,stable=0,visibleStable=0,t0=0,best=null
+   const rows=[]
+   for(const t of times(b,n)){
+     const mid=(t+t0)/2,g=geometry(b,mid),dt=(t-t0)*day
+     let out=0,next=0
+     if(g.thick&&g.td>0){
+       const a=-Math.expm1(-dt/g.td)
+       next=E*(1-a)+g.q*g.td*a
+       out=E+g.q*dt-next
+     }else{next=E}
+     thermal+=out;injected+=g.q*dt;E=next
+     const node=geometry(b,t),s=observe(p,b,node,node.td>0?E/node.td:0)
+     rows.push(s)
+     if(dt>0&&g.thick){
+       const v=observe(p,b,g,max(0,out/dt))
+       const bright=v.m&&v.m[2]<=p.limit
+       if(bright)observable+=dt/day
+       if(v.ok){stable+=dt/day;if(bright)visibleStable+=dt/day}
+     }
+     if(s.m&&(!best||s.m[2]<best.m[2]))best=s
+     t0=t
+   }
+   let ref=rows.find(o=>o.t===b.engine)
+   if(!ref)ref=reference
+   return {p,b,ref,rows,observable,stable,visibleStable,best,thermal,injected,stored:E}
+ }
+ // Conservative comparison over the active interval to the template selected at the endpoint.
+ function duration(run,star,eps=.10){
+   if(!star)return 0
+   const m=ATLAS.refs.find(x=>x[1]===star.id).slice(2)
+   function pass(s){return s.ok&&s.m[2]<=run.p.limit&&m.every((x,i)=>abs(s.M[i]-s.M[2]-x)<=eps)}
+   let t=0
+   for(let j=1;j<run.rows.length;j++){
+     const a=run.rows[j-1],b=run.rows[j]
+     if(pass(a)&&pass(b))t+=b.t-a.t
+   }
+   return t
+ }
+ return {presets,setup,simulate,geometry,observe,matches,rgb,mags,ion,duration,Ms,Rs,Ls,c,sigma,day,year,es}
+})()
+
+
+;
+// Procedural spherical surface. Colour and radii come from Wind. The granulation,
+// projected tracers and the depth of the halo are visual aids, not a flow solver.
+function observatory(bg,canvas,hud){
+ const tau=2*Math.PI,{sin,cos,exp,sqrt,min,max,floor,pow}=Math
+ let seed=417
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const noise=Float32Array.from({length:64**3},()=>rand()-.5)
+ function sample(x,y,z){
+   const X=floor(x),Y=floor(y),Z=floor(z)
+   x-=X;y-=Y;z-=Z
+   x*=x*(3-2*x);y*=y*(3-2*y);z*=z*(3-2*z)
+   const i=X&63,j=X+1&63,a=(Y&63)<<6,b=(Y+1&63)<<6,c=(Z&63)<<12,d=(Z+1&63)<<12
+   return (1-z)*((1-y)*((1-x)*noise[c+a+i]+x*noise[c+a+j])+y*((1-x)*noise[c+b+i]+x*noise[c+b+j]))+
+    z*((1-y)*((1-x)*noise[d+a+i]+x*noise[d+a+j])+y*((1-x)*noise[d+b+i]+x*noise[d+b+j]))
+ }
+ function cloud(x,y,z){
+   return sample(x,y,z)+.55*sample(2.11*x,2.11*y,2.11*z)+.29*sample(4.27*x,4.27*y,4.27*z)+.16*sample(8.71*x,8.71*y,8.71*z)
+ }
+ const make=()=>document.createElement('canvas')
+ const texture=make(),granules=make(),glow=make()
+ function build(){
+   // Sample a domain-warped 3D field on the visible hemisphere.
+   const N=660
+   for(const layer of [texture,granules,glow])layer.width=layer.height=N
+   const data=texture.getContext('2d').createImageData(N,N),detail=granules.getContext('2d').createImageData(N,N),halo=glow.getContext('2d').createImageData(N,N)
+   const a=data.data,b=detail.data,g=halo.data
+   for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k+=4){
+     const x=(i+.5)*2/N-1,y=(j+.5)*2/N-1,d=sqrt(x*x+y*y)
+     if(d<=1){
+       const z=sqrt(1-d*d),u=cloud(x*4,y*4,z*4),v=cloud(y*5,z*5,x*5)
+       const X=x+.085*u,Y=y+.085*v,Z=z+.045*(u+v)
+       const hot=cloud(11*X,11*Y,11*Z),cells=cloud(46*X+hot,46*Y-u,46*Z+v)
+       const fine=cloud(140*X,140*Y,140*Z)
+       const filaments=1-Math.abs(cells+hot*.26)
+       const field=1.02+.26*hot+.14*u+.20*cells+.18*fine+.17*(filaments-.8)
+       const limb=.65+.35*pow(z,.87)+.22*exp(-z*12)
+       const val=field*limb
+       a[k]=a[k+1]=a[k+2]=255
+       a[k+3]=255*min(1,(1-d)*N/2)
+       const t=val-.86
+       // Store colour-independent brightness for the tone map.
+       base[k>>2]=val
+       b[k]=b[k+1]=b[k+2]=t>0?255:0
+       b[k+3]=min(80,Math.abs(t)*144+rand()*11)
+     }
+     if(d>.46){
+       const r=2*d-1,nx=x/d,ny=y/d
+       const n=cloud(nx*8,ny*8,r*5),m=cloud(nx*31+n,ny*31+n,r*9)
+       const ray=sample(nx*117+m,ny*117+n,r*4)+.6*sample(nx*250,ny*250,r*9)
+       const f=max(.12,.98+.83*n+.71*m+.65*ray)
+       const intensity=exp(-max(0,r)*8/f)*pow(f,2)*.23+exp(-Math.abs(r)*31)*.43
+       g[k]=g[k+1]=g[k+2]=255;g[k+3]=255*intensity*min(1,4*(1-d))
+     }
+   }
+   granules.getContext('2d').putImageData(detail,0,0)
+   glow.getContext('2d').putImageData(halo,0,0)
+   return data
+ }
+ const base=new Float32Array(660**2),image=build(),halo=make()
+ halo.width=halo.height=660
+ let tone=''
+ function recolor(color){
+   if(tone===color)return
+   tone=color
+   const rgb=color.slice(1).match(/../g).map(x=>parseInt(x,16))
+   const a=image.data
+   const lut=Array.from({length:512},(_,i)=>rgb.map(channel=>{
+     const l=i/300
+     return min(255,channel*pow(l,1.65-channel/255*.8)+max(0,l-.84)*105)
+   }))
+   for(let j=0,k=0;j<base.length;j++,k+=4)if(base[j]){
+      const row=lut[min(511,floor(base[j]*300))]
+      a[k]=row[0];a[k+1]=row[1];a[k+2]=row[2]
+   }
+   texture.getContext('2d').putImageData(image,0,0)
+   const h=halo.getContext('2d')
+   h.globalCompositeOperation='source-over';h.clearRect(0,0,660,660);h.drawImage(glow,0,0)
+   h.globalCompositeOperation='source-in';h.fillStyle=color;h.fillRect(0,0,660,660)
+ }
+ const ctx=canvas.getContext('2d'),sky=bg.getContext('2d')
+ let W,H,D,X,Y,R,frame,last=0,elapsed=0,config,labelsKey
+ function haze(c,x,y,r,color){
+   const g=c.createRadialGradient(x,y,0,x,y,r)
+   g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+   c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function resize(){
+   const rect=canvas.getBoundingClientRect()
+   W=rect.width;H=rect.height;D=min(2,devicePixelRatio||1)
+   if(!W||!H)return
+   X=W/2;Y=H/2+6;R=min(W*.237,H*.313)
+   for(const c of [sky,ctx]){
+     c.canvas.width=W*D;c.canvas.height=H*D;c.setTransform(D,0,0,D,0,0)
+   }
+   seed=5757
+   sky.fillStyle='#03060d';sky.fillRect(0,0,W,H)
+   const dust=make();dust.width=Math.ceil(W*.5);dust.height=Math.ceil(H*.5)
+   const fog=dust.getContext('2d'),map=fog.createImageData(dust.width,dust.height)
+   for(let j=0,k=0;j<dust.height;j++)for(let i=0;i<dust.width;i++,k+=4){
+     const x=i/100,y=j/100
+     const n=cloud(x,y,4),m=cloud(3*x+n,3*y+n,3)+cloud(x*12,y*12,9)*.35
+     const v=max(0,.54+n+.75*m)*exp(-2*(j/dust.height+i/dust.width*.48-.75)**2)
+     map.data[k]=7*v;map.data[k+1]=14*v;map.data[k+2]=28*v;map.data[k+3]=255
+   }
+   fog.putImageData(map,0,0);sky.globalCompositeOperation='lighter';sky.drawImage(dust,0,0,W,H)
+   for(let i=0;i<W*H/236;i++){
+     const x=rand()*W,y=rand()*H,z=rand()**9
+     const color=rand()<.17?'#ffddbd':'#adcfff'
+     if(z>.86)haze(sky,x,y,3+z*4,color+'24')
+     sky.fillStyle=color;sky.globalAlpha=.18+rand()*.59
+     sky.beginPath();sky.arc(x,y,.2+z*.77,0,tau);sky.fill()
+     if(z>.985){sky.globalAlpha=.28;sky.fillRect(x-4,y-.32,8,.64);sky.fillRect(x-.32,y-4,.64,8)}
+     sky.globalAlpha=1
+   }
+   hud.setAttribute('viewBox','0 0 '+W+' '+H)
+   labelsKey='';draw()
+ }
+ const particles=Array.from({length:550},()=>{
+   const theta=tau*rand(),z=rand()*2-1,u=sqrt(1-z*z)
+   return {x:cos(theta)*u,y:sin(theta)*u,depth:z,offset:rand(),size:rand()**2,speed:rand()*.5+.7}
+ })
+ function circle(r){ctx.beginPath();ctx.arc(0,0,r,0,tau)}
+ function layer(img,r,angle,alpha){
+   ctx.save();ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.drawImage(img,-r,-r,r*2,r*2);ctx.restore()
+ }
+ function guide(rad,thermal,baseR,ok){
+   const {cut,labels,physical,therm}=config
+   const key=[rad,thermal,baseR,cut,labels,physical,therm,ok].join('/')
+   if(key===labelsKey)return
+   labelsKey=key
+   if(!labels||!ok){hud.innerHTML='';return}
+   const a=rad+min(25,R*.18),small=W<530
+   let path='',d=''
+   for(let i=0;i<120;i++){
+     const t=i*tau/120,u=i%10===0?7:i%5===0?4:1.6
+     path+='M'+a*cos(t)+' '+a*sin(t)+'L'+(a+u)*cos(t)+' '+(a+u)*sin(t)
+   }
+   d+='<circle r="'+a+'" fill="none" stroke="#d9e9ff" opacity=".18"/><path d="'+path+'" stroke="#d9e9ff" opacity=".55"/>'
+   function leader(start,ang,left,name,value){
+     const dx=left?-1:1,sx=dx*start*cos(ang),sy=start*sin(ang)
+     const ex=dx*min(X-(small?75:98),max(.97*R,Math.abs(sx)+26))
+     const ey=(sy>0?1:-1)*max(rad*.86,R*(small?.97:.78)),tx=ex+dx*9
+     return '<path stroke="#d9eaff" opacity=".66" d="M'+sx+' '+sy+'L'+ex+' '+ey+'h'+dx*12+'" fill="none"/><circle r="2.4" fill="#e5efff" cx="'+sx+'" cy="'+sy+'"/><g text-anchor="'+(left?'end':'start')+'" transform="translate('+tx+' '+ey+')" style="paint-order:stroke;stroke:#07101f;stroke-width:2.5"><text y="-7" fill="#becfe5" font-size="11">'+name+'</text><text y="16" fill="#ffffff" font-size="'+(small?11:13)+'">'+value+'</text></g>'
+   }
+   d+=leader(rad,-.55,!small&&cut,'Fotosfera',physical)
+   if(cut)d+=leader(thermal,.46,false,'Térmica',therm)
+   hud.innerHTML='<g transform="translate('+X+' '+Y+')">'+d+'</g>'
+ }
+ function draw(){
+   if(!config||!W||!H)return
+   const {color,size,heat,inside,cut,ok,velocity,light}=config
+   const rad=min(R*size,H*.365,W*.28),thermal=rad*heat,baseR=rad*inside
+   ctx.clearRect(0,0,W,H)
+   guide(rad,thermal,baseR,ok)
+   if(!ok){
+     ctx.save();ctx.translate(X,Y);circle(R*.86);ctx.setLineDash([3,6]);ctx.strokeStyle='#a2bdd766';ctx.stroke();ctx.restore();return
+   }
+   recolor(color)
+   ctx.save();ctx.translate(X,Y)
+   const t=elapsed
+   ctx.globalCompositeOperation='lighter'
+   const glowSize=rad*(2.25+.46*light)
+   haze(ctx,0,0,glowSize,color+'5c');haze(ctx,0,0,rad*1.72,color+'78')
+   layer(halo,rad*2,t*.018, .85)
+   layer(halo,rad*2.03,-t*.013-.5,.56)
+   ctx.lineCap='round';ctx.strokeStyle=color
+   for(const p of particles){
+     const f=(p.offset+t*.076*velocity*p.speed)%1
+     const r=rad*(1+f*1.28),length=1+rad*.046*p.size
+     if(r*r*(1-p.depth*p.depth)<rad*rad)continue
+     ctx.globalAlpha=(1-f)**2*(.12+.66*p.size)
+     ctx.lineWidth=.45+.66*p.size
+     ctx.beginPath();ctx.moveTo(p.x*r,p.y*r);ctx.lineTo(p.x*(r+length),p.y*(r+length));ctx.stroke()
+   }
+   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
+   ctx.save()
+   if(cut){
+     ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,rad+1,.95,tau-.95);ctx.closePath();ctx.clip()
+   }
+   layer(texture,rad,t*.008,1)
+   layer(granules,rad,-t*.017,.36)
+   if(light<.97){circle(rad);ctx.fillStyle='rgba(0,3,11,'+(.8*(1-light))+')';ctx.fill()}
+   circle(rad);ctx.strokeStyle=color;ctx.lineWidth=.9;ctx.stroke()
+   ctx.restore()
+   if(cut){
+     ctx.save()
+     ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,rad,-.95,.95);ctx.closePath();ctx.clip()
+     ctx.fillStyle='#0b172c';ctx.fillRect(0,-rad,rad,2*rad)
+     haze(ctx,0,0,rad*1.35,color+'7e')
+     circle(thermal);ctx.fillStyle='#192337';ctx.fill()
+     haze(ctx,0,0,max(1,thermal),'#ffab69b0')
+     for(const p of particles){
+       const f=(p.offset+t*.085*velocity)%1
+       const r=baseR+(rad-baseR)*f
+       if(p.x<0)continue
+       ctx.fillStyle='#ffe5c991';ctx.fillRect(p.x*r,p.y*r,1.35,1.35)
+     }
+     circle(thermal);ctx.strokeStyle='#ffce9e';ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([])
+     circle(baseR);ctx.fillStyle='#090c13';ctx.fill();ctx.strokeStyle='#ffcb84';ctx.stroke()
+     ctx.restore()
+     ctx.beginPath();ctx.moveTo(rad*cos(.95),-rad*sin(.95));ctx.lineTo(0,0);ctx.lineTo(rad*cos(.95),rad*sin(.95));ctx.strokeStyle='#ffffff99';ctx.stroke()
+     circle(min(6,rad*.1));ctx.fillStyle='#030306';ctx.fill();ctx.strokeStyle='#ffc797';ctx.stroke()
+   }
+   ctx.restore()
+ }
+ function tick(now){
+   frame=0
+   if(!config?.animate||!config.ok||document.hidden||!W)return
+   if(now-last>=41){elapsed+=min(.1,(now-last)/1000);last=now;draw()}
+   frame=requestAnimationFrame(tick)
+ }
+ function wake(){if(!frame)frame=requestAnimationFrame(tick)}
+ document.addEventListener('visibilitychange',wake)
+ new ResizeObserver(()=>{resize();wake()}).observe(canvas)
+ return v=>{config=v;draw();wake()}
+}
+
+;
+'use strict'
+const $=id=>document.getElementById(id),w=Wind,mode=$('mode'),time=$('time')
+const glyphs={
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14m0 3h.01',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7v.1',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ sliders:'M3 6h4m4 0h10M3 12h12m4 0h2M3 18h5m4 0h9M7 4h4v4H7zM15 10h4v4h-4zM8 16h4v4H8z',
+ reset:'M3 4v6h6M4 9a9 9 0 1 1 1 9',down:'M6 9l6 6 6-6',
+ eye:'M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ orbit:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M6 10C-9 23 30 11 21 8L18 8',
+ layers:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+ ruler:'M3 16 16 3l5 5-13 13zM7 12l3 3m0-6 2 2m1-5 3 3',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ shrink:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ chart:'M3 3v18h18M6 15l5-6 4 3 6-8',
+ close:'M5 5l14 14M19 5 5 19',repeat:'M6 18a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h12l-3-3m0 6 3-3m0 0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H6l3 3m0-6-3 3',
+ wave:'M2 12h4l3-9 5 18 3-12 2 3h3',wind:'M3 8h11a3 3 0 1 0-3-3m-8 7h16a2 2 0 1 1-2 2M4 16h7a2.5 2.5 0 1 1-2.5 2.5',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 6-6',
+ start:'M5 5v14M19 5v14L8 12z',end:'M19 5v14M5 5v14l11-7z',play:'M6 4v16l14-8z',pause:'M6 5h3v14H6zM15 5h3v14h-3z'
+}
+const ico=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[k]+'" '+(['play','pause'].includes(k)?'fill="currentColor"':'')+'/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',ico(el.dataset.icon)))
+const fmt=(val,n=2)=>!Number.isFinite(val)?'—':val!==0&&(Math.abs(val)<.001||Math.abs(val)>1e7)?val.toExponential(2).replace('.',','):val.toLocaleString('es-UY',{maximumFractionDigits:n})
+const day=x=>x>0&&x<.01?fmt(x*86400)+' s':fmt(x,3)+' d'
+const row=(label,v,pass)=>'<div class="row"><span>'+label+'</span><b class="'+(pass==null?'':pass?'pass':'fail')+'">'+v+'</b></div>'
+const pressed=id=>$(id).getAttribute('aria-pressed')==='true'
+const press=(id,b)=>$(id).setAttribute('aria-pressed',String(b))
+const scene=observatory($('sky'),$('world'),$('hud'))
+$('motion').checked=!matchMedia('(prefers-reduced-motion:reduce)').matches
+const titles=['Supergigante azul','Viento rápido','Viento denso','Expansión breve','Sólo dispersión','Gas transparente','Recombinación roja','Energía insuficiente','GRO J1655−40']
+mode.innerHTML=Object.keys(w.presets).map((k,i)=>'<option value="'+k+'">'+titles[i]+'</option>').join('')
+const fields=[
+ ['M','Masa del agujero','M☉',3,60,.1],['acc','Acreción','M☉/año',-9,-4,0],['fuel','Reserva','M☉',-8,-1,0],
+ ['wind','Pérdida de masa','M☉/año',-9,-2,0],['v','Velocidad','km/s',100,6000,10],['r0','Radio inicial','GM/c²',2,6,0],['abs','Absorción','m²/kg',-8,-1,0],
+ ['d','Distancia','pc',100,50000,10],['av','Extinción Aᵥ','mag',0,6,.01],['limit','Límite V','mag',0,30,.1]]
+const field=([id,label,unit,lo,hi,step])=>'<div class="ctrl"><label for="'+id+'">'+label+'<span class="val"><input aria-label="'+label+' en '+unit+'" type="text" spellcheck="false" id="n'+id+'"><i>'+unit+'</i></span></label><input id="'+id+'" aria-label="'+label+'" type="range" min="'+lo+'" max="'+hi+'" step="'+(step||'any')+'"></div>'
+const group=(name,icon,start,end)=>'<div class="group"><h3>'+ico(icon)+name+'</h3>'+fields.slice(start,end).map(field).join('')+'</div>'
+$('controls').innerHTML=group('Motor central','orbit',0,3)+group('Viento','wind',3,7)
+$('viewInputs').innerHTML=fields.slice(7).map(field).join('')
+let p,r,ref,idx,anim=0,cursor=0,graph,similar,modified=false,referenceRadius
+function sync(){
+ for(const [id,,,lo,hi,step] of fields){
+  const el=$(id),input=$('n'+id)
+  el.value=step?p[id]:Math.log10(p[id])
+  el.style.setProperty('--fill',(el.value-lo)/(hi-lo)*100+'%')
+  input.value=(step?String(+p[id].toFixed(3)):p[id]<.001?p[id].toExponential(2):String(+p[id].toPrecision(4))).replace('.',',')
+  input.style.width=input.value.length+1+'ch'
+  el.setAttribute('aria-valuetext',input.value)
+ }
+}
+for(const [id,label,unit,lo,hi,step] of fields){
+ const el=$(id),input=$('n'+id),low=step?lo:10**lo,high=step?hi:10**hi
+ input.title='Valor entre '+low+' y '+high+' '+unit
+ input.onfocus=()=>input.select()
+ input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){sync();input.blur()}}
+ input.onchange=()=>{
+  const v=Number(input.value.trim().replace(',','.'))
+  if(!input.value.trim()||!Number.isFinite(v)||v<low||v>high){input.setCustomValidity(input.title);input.reportValidity();sync();return}
+  p[id]=step?+(Math.round(v/step)*step).toFixed(4):v;modified=true;run()
+ }
+ input.oninput=()=>input.setCustomValidity('')
+ el.oninput=()=>{p[id]=step?+el.value:10**+el.value;modified=true;run()}
+}
+function reset(){p={...w.presets[mode.value]};modified=false;run()}
+function run(){
+ stop();sync();fresh=true
+ r=w.simulate(p,240)
+ if(!modified||!referenceRadius)referenceRadius=r.ref.rp
+ ref=r.rows.indexOf(r.ref)
+ // Spend more screen time on observable changes without modifying the time grid.
+ let sum=0
+ r.playhead=r.rows.map((s,i)=>{
+   if(!i)return 0
+   const prev=r.rows[i-1],change=(s.M&&prev.M)?
+     Math.abs(s.rp-prev.rp)/r.ref.rp*.44+Math.min(.016,Math.abs(s.m[2]-prev.m[2])*.012):0
+   return sum+=.54/r.rows.length+change
+ })
+ r.playhead=r.playhead.map(t=>t/sum)
+ similar=w.duration(r,w.matches(r.ref.M)[0])
+ $('days').innerHTML=row('Suministro',day(r.b.engine))+row('Visible en V',day(r.observable))+row('Parecido UBVRI',day(similar))
+ $('gem').style.setProperty('--gem',w.rgb(r.ref.T))
+ $('last').textContent='/ '+day(r.rows.at(-1).t)
+ time.max=r.rows.length-1
+ $('reset').title=modified?'Descartar ajustes y restaurar escenario':'Restaurar escenario'
+ window.refreshAtlas?.();chart();seek(ref)
+}
+function plotSpectrum(s){
+ $('colorchip').style.background=s.M?w.rgb(s.T):'transparent'
+ if(!s.M){$('spectrum').innerHTML='<text x="135" y="60" text-anchor="middle" fill="#9ba5b5">Sin espectro térmico</text>';return}
+ const colors=['#8755ff','#576bff','#549efc','#36cdc3','#64d378','#e7d762','#ffa549','#fb614c','#d54568']
+ const planck=nm=>1/(nm**5*Math.expm1(14387768.775/nm/s.T))
+ const peak=planck(Math.min(780,Math.max(380,2897772/s.T)))
+ const points=Array.from({length:101},(_,i)=>(3+i*2.64).toFixed(1)+','+(91-82*planck(380+i*4)/peak).toFixed(2)).join(' ')
+ let svg='<defs><linearGradient id="rain">'+colors.map((c,i)=>'<stop offset="'+i/8+'" stop-color="'+c+'"/>').join('')+'</linearGradient><linearGradient id="fade" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#242424"/></linearGradient><mask id="shade"><rect width="270" height="92" fill="url(#fade)"/></mask></defs>'
+ svg+='<path d="M3 9H267M3 50H267M3 91H267" stroke="#2c3441" stroke-dasharray="2 4"/>'
+ svg+='<polygon points="3,91 '+points+' 267,91" fill="url(#rain)" mask="url(#shade)"/><polyline points="'+points+'" fill="none" stroke="url(#rain)" stroke-width="2.2"/><path d="M3 91H267" stroke="url(#rain)" stroke-width="2"/>'
+ for(const [x,txt,pos] of [[2,'380','start'],[82,'500','middle'],[148,'600','middle'],[211,'700','middle'],[269,'nm','end']])svg+='<text x="'+x+'" y="111" font-size="11" fill="#939daf" text-anchor="'+pos+'">'+txt+'</text>'
+ $('spectrum').innerHTML=svg
+}
+function render(){
+ const s=r.rows[idx],b=r.b,m=w.matches(s.M)[0],gro=mode.value==='gro'&&s.m,excess=gro&&10**(.4*(15.1-s.m[5]))
+ const active=s.ok&&s.m[2]<=p.limit&&m.err<=.1&&!(excess>1)
+ const msg={energy:'La acreción no aporta suficiente energía para expulsar este viento.',thin:'El gas no alcanza la profundidad óptica necesaria.',scatter:'Hay dispersión, pero la absorción no alcanza para producir un continuo térmico.'}
+ let reason=msg[b.status]||(!s.thick?'La columna de gas aún es insuficiente.':!s.M?'La emisión está fuera de la tabla de color.':s.ion<.9?'La recombinación del hidrógeno invalida la opacidad adoptada.':s.t>b.engine?'Se agotó la reserva. La emisión residual tiene mucha incertidumbre.':b.gamma<1||b.force>1?'El impulso radiativo estimado es insuficiente.':s.rth<s.trap?'Los fotones siguen atrapados fuera de la capa térmica.':!s.ok?'La fotosfera se está formando. Su color es aproximado.':s.m[2]>p.limit?'La fuente es más débil que el límite de observación.':m.err>.1?'Ninguna plantilla coincide en los cuatro colores dentro de 0,10 mag.':'Los cuatro colores coinciden dentro de 0,10 mag. El resultado depende de la absorción supuesta.')
+ if(gro)reason=(excess>1?'El viento supera el flujo total medido. ':reason+' ')+'Swift midió v = 15,10 el 10 abr 2005. El modelo da '+fmt(s.m[5])+' mag ('+fmt(excess)+'× el flujo).'
+ $('flag').innerHTML=ico(active?'check':'info')+(excess>1?'Excede Swift':active?'Parecido posible':s.M?'Resultado exploratorio':'Sin continuo térmico')
+ $('notice').classList.toggle('pass',active)
+ $('alert').textContent=reason
+ const cut=pressed('cut')
+ $('phase').textContent=!s.M?'Sin emisión térmica':s.t>b.engine?'Emisión residual':s.rp<.9*b.steady?'En expansión':'Fase luminosa'
+ $('phase').style.setProperty('--phase',s.M?w.rgb(s.T):'#767e8b')
+ $('legend').textContent=cut?'Corte esquemático':'Color intrínseco'
+ $('empty').hidden=!!s.M
+ $('empty').textContent=({energy:'Energía insuficiente',thin:'Gas transparente',scatter:'Sólo dispersión'})[b.status]||'Sin color asignado'
+ const ratio=r.ref.rp/(referenceRadius||1)
+ const scale=1+.32*Math.tanh(Math.log(Math.max(.0001,ratio))*.95)
+ scene({color:w.rgb(s.T),size:s.M?Math.min(1.33,scale*s.rp/r.ref.rp):0,heat:s.rth/s.rp,inside:s.rin/s.rp,
+   light:s.M?Math.max(0,Math.min(1.5,Math.log10(1+s.L/w.Ls)/5.5)):0,
+   cut,labels:pressed('labels'),animate:$('motion').checked,ok:!!s.M,velocity:Math.sqrt(p.v/1200),
+   physical:fmt(s.rp/w.Rs,s.rp<w.Rs?3:1)+' R☉',therm:fmt(s.rth/w.Rs,s.rth<w.Rs?3:1)+' R☉'})
+ const metric=(name,v,unit,n)=>'<div><span>'+name+'</span><b>'+fmt(s.M?v:null,v<1&&v>0?3:n)+' <i>'+unit+'</i></b></div>'
+ $('metrics').innerHTML=metric('T. de color',s.T,'K',0)+metric('Radio fotosférico',s.rp/w.Rs,'R☉',1)+metric('Luminosidad',s.L/w.Ls,'L☉',0)+metric('Brillo aparente',s.m?.[2],'mag')
+ plotSpectrum(s)
+ $('indices').innerHTML=row('Color B−V',s.M?fmt(s.M[1]-s.M[2],3)+' mag':'—')+row('Magnitud absoluta Mᵥ',fmt(s.M?.[2]))+row('Temperatura efectiva',s.M?fmt(s.te,0)+' K':'—')
+ $('type').textContent=m?.type||'—'
+ $('diff').innerHTML=[0,1,3,4].map(i=>{
+    const v=m?.diff[i],size=m?Math.min(50,Math.abs(v)*250):0
+    return '<div class="row delta"><span>'+'UBVRI'[i]+'−V</span><div class="track">'+(m?'<i style="left:'+(v<0?50-size:50)+'%;width:'+size+'%;'+(Math.abs(v)>.1?'background:var(--gold)':'')+'"></i>':'')+'</div><code>'+(v>0?'+':'')+fmt(v,3)+'</code></div>'
+ }).join('')+row('Diferencia máxima',m?fmt(m.err,3)+' mag':'—',m?m.err<=.1:null)
+ $('checks').innerHTML=row('Profundidad τ ≥ ⅔',fmt(s.tau),s.tau>=2/3)+row('Termalización τₑ ≥ 1',fmt(s.eff),s.eff>=1)+row('Costo del viento',fmt(100*b.mech/b.power,1)+' %',b.mech<b.power)+row('Fuerza requerida / disponible',fmt(b.force),b.force<=1)+row('H ionizado · LTE',s.ion==null?'—':fmt(s.ion*100,1)+' %',s.ion>=.9)+row('Fin de opacidad térmica',b.status==='ready'?day(b.off):'—')
+ $('radii').innerHTML=[['Base del viento',s.rin],['Termalización',s.rth],['Equivalente',s.rbb],['Fotosfera',s.rp]].map(([key,v])=>row(key,s.M?fmt(v/w.Rs)+' R☉':'—')).join('')
+ $('when').textContent=day(s.t)
+ time.setAttribute('aria-valuetext',day(s.t))
+ mark()
+}
+function chart(){
+ const W=$('graph').clientWidth,H=$('graph').clientHeight
+ if(!W||!r)return
+ const key=$('axis').selectedIndex,values=r.rows.map(s=>s.M?[s.m[2],s.rp/w.Rs,s.T,s.L/w.Ls][key]:null)
+ const good=values.filter(v=>v!=null),lo=Math.min(...good),hi=Math.max(...good)
+ const left=hi>9999?62:41,right=W-10
+ const x=i=>left+i*(right-left)/(values.length-1),y=v=>12+(H-42)*(key?hi-v:v-lo)/(hi-lo||1)
+ graph={x,y,values,left,right,H}
+ let grid='',line='',path='',lastValid
+ for(let i=0;i<=values.length;i++){
+   const v=values[i]
+   if(v!=null){
+     if(!line)line='M'+x(i)+' '+(H-30)+'L'
+     line+=x(i).toFixed(2)+' '+y(v).toFixed(2)+' ';lastValid=i
+   }else if(line){path+=line+'L'+x(lastValid)+' '+(H-30)+'Z';line=''}
+ }
+ if(good.length)for(const f of [0,.5,1]){
+   const v=lo+(hi-lo)*f
+   grid+='<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#292e39" stroke-dasharray="3 4"/><text x="'+(left-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,hi>100?0:1)+'</text>'
+ }
+ const ticks=W>480?[0,.25,.5,.75,1]:[0,.5,1]
+ for(const f of ticks){
+   const i=Math.round(f*(values.length-1))
+   grid+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="'+(f===0?'start':f===1?'end':'middle')+'">'+day(r.rows[i].t)+'</text>'
+ }
+ const color=['#ffc083','#82ddce','#accaff','#eac0ff'][key]
+ $('plot').innerHTML='<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".26"/><stop offset="1" stop-color="'+color+'" stop-opacity=".015"/></linearGradient></defs><g font-size="11" fill="#94a0b4">'+grid+'</g><path fill="url(#area)" d="'+path+'"/><path stroke="'+color+'" fill="none" stroke-width="1.9" d="'+path.replace(/M[\d.]+ [\d.]+L/g,'M').replace(/L[\d.]+ [\d.]+Z/g,'')+'"/><path d="M'+x(ref)+' 2V'+(H-27)+'" stroke="#c0c6d2" stroke-dasharray="4 4" opacity=".6"/>'+(good.length?'':'<text x="50%" y="46%" text-anchor="middle" fill="#92a1b6">Sin curva térmica</text>')
+ mark()
+}
+function mark(){
+ if(!graph||idx==null)return
+ const {values,x,y,H}=graph,v=values[idx]
+ $('marker').innerHTML='<path stroke="#ffffff99" d="M'+x(idx)+' 3V'+(H-27)+'"/>'+(v==null?'':'<circle cx="'+x(idx)+'" cy="'+y(v)+'" r="8" fill="#ffffff24"/><circle cx="'+x(idx)+'" cy="'+y(v)+'" r="4" fill="#fff"/>')
+}
+function seek(i){idx=Math.max(0,Math.min(r.rows.length-1,Math.round(i)));time.value=idx;cursor=i;render()}
+function pick(e){
+ const {left,right}=graph
+ const x=e.clientX-$('graph').getBoundingClientRect().left
+ return Math.round(Math.max(0,Math.min(1,(x-left)/(right-left)))*time.max)
+}
+let drag=false
+time.onpointerdown=e=>{e.preventDefault();stop();time.focus({preventScroll:true});time.setPointerCapture(e.pointerId);drag=true;seek(pick(e))}
+time.onpointermove=e=>{
+ const i=pick(e)
+ if(drag)seek(i)
+ const h=$('hover')
+ h.hidden=false;h.textContent=day(r.rows[i].t)+'  ·  '+fmt(graph.values[i])+' '+['mag','R☉','K','L☉'][$('axis').selectedIndex]
+ h.style.left=Math.max(0,Math.min(graph.right-h.offsetWidth,graph.x(i)-h.offsetWidth/2))+'px'
+}
+time.onlostpointercapture=time.onpointercancel=time.onpointerup=()=>{drag=false;$('hover').hidden=true}
+time.onpointerleave=()=>{$('hover').hidden=true}
+time.oninput=()=>{stop();seek(+time.value)}
+$('axis').onchange=chart
+new ResizeObserver(chart).observe($('graph'))
+function playButton(pause){
+ $('play').innerHTML=ico(pause?'pause':'play')
+ $('play').title=pause?'Pausar':'Reproducir'
+ $('play').setAttribute('aria-label',$('play').title)
+}
+function stop(){cancelAnimationFrame(anim);anim=0;playButton(false)}
+let fresh=true
+function play(){
+ if(anim){stop();return}
+ if(fresh||idx>=+time.max)seek(0)
+ fresh=false
+ playButton(true)
+ let last=performance.now(),pos=r.playhead[idx],next=idx
+ function step(now){
+   pos+=Math.min(now-last,140)*Number($('speed').value)/18000;last=now
+   while(next<+time.max&&r.playhead[next+1]<=pos)next++
+   if(next!==idx)seek(next)
+   if(pos>=1){if(!pressed('loop')){stop();return}pos=0;next=0}
+   anim=requestAnimationFrame(step)
+ }
+ anim=requestAnimationFrame(step)
+}
+$('play').onclick=play
+$('loop').onclick=()=>press('loop',!pressed('loop'))
+$('start').onclick=()=>{stop();seek(0);fresh=false}
+$('ref').onclick=()=>{stop();seek(ref);fresh=false}
+time.addEventListener('pointerdown',()=>fresh=false)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+time.addEventListener('input',()=>fresh=false)
+for(const id of ['cut','outside'])$(id).onclick=()=>{press('cut',id==='cut');press('outside',id!=='cut');render()}
+for(const id of ['photo','physics'])$(id).onclick=()=>{
+  const show=id==='photo'
+  press('photo',show);press('physics',!show)
+  $('photopane').hidden=!show;$('physpane').hidden=show
+}
+$('labels').onclick=()=>{press('labels',!pressed('labels'));render()}
+$('motion').onchange=render
+$('focus').onclick=()=>{
+ const expanded=document.body.classList.toggle('zoom')
+ const text=expanded?'Salir de vista ampliada':'Ampliar visor'
+ $('focus').innerHTML=ico(expanded?'shrink':'expand')
+ $('focus').title=text;$('focus').setAttribute('aria-label',text)
+}
+$('help').onclick=$('info').onclick=()=>{stop();$('guide').showModal()}
+$('close').onclick=()=>$('guide').close()
+document.onkeydown=e=>{
+ if($('explorer').open||$('guide').open||e.target.matches('input[type=text],select'))return
+ if(e.key==='Escape'&&document.body.classList.contains('zoom'))$('focus').click()
+ if(e.code==='Space'&&!e.repeat&&!e.target.closest('button')&&$('studio').clientWidth){e.preventDefault();play()}
+}
+const panels=document.querySelectorAll('[data-panel]')
+function panel(active){
+ for(const button of panels){
+   const show=button.dataset.panel===active
+   button.setAttribute('aria-pressed',show)
+   $(button.dataset.panel).classList.toggle('chosen',show)
+ }
+ if(active!=='studio')stop()
+}
+panels.forEach(b=>b.onclick=()=>panel(b.dataset.panel))
+panel('studio')
+$('csv').onclick=()=>{
+ const a=[[...Object.keys(p),'day','tau','tau_eff','Rph_solar','Rbb_solar','L_solar','Teff_K','Tcol_K','MU','MB','MV','MR','MI','M_UVOT_v','app_U','app_B','app_V','app_R','app_I','app_UVOT_v','eligible']]
+ for(const s of r.rows)a.push([...Object.values(p),s.t,s.tau,s.eff,s.rp/w.Rs,s.rbb/w.Rs,s.L/w.Ls,s.te||null,s.T||null,...(s.M||Array(6)),...(s.m||Array(6)),+s.ok])
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([a.map(row=>row.join(',')).join('\r\n')],{type:'text/csv'}));link.download='BH20-'+mode.value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+mode.onchange=$('reset').onclick=()=>{fresh=true;reset()}
+reset()
+// Scientific summaries. The priority is pedagogical, not a likelihood.
+const Signals=(()=>{
+ const defaults={rv:50,astro:5,mag:.05,color:.03}
+ const span=(samples,field)=>{
+   let min=Infinity,max=-Infinity,lo=0,hi=0
+   samples.forEach((s,j)=>{
+     const v=s[field]
+     if(v<min){min=v;lo=j}
+     if(v>max){max=v;hi=j}
+   })
+   return {min,max,lo,hi,range:max-min}
+ }
+ function entry(id,value,unit,axis,j,ok,strength,rule,why=''){
+   const priority=ok?(strength>=2?1:strength>=1?2:3):0
+   return {id,value,unit,axis,j,ok:!!ok,strength:ok?strength:0,priority,rule,why}
+ }
+ const sort=a=>a.sort((u,v)=>(u.priority||4)-(v.priority||4)||v.strength-u.strength)
+ function binary(p,t=defaults,model=Binary.solve(p),rows=null){
+   const b=model,ring=rows||Array.from({length:721},(_,i)=>b.state(i/720))
+   const {T,R,U,G,av}=p
+   const star=Wind.mags(T,R,av),gas=G?Wind.mags(U,G,av):null
+   // B and V centroids share the same geometry for uniform projected discs.
+   const ratio=gas?10**(-.4*(gas[1]-star[1])):0
+   let single=true,double=true,extended=false,peak=0,maxCID=0,peakCID=0,maxX=0,peakX=0
+   for(const [j,s] of ring.entries()){
+     if(s.peaks===2)single=false
+     else double=false
+     if(s.extended)extended=true
+     const fb=s.vs/(s.vs+ratio*s.vg)
+     s.cid=(fb-s.f)*(s.cs-s.cg)*s.x*b.mas*1000
+     s.npeaks=s.peaks
+     s.tint=s.BV-(star[1]-star[2])
+     if(Math.abs(s.cid)>maxCID){maxCID=Math.abs(s.cid);peakCID=j}
+     if(Math.abs(s.px)*1000>maxX){maxX=Math.abs(s.px)*1000;peakX=j}
+     if(s.sep>ring[peak].sep)peak=j
+   }
+   const q=ring[peak],k=b.K,starFraction=q.f,gasShare=1-q.f,usable=starFraction>=.2
+   const mf=p.P*86400*(k*1000)**3/(2*Math.PI*6.67430e-11*Wind.Ms)
+   const v=span(ring,'V'),bv=span(ring,'BV')
+   const shift=q.BV-(star[1]-star[2]),contrast=Math.abs(shift)
+   const mix=Math.min(starFraction,gasShare)>=.05
+   const ast=single&&!extended
+   const geom=extended?'El diámetro de una componente alcanza la FWHM.':!single?'La imagen tiene dos máximos en alguna fase.':''
+   const rvNote=usable?'':'La estrella aporta menos del 20 % de V en cuadratura.'
+   const idxBV=Math.abs(bv.max-q.BV)>=Math.abs(bv.min-q.BV)?bv.hi:bv.lo
+   const list=[
+     entry('mass',mf,'M☉','rv',peak,mf>=3&&usable,2,'f(M) ≥ 3 M☉ y aporte estelar ≥ 20 % en V.',rvNote),
+     entry('rv',k,'km/s','rv',peak,k>=t.rv&&usable,k/t.rv,'K★ ≥ '+t.rv+' km/s y aporte estelar ≥ 20 % en V.',rvNote),
+     entry('ast',maxX,'µas','px',peakX,ast&&maxX>=t.astro,maxX/t.astro,'Máx. |Xᵥ| ≥ '+t.astro+' µas y un pico en toda la órbita.',geom),
+     entry('cid',maxCID,'µas','cid',peakCID,ast&&maxCID>=t.astro,maxCID/t.astro,'Máx. |Xʙ − Xᵥ| ≥ '+t.astro+' µas y un pico en toda la órbita.',geom),
+     entry('dip',v.range,'mag','V',v.hi,v.range>=t.mag,v.range/t.mag,'Recorrido de V ≥ '+t.mag+' mag.'),
+     entry('color',bv.range,'mag','BV',idxBV,bv.range>=t.color,bv.range/t.color,'Recorrido de B−V ≥ '+t.color+' mag.'),
+     entry('gray',v.range,'mag','V',v.hi,v.range>=t.mag&&bv.range<t.color,1,'ΔV ≥ '+t.mag+' mag y recorrido de B−V < '+t.color+' mag.'),
+     entry('blend',gasShare*100,'% gas','sep',peak,ast&&mix,0,'Un pico en V siempre. Cada componente aporta ≥ 5 % en cuadratura.',geom),
+     entry('tint',shift,'mag','tint',peak,ast&&contrast>=t.color,contrast/t.color,'|B−V combinado menos B−V estelar| ≥ '+t.color+' mag en cuadratura. Un pico siempre.',geom),
+     entry('split',q.sep,'mas','npeaks',peak,!extended&&!single&&!double,1,'El número de máximos en V cambia entre 1 y 2 durante la órbita.',extended?geom:''),
+     entry('null',100*maxX/(b.a*b.mas*1000),'% de a','px',peak,ast&&mix&&maxX<=.01*b.a*b.mas*1000,0,'Máx. |Xᵥ| ≤ 1 % de la separación angular máxima, mezcla ≥ 5 % por componente y un pico siempre.',geom),
+     entry('dark',gasShare*100,'% gas','rv',peak,G===0,0,'Radio del gas = 0. Control sin emisión óptica del compañero.'),
+     entry('inside',b.rs/R,'R★','sep',peak,b.rs<R,0,'Distancia del centro estelar al baricentro < 1 radio estelar.')
+   ]
+   const warning=b.invalid?'Los cuerpos se intersecan. Corregí los radios o el período.':b.warning?'Se excede el control de Roche. Revisá los radios o el período.':''
+   if(warning)for(const z of list)Object.assign(z,{value:null,ok:false,priority:0,strength:0,why:warning})
+   return {list:sort(list),warning,blocked:!!warning,model:b}
+ }
+ function wind(p,t=defaults,r=Wind.simulate(p,240)){
+   const s=r.ref,b=r.b,j=r.rows.indexOf(s),star=Wind.matches(s.M)[0],duration=Wind.duration(r,star)
+   const visible=s.ok&&s.m[2]<=p.limit
+   const warning={energy:'El motor no puede sostener este viento.',thin:'Gas ópticamente delgado.',scatter:'Falta termalización.'}[b.status]||(!s.ok?'Al corte fallan controles físicos. Revisá Pruebas físicas.':!visible?'El viento al corte está bajo el límite de brillo.':'')
+   const list=[
+    entry('match',star?.err??null,'mag',0,j,visible&&star.err<=.10,star&&star.err<=.05?2:1,'Al corte, máximo residuo UBVRI ≤ 0,10 mag, visible y con controles físicos.'+(star?' Plantilla '+star.type+'.':''),warning),
+    entry('lasting',duration,'d',0,j,duration>=30,duration/30,'≥ 30 días acumulados con parecido, visibilidad y controles físicos.'),
+    entry('hot',s.T||null,'K',2,j,visible&&s.T>=20000,s.T/20000,'Al corte, T de color ≥ 20.000 K con visibilidad y controles.',warning),
+    entry('large',s.M?s.rp/Wind.Rs:null,'R☉',1,j,visible&&s.rp/Wind.Rs>=100,s.rp/Wind.Rs/100,'Al corte, radio ≥ 100 R☉ con visibilidad y controles.',warning),
+    entry('scatter',b.effMax,'τ efectiva',1,j,b.status==='scatter',0,'τ ≥ 2/3 y τ efectiva < 1 al corte con energía suficiente.'),
+    entry('recomb',s.ion==null?null:s.ion*100,'% ionizado',2,j,s.ion!=null&&s.ion<.9,0,'Fracción ionizada estimada < 90 % al corte. Advierte una limitación.'),
+    entry('energy',100*b.mech/b.power,'% potencia',3,j,b.status==='energy',0,'El costo mecánico iguala o supera la potencia de acreción.')
+   ]
+   return {list:sort(list),warning,blocked:false}
+ }
+ function bank(bin,p){
+   const all=[],seen=new Set()
+   function add(input,label){
+     const k=JSON.stringify(Object.keys(p).map(key=>input[key]))
+     if(seen.has(k))return
+     seen.add(k);all.push({p:input,label})
+   }
+   add({...p},'Ajustes actuales')
+   const bases=[p,...(bin?Object.keys(Binary.presets).filter(id=>id!=='trialAtlas').map(Binary.preset):Object.entries(Wind.presets).filter(([id])=>id!=='trialAtlas').map(([,q])=>q))]
+   for(const [j,a] of bases.entries()){
+     const put=o=>add({...a,...o},j?'Ejemplo del catálogo':'Variante de tus ajustes')
+     put({})
+     if(bin){
+       for(const inc of [0,45,75,88,90]){
+         put({inc});put({inc,G:0});put({inc,U:a.T})
+         put({inc,d:120});put({inc,d:3000,fwhm:800})
+       }
+       for(const fwhm of [.01,.1,1,7,800])put({fwhm})
+       for(const d of [50,300,1200,8000])put({d})
+       for(const U of [a.T,6000,25000])put({U})
+       put({G:0})
+       const Rgas=Math.round(100*a.R*Math.sqrt(a.M/a.m))/100
+       if(Rgas<=20)put({G:Rgas,U:a.T,inc:35})
+     }else{
+       for(const abs of [.0000001,.001,.015])put({abs})
+       for(const f of [.1,10])put({fuel:Math.max(1e-8,Math.min(.1,a.fuel*f))})
+     }
+   }
+   return all
+ }
+ function distance(p,q){
+   let n=0,sum=0
+   for(const k of Object.keys(p))if(q[k]!==p[k]){
+     n++;sum+=Math.abs(p[k]-q[k])/Math.max(Math.abs(p[k]),Math.abs(q[k]))
+   }
+   return {n,sum}
+ }
+ function search(bin,p,t,ids){
+   const pool=bank(bin,p),out=[]
+   for(const sample of pool){
+     const {list,blocked}=(bin?binary:wind)(sample.p,t)
+     const hits=ids.map(id=>list.find(x=>x.id===id))
+     if(!blocked&&hits.every(x=>x?.ok))out.push({...sample,hits,...distance(p,sample.p)})
+   }
+   return {n:pool.length,out:out.sort((a,b)=>a.n-b.n||a.sum-b.sum)}
+ }
+ return {binary,wind,defaults,search,bank}
+})()
+
+;
+// Title, short public explanation, how to test it, extended interpretation, competing explanation.
+const Catalog={
+ mass:['Masa mínima del compañero',
+ 'Aunque sólo veamos las líneas de una estrella, la rapidez con que gira y el tiempo que tarda en volver ponen un piso a la masa de lo que la acompaña.',
+ 'Medí las velocidades de absorción en ambas cuadraturas y ajustá el período con varias vueltas. Comprobá que las líneas sigan a la estrella.',
+ 'En una órbita circular f(M) = PK★³/(2πG) = M³ sen³ i/(M+m)². La cota f(M) ≤ M se refiere al compañero de la estrella medida. Una inclinación pequeña oculta parte de la velocidad. Una incertidumbre relativa pequeña en K pesa aproximadamente el triple en f. El corte de 3 M☉ sirve para explorar el visor y no establece la naturaleza del objeto. En una órbita excéntrica habría que introducir (1−e²)³ᐟ².',
+ 'Una estrella luminosa mal identificada o una pareja interior también puede aportar esa masa. Con datos reales hay que revisar el espectro y las alternativas múltiples.'],
+ rv:['Vaivén de las líneas estelares',
+ 'La estrella se acerca y se aleja con cada vuelta. Hasta en una imagen que parece inmóvil, las líneas del espectro deberían alternar entre el azul y el rojo.',
+ 'Compará las fases 25 % y 75 %. La diferencia de velocidad entre ambas es 2K★. Buscá el mismo período en varias líneas.',
+ 'K★ = 2πr★ sen i/P. Con P fijo importa el reparto de masas, que fija la distancia de la estrella al eje. Vista de frente, la órbita da K★ = 0. El visor calcula la velocidad del centro estelar. El requisito de 20 % de luz estelar es un filtro exploratorio de dilución, insuficiente para asegurar que puedan medirse las líneas.',
+ 'Una binaria de dos estrellas también produce velocidades periódicas. La irradiación puede desplazar el centro de formación de cada línea.'],
+ ast:['Una luz que se desplaza',
+ 'Un telescopio puede registrar un punto único cuyo centro describe una órbita diminuta. La cámara puede seguirlo aunque la cruz del centro de masa quede quieta en otro marco.',
+ 'Seguí el fotocentro en V y compará posiciones en fases opuestas. Ajustá también paralaje y movimiento propio antes de atribuir una órbita.',
+ 'Fuera de eclipses, Xᵥ = (f★,V − m/(M+m)) a sen(2πφ)/d en radianes si a y d comparten unidades. Con la misma órbita física el ángulo cae como 1/d. Se toma el máximo absoluto de la coordenada X respecto del baricentro y se exige un único máximo de la imagen en todas las fases.',
+ 'Los desplazamientos instrumentales o una tercera fuente cercana pueden imitar movimiento. La resolución de imagen y la precisión del centroide son magnitudes distintas.'],
+ cid:['El centro cambia con el filtro',
+ 'Si el gas aporta más luz azul que la estrella, la imagen en B se corre hacia el gas. En V puede quedar más cerca de la estrella. El sistema sigue pareciendo un solo punto en V.',
+ 'Observá en B y V casi al mismo tiempo, primero en una cuadratura y después en la opuesta. En la órbita ideal el desplazamiento cambia de signo.',
+ 'Se recalculan los pesos de flujo en cada banda manteniendo las áreas visibles y sus primeros momentos. En ausencia de eclipses Xʙ − Xᵥ = (f★,B − f★,V) a sen(2πφ)/d. El visor verifica la mezcla puntual en V. El corrimiento en B es el del centroide total y no presupone que un catálogo en B lo registre como fuente única.',
+ 'Dos estrellas de diferentes temperaturas, refracción atmosférica cromática y errores de registro entre filtros también desplazan el centro.'],
+ dip:['Eclipse en el brillo',
+ 'Una componente pasa por delante de la otra. Cuando oculta la región que más contribuye en V, el sistema pierde luz y el número de magnitud aumenta.',
+ 'Mirá los mínimos de flujo cerca del 0 % y del 50 % de fase. Compará su profundidad y duración respecto de las cuadraturas.',
+ 'El recorrido ΔV = Vmáx − Vmín equivale a 2,5 log₁₀(Fmáx/Fmín). Hay solapamiento proyectado si a |cos i| < R★ + Rgas con radios positivos. El modelo resta el área oculta de dos discos uniformes. La caída es más profunda si oculta una fracción mayor del flujo. Un gas de radio cero no eclipsa en esta aproximación.',
+ 'Las binarias estelares eclipsantes son un control esencial. El parpadeo de acreción o la absorción variable requieren verificar la repetición en fase.'],
+ color:['Cambio de color en eclipse',
+ 'Al taparse la fuente más azul, la mezcla se vuelve más roja. La estrella puede mantener la misma temperatura durante todo el episodio.',
+ 'Compará B−V en los eclipses y fuera de ellos. Una subida de B−V indica enrojecimiento. Medí ambos filtros con suficiente cercanía temporal.',
+ 'B−V depende del cociente de flujos totales normalizados por sus ceros. Aquí se informa máximo menos mínimo durante la órbita. Sólo cambia la mezcla de áreas visibles, porque las temperaturas y la extinción son fijas. Si los espectros son proporcionales, el cociente permanece constante incluso al caer mucho el flujo.',
+ 'Dos estrellas ordinarias de distinta temperatura, polvo variable o mediciones no simultáneas pueden producir cambios similares.'],
+ gray:['Eclipse casi sin cambio de color',
+ 'El sistema pierde brillo, pero la proporción entre luz azul y visual cambia muy poco. Esto puede suceder cuando lo ocultado tiene colores parecidos al resto.',
+ 'Alineá las curvas de B y V por fase y compará la profundidad en magnitudes. Reducí el umbral de color para ver si el caso sigue clasificando.',
+ 'Se combina un recorrido de V por encima del umbral de brillo con un recorrido de B−V inferior al de color. Dos fuentes con espectros iguales satisfacen el límite acromático exacto. Un cambio por debajo de la tolerancia puede ser distinto de cero.',
+ 'Una ocultación por material gris o la falta de precisión en B también darían una señal débil de color.'],
+ blend:['Dos luces, un solo punto',
+ 'Dos emisores pueden caer dentro de la misma mancha de luz del telescopio. Aunque se vea una sola fuente, ambos aportan al brillo.',
+ 'Aumentá la distancia o el ancho FWHM. En cuadratura revisá el reparto de flujos y recorré toda la órbita buscando un segundo pico.',
+ 'Se cuentan los máximos de dos imágenes gaussianas del mismo ancho en V. El límite depende de su separación proyectada y del contraste. El criterio exige un pico en toda la malla y al menos 5 % por emisor en cuadratura. La suma de flujos puede dar colores imposibles de asignar de manera única a una temperatura.',
+ 'Una alineación casual de dos objetos también se mezcla en la imagen. Una órbita compartida requiere evidencia temporal.'],
+ tint:['Color aparente alterado',
+ 'La luz del gas cambia el color que le asignaríamos a la estrella si creyéramos que toda la señal procede de ella. Puede pasar incluso sin variación de color a lo largo de la órbita.',
+ 'Compará el color combinado con el de la estrella sola en fase 25 %. Un signo negativo señala una mezcla más azul. Ajustá el radio del gas a cero como control.',
+ 'Se resta (B−V)★ del color combinado en cuadratura con la misma extinción. La gráfica de esta ficha mantiene esa estrella de referencia en todas las fases. Aumentar el área emisora hace que la mezcla se aproxime al color del gas. El umbral se evalúa en valor absoluto. La referencia estelar es conocida porque se introdujo en el modelo.',
+ 'Si la temperatura estelar o el polvo se estiman mal, se puede inferir un exceso inexistente. La irradiación real de la compañera queda fuera de este modelo.'],
+ split:['De uno a dos picos',
+ 'La separación que vemos cambia cuando los cuerpos giran. En algunos momentos aparece un segundo máximo y en otros se funden.',
+ 'Probá la binaria amplia. Compará cuadraturas y conjunciones en la vista a distancia. Probá después una imagen menos nítida.',
+ 'Con dos gaussianas de igual brillo, la bifurcación ideal ocurre al superar dos desviaciones estándar de separación. Para intensidades desiguales se necesita más separación. El ancho FWHM es 2√(2 ln 2) veces esa desviación. El visor comprueba los máximos de la mezcla analítica en V.',
+ 'El muestreo del detector, la saturación o un ancho instrumental variable pueden hacer desaparecer un pico. Dos máximos matemáticos no garantizan dos detecciones.'],
+ null:['Fotocentro casi inmóvil',
+ 'Puede haber una órbita real y casi ningún movimiento del centro de la luz. Ocurre cuando las fracciones de masa y de luz están muy equilibradas.',
+ 'Compará la posición del rombo con la cruz. Variá sólo la temperatura del gas y mirá cómo reaparece el movimiento. Contrastá con la velocidad radial.',
+ 'En cuadratura sin eclipses la fracción angular es |f★,V − m/(M+m)|. En toda la malla se exige que el desplazamiento máximo X sea a lo sumo 1 % de a/d. Se pide mezcla apreciable de dos fuentes. La cancelación puede desaparecer en otro filtro.',
+ 'Un desplazamiento angular pequeño por gran distancia es otro mecanismo. El cociente normalizado usado aquí separa en parte esos dos efectos.'],
+ dark:['Compañero sin luz óptica',
+ 'La estrella puede ser la única fuente visible aunque gire alrededor de otro cuerpo. La órbita se investiga por el movimiento de la estrella.',
+ 'Dejá el radio del gas en cero. Compará la velocidad estelar y la curva del fotocentro. Después aumentá el radio para ensayar contaminación.',
+ 'Es un control impuesto. El modelo anula el flujo del gas y su sección de ocultación. Si el brillo proviene sólo de la estrella, el centro luminoso coincide con su posición proyectada. No se calculan la sombra del horizonte ni la lente gravitatoria.',
+ 'Una fuente por debajo del límite de sensibilidad puede parecer oscura. Esta configuración no mide una cota observacional de su luminosidad.'],
+ inside:['Eje dentro de la estrella',
+ 'La estrella más masiva recorre un círculo tan pequeño que el eje común puede atravesar su propio volumen. Su centro sigue moviéndose.',
+ 'Usá la cámara baricéntrica y observá la cruz en cuadratura. Variá las masas y el período para ver cuándo el eje sale de la estrella.',
+ 'En órbita circular la distancia real de la estrella al baricentro es r★ = aM/(M+m). Se exige r★/R★ < 1. El cálculo usa distancias físicas. La proyección de una cruz sobre el disco durante una conjunción, por sí sola, no decide si el eje está dentro.',
+ 'Es una propiedad geométrica. Una estrella que orbita a otra estrella también puede cumplirla.'],
+ match:['Colores de una estrella',
+ 'Un viento puede parecerse a un espectro estelar en varios filtros simultáneos. Una coincidencia de color deja abierta la cuestión de qué produce la luz.',
+ 'Mirá la plantilla de Pickles al final del suministro. Inspeccioná la banda de mayor diferencia y buscá espectros o brillo absoluto para intentar romper el parecido.',
+ 'La métrica es el menor, entre 39 plantillas, del máximo de cuatro residuos absolutos en U−V, B−V, R−V e I−V. Los colores son intrínsecos y comparten V. Se exige visibilidad y paso de los controles del modelo. El criterio no ajusta líneas ni magnitud absoluta.',
+ 'El polvo y la variedad de espectros estelares afectan la comparación. El ejemplo azul se eligió buscando semejanza.'],
+ lasting:['Parecido durante semanas',
+ 'El viento tiene que crecer antes de adquirir un aspecto estelar. La reserva de materia decide cuánto tiempo puede alimentarse.',
+ 'Mové la reserva manteniendo las tasas fijas. Compará la duración del suministro con el tiempo de parecido UBVRI.',
+ 'Se suman intervalos cuyos dos extremos pasan visibilidad, controles físicos y el umbral de 0,10 mag en cuatro colores contra la misma plantilla elegida al corte. Los intervalos pueden ser discontinuos. La reserva alimenta conjuntamente la acreción y el viento.',
+ 'Una ventana calculada con tasas constantes no es una duración observada. El muestreo irregular puede ocultar interrupciones.'],
+ hot:['Continuo azul caliente',
+ 'Si sale mucha energía por una superficie relativamente pequeña, la luz puede ser muy azul. El color que vemos también depende de dónde el gas absorbió y volvió a emitir los fotones.',
+ 'Compará temperatura de color y efectiva al corte. Modificá la absorción y revisá si la solución sigue superando los controles físicos.',
+ 'La temperatura efectiva obedece a L = 4πσRph² Tef⁴. En la aproximación gris, si la capa de termalización es más profunda, la temperatura de color puede superar a Tef. El tinte ilustrado corresponde a la luz intrínseca.',
+ 'Una estrella caliente también produce un continuo azul. Falta demostrar que el gas tenga la opacidad supuesta.'],
+ large:['Fotosfera extensa',
+ 'Una salida de gas lenta y densa puede impedir que la luz escape hasta alcanzar un radio enorme.',
+ 'Compará el radio físico con el radio equivalente de cuerpo negro. Reducí la pérdida de masa del viento y comprobá el efecto sobre ambos.',
+ 'En el límite estacionario del modelo Rph ≈ 1,5 κ Ṁw/(4πv). Un episodio corto puede terminar antes de que se alcance ese valor. Se exige que al corte se cumplan los controles y el límite V.',
+ 'Una envoltura muy grande podría englobar la binaria. La aproximación esférica y la opacidad uniforme se deben revisar en ese caso.'],
+ scatter:['Dispersión sin termalización',
+ 'La luz puede rebotar muchas veces sin que el gas consiga imponerle su propio color. El visor evita asignar una temperatura térmica a ese caso.',
+ 'Aumentá la absorción en el escenario de dispersión y revisá cuándo la profundidad efectiva supera la unidad.',
+ 'La prueba compara τ = κΣ y τ efectiva = √(3κabsκ) Σ. Si la absorción es pequeña, la primera puede ser grande mientras la segunda sigue por debajo de uno. El resultado es un límite del modelo de cuerpo negro.',
+ 'El disco aún podría verse o iluminar otras regiones. Ausencia de continuo calculado no significa oscuridad.'],
+ recomb:['Recombinación del hidrógeno',
+ 'El gas frío puede recuperar electrones ligados y volverse menos eficaz para dispersar la luz. Un color rojo calculado así requiere precaución.',
+ 'Revisá H ionizado en Pruebas físicas y compará con la temperatura efectiva. Tratá este resultado como señal de que falla una aproximación.',
+ 'El diagnóstico usa Saha para hidrógeno en equilibrio local. El umbral del 90 % sirve de advertencia. El cálculo mantiene fija la opacidad electrónica y no realimenta la ionización en el transporte.',
+ 'La fotoionización por rayos X y los metales alteran el balance. Este ejemplo no demuestra que se forme una gigante roja.'],
+ energy:['Viento sin energía suficiente',
+ 'El motor no puede levantar y acelerar tanto gas con la energía asignada. Es una combinación de control que el visor debe rechazar.',
+ 'Bajá la tasa del viento o su velocidad. Revisá el costo mecánico antes de interpretar cualquier temperatura.',
+ 'Se compara Ṁw(v²/2 + GM/R₀) con 0,1 Ṁacc c². Si el cociente alcanza uno se agota el presupuesto radiativo. La eficiencia y el estado inicial del gas son supuestos.',
+ 'Un mecanismo de lanzamiento diferente cambiaría el costo. El rechazo afecta a esta parametrización física.']
+}
+
+;
+const isBinary=false
+;
+;(()=>{
+ const bin=isBinary,dlg=$('explorer'),threshold={...Signals.defaults},selected=new Set()
+ const label=bin?'Binaria':'Viento'
+ const number=x=>!Number.isFinite(x)?'—':Math.abs(x)<1e-9?'0':Math.abs(x)<.001||Math.abs(x)>=1e6?x.toExponential(2).replace('.',','):x.toLocaleString('es-UY',{maximumFractionDigits:4})
+ const value=z=>z.value==null?'Sin estimación':number(z.value)+' '+z.unit
+ const title=id=>Catalog[id][0]
+ const badge=z=>'<span class="tag t'+z.priority+'">'+(z.ok?'P'+z.priority:'—')+'</span>'
+ const describe=q=>fields.map(([k,name])=>name+' = '+q[k]).join(' · ')
+ let data,active,restore=null,mark=''
+ const chosen=()=>selected.size?[...selected]:[active]
+ const find=id=>data.list.find(z=>z.id===id)
+ const status=z=>z.ok?'P'+z.priority:data.blocked?'Sin evaluar':'Fuera del criterio'
+ function refresh(){
+   data=bin?Signals.binary(p,threshold,b,rows):Signals.wind(p,threshold,r)
+   const passing=data.list.filter(z=>z.ok)
+   $('pill').textContent=passing.length
+   $('ranking').innerHTML='<div class="rankHeader"><button id="moreSignals">Huellas prioritarias ↗</button>'+(restore?'<button id="undo">Deshacer</button>':'<span>'+passing.length+' / '+data.list.length+'</span>')+'</div>'+
+    (passing.length?passing.slice(0,3).map(z=>'<button class="quick" data-key="'+z.id+'">'+badge(z)+'<span>'+title(z.id)+'</span></button>').join(''):'<p>'+(data.warning||'Ninguna regla activa. Buscá otro ejemplo.')+'</p>')+
+    (mark?'<button class="tracked" id="watched">'+title(mark)+' · '+status(find(mark))+'</button>':'')
+   $('moreSignals').onclick=()=>open()
+   for(const el of $('ranking').querySelectorAll('.quick'))el.onclick=()=>open(el.dataset.key)
+   if($('watched'))$('watched').onclick=()=>open(mark)
+   if($('undo'))$('undo').onclick=()=>{
+     const previous=restore;restore=null;mark='';mode.value=previous.mode
+     if(previous.mode==='trialAtlas')setTrial(previous.p)
+     $('watch').hidden=true;load(previous.p);$('axis').selectedIndex=previous.axis;chart();seek(previous.index)
+   }
+   if(dlg.open){list();sheet()}
+ }
+ function load(params){
+   p={...params}
+   if(bin){
+     for(const [k,,,,,step] of fields)$(k).value=step?p[k]:Math.log10(p[k])
+     calculate()
+   }else{referenceRadius=0;modified=true;run()}
+ }
+ function open(key){
+   stop()
+   active=key||mark||data.list[0].id
+   $('scope').textContent=label+'  /  '+mode.selectedOptions[0].textContent
+   $('query').value=''
+   $('method').open=false
+   list();sheet()
+   dlg.showModal()
+   $('query').blur()
+ }
+ const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ function list(){
+   const q=clean($('query').value)
+   const hits=data.list.filter(z=>clean(Catalog[z.id].join(' ')).includes(q))
+   $('count').textContent=data.list.filter(z=>z.ok).length+' activas de '+data.list.length+' · '+(bin?'una órbita':'un episodio')
+   $('signalList').innerHTML=hits.map(z=>'<div class="indexItem '+(active===z.id?'reading':'')+'"><input type="checkbox" aria-label="Pedir '+title(z.id)+'" value="'+z.id+'" '+(selected.has(z.id)?'checked':'')+'><button data-id="'+z.id+'">'+badge(z)+'<span>'+title(z.id)+'</span></button></div>').join('')||'<p>Sin coincidencias para ese texto.</p>'
+   for(const el of $('signalList').querySelectorAll('button'))el.onclick=()=>{
+     active=el.dataset.id
+     for(const x of $('signalList').children)x.classList.toggle('reading',x===el.parentElement)
+     sheet()
+   }
+   for(const el of $('signalList').querySelectorAll('input'))el.onchange=()=>{
+     if(el.checked)selected.add(el.value);else selected.delete(el.value)
+     footer()
+   }
+   footer()
+ }
+ function footer(){
+   $('request').textContent=selected.size?selected.size+' huella'+(selected.size>1?'s juntas':' seleccionada'):title(active)
+   $('clearSelection').hidden=!selected.size
+   $('recipeHint').textContent=selected.size?chosen().map(title).join(' + '):'Usá las casillas para combinar varias huellas.'
+ }
+ function trace(z){
+   if(data.blocked)return ''
+   const values=bin?rows.map(s=>s[z.axis]*(z.axis==='px'?1000:1)):r.rows.map(s=>s.M?[s.m[2],s.rp/w.Rs,s.T,s.L/w.Ls][z.axis]:null)
+   const valid=values.filter(v=>v!=null)
+   if(!valid.length)return '<p>Sin curva térmica para este control.</p>'
+   const lo=Math.min(...valid),hi=Math.max(...valid),x=j=>j*460/(values.length-1)+3
+   const y=v=>hi-lo<1e-9?30:6+48*((bin?z.axis==='V':z.axis===0)?v-lo:hi-v)/(hi-lo)
+   let path='',first=true
+   values.forEach((v,j)=>{if(v==null){first=true;return}path+=(first?'M':'L')+x(j).toFixed(2)+' '+y(v).toFixed(2);first=false})
+   const axis=bin?[...$('axis').options].find(o=>o.value===z.axis).text:$('axis').options[z.axis].text
+   return '<div class="mini"><div><b>'+axis+'</b><span>'+(bin?'Fase '+number(z.j/720*100)+' %':'Fin del suministro')+'</span></div><svg viewBox="0 0 466 60"><path d="M3 30H463" stroke="#2c4158" stroke-dasharray="3 4"/><path d="'+path+'" fill="none" stroke="#8dcaff" stroke-width="1.8"/><path d="M'+x(z.j)+' 0v60" stroke="#fdc58d" stroke-dasharray="3 2"/>'+(values[z.j]!=null?'<circle fill="#ffc790" cx="'+x(z.j)+'" cy="'+y(values[z.j])+'" r="4"/>':'')+'</svg><span>Rango de la curva · '+number(lo)+' a '+number(hi)+(bin?'':' · tiempo no uniforme')+'</span></div>'
+ }
+ function sheet(){
+   const z=find(active),[name,intro,action,physics,alternative]=Catalog[active]
+   const pos=data.list.indexOf(z)+1
+   $('reading').innerHTML='<div class="kicker">'+(z.ok?'Prioridad '+z.priority+' · Puesto '+pos:status(z))+'</div><h2>'+name+'</h2>'+
+    '<div class="readingValue">'+value(z)+'</div><p class="ruleText">'+z.rule+'</p>'+
+    (z.why?'<p class="signalWarn">'+z.why+'</p>':'')+
+    trace(z)+'<h3>Qué esperar</h3><p>'+intro+'</p><h3>Cómo comprobarlo</h3><p>'+action+'</p>'+
+    '<details id="science"><summary>Explicación avanzada</summary><p>'+physics+'</p><h3>Qué puede confundirnos</h3><p>'+alternative+'</p></details>'+
+    '<button id="locate" '+(data.blocked?'disabled':'')+'>Localizar en el visor ↗</button>'
+   $('locate').onclick=()=>locate(active)
+   $('reading').parentElement.scrollTop=0;footer()
+ }
+ function locate(key){
+   if($('recipes').open)$('recipes').close()
+   if(dlg.open)dlg.close()
+   panel('studio')
+   mark=key
+   const z=find(key)
+   if(bin){
+     $('axis').value=z.axis
+     press('far',key==='split'||key==='blend')
+     $('anchor').value='bary';press('labels',true)
+   }else{
+     $('axis').selectedIndex=z.axis
+     fresh=false
+     $(['energy','scatter','recomb'].includes(key)?'physics':'photo').click()
+   }
+   chart();seek(z.j);refresh()
+   const banner=$('watch')
+   banner.hidden=false;banner.textContent='◎ '+title(key)+' · '+value(z)+'  ×'
+   banner.onclick=()=>{mark='';banner.hidden=true;refresh()}
+ }
+ function setTrial(q){
+   if(!mode.querySelector('option[value=trialAtlas]'))mode.add(new Option('Ensayo de huellas','trialAtlas'))
+   if(bin)Binary.presets.trialAtlas=Binary.keys.map(k=>q[k])
+   else Wind.presets.trialAtlas={...q}
+   mode.value='trialAtlas'
+ }
+ function possibilities(){
+   const ids=chosen(),head=ids.map(title).join(' + ')
+   $('recipes').showModal()
+   $('solutions').innerHTML='<h3>'+head+'</h3><p>Evaluando configuraciones completas…</p>'
+   setTimeout(()=>{
+     if(!$('recipes').open)return
+     const {n,out}=Signals.search(bin,p,threshold,ids)
+     const shown=out.slice(0,3)
+     $('solutions').innerHTML='<h3>'+head+'</h3><p>'+out.length+' de '+n+' configuraciones cumplen todas las reglas. '+(shown.length?'Primero se muestran las que modifican menos controles. Son ejemplos de simulación.':'Esta búsqueda finita no prueba imposibilidad. Probá quitar un requisito o cambiar los umbrales.')+'</p>'+
+       shown.map(({p:q,hits,n:count},j)=>{
+         const changes=fields.filter(([k])=>p[k]!==q[k]).map(([k,name,u])=>'<div class="row"><span>'+name+'</span><b>'+number(p[k])+' → '+number(q[k])+' '+u+'</b></div>').join('')
+         return '<section><h3>'+(count?'Ejemplo '+(j+1)+' · '+count+' ajuste'+(count===1?'':'s'):'Ya ocurre en tu sistema')+'</h3>'+changes+
+           '<p class="resultValues">'+hits.map(h=>title(h.id)+' · '+value(h)).join('<br>')+'</p><details><summary>Todos los parámetros</summary><p>'+describe(q)+'</p></details>'+
+           '<button class="gold" data-use="'+j+'">'+(count?'Aplicar y ver':'Ver en el visor')+'</button></section>'
+       }).join('')
+     $('recipes').scrollTop=0
+     for(const el of $('solutions').querySelectorAll('[data-use]'))el.onclick=()=>{
+       const sol=shown[+el.dataset.use]
+       if(sol.n){
+         restore={p:{...p},mode:mode.value,axis:$('axis').selectedIndex,index:+time.value}
+         setTrial(sol.p)
+         load(sol.p)
+       }
+       locate(ids.includes(active)?active:ids[0])
+     }
+   },45)
+ }
+ function exportList(){
+   const text=['# BH Research 2.0 · '+label,'Base de partida · '+mode.selectedOptions[0].textContent,describe(p),
+    'Reglas exploratorias. La prioridad no representa una probabilidad de detección o clasificación.',data.warning,
+    ...data.list.map((z,j)=>['## '+(j+1)+' · '+title(z.id),status(z)+' · '+value(z),z.rule,z.why,...Catalog[z.id].slice(1)].filter(Boolean).join('\n\n'))].join('\n\n')
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));link.download='Huellas-'+label+'.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ }
+ $('atlas').onclick=()=>open()
+ $('closeAtlas').onclick=()=>dlg.close()
+ $('query').oninput=list
+ $('inverse').onclick=possibilities
+ $('back').onclick=()=>$('recipes').close()
+ $('clearSelection').onclick=()=>{selected.clear();list()}
+ $('exportList').onclick=exportList
+ if(bin){
+   const labels={rv:'Velocidad · km/s',astro:'Desplazamiento · µas',mag:'Brillo · mag',color:'Color · mag'}
+   $('thresholds').innerHTML=Object.keys(threshold).map(k=>'<label>'+labels[k]+'<input id="lim'+k+'" type="number" value="'+threshold[k]+'" step="any" min="0.000001" max="1000000"></label>').join('')+'<button id="standard">Restaurar umbrales</button>'
+   for(const k of Object.keys(threshold))$('lim'+k).onchange=e=>{
+     const x=e.target.valueAsNumber
+     if(x>=.000001&&x<=1e6)threshold[k]=x
+     e.target.value=threshold[k];refresh()
+   }
+   $('standard').onclick=()=>{Object.assign(threshold,Signals.defaults);for(const k of Object.keys(threshold))$('lim'+k).value=threshold[k];refresh()}
+ }
+ window.refreshAtlas=()=>{
+   refresh()
+   $('watch').hidden=!mark
+   if(mark)$('watch').textContent='◎ '+title(mark)+' · '+value(find(mark))+'  ×'
+ }
+ refresh();chart()
+ function byHash(){
+   const key=location.hash.slice(1)
+   if(find(key))open(key)
+   if(key.startsWith('ejemplo-')&&find(key.slice(8))){
+     const id=key.slice(8)
+     stop()
+     const sol=Signals.search(bin,bin?Binary.preset('gro'):Wind.presets.mimic,Signals.defaults,[id]).out[0]
+     if(sol){
+       Object.assign(threshold,Signals.defaults)
+       if(bin)for(const k in threshold)$('lim'+k).value=threshold[k]
+       selected.clear();setTrial(sol.p);load(sol.p);locate(id);open(id)
+     }
+   }
+ }
+ window.addEventListener('hashchange',byHash)
+ byHash()
+})()
+
+</script>
+</body></html>

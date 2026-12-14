@@ -39,7 +39,7 @@ p{margin:0;color:#cddcea;font-size:15px}
 @media(max-width:480px){.rail{padding:7px;gap:6px}.rail a,.rail button{font-size:13px}.rail button{padding:8px 10px}.inner{padding:17px}.extra{display:none}}
 @media print{:host{display:none!important}}
 </style>
-<div class="rail"><a href="${base}index.html"><span>◈</span>Inicio<span class="extra"> · BH Research</span></a><button id="menu" aria-haspopup="dialog">Módulos ▾</button><button id="ask" aria-haspopup="dialog" aria-keyshortcuts="F1">? Ayuda</button></div>
+<div class="rail"><a href="${base}index.html"><span>◈</span>BH Research <b style="color:#84ecd3">2.0</b><span class="extra"> · Inicio</span></a><button id="menu" aria-haspopup="dialog">Módulos ▾</button><button id="ask" aria-haspopup="dialog" aria-keyshortcuts="F1">? Ayuda</button></div>
 <dialog aria-labelledby="bh-heading"><div class="head"><b id="bh-name"></b><button autofocus id="close">Cerrar ×</button></div><div class="inner"><h2 id="bh-heading"></h2><div id="content"></div></div></dialog>`
 const el=q=>ui.querySelector(q),dialog=el('dialog')
 function open(type){

@@ -3,3 +3,13 @@
 @media(max-width:600px){
  body:has(bh-tools) input[type=file]{min-width:0;max-width:100%}
 }
+body:has(#analyze) .mast,body:has(#analyze) .actions{flex-wrap:wrap}
+body:has(#analyze) .title{gap:14px;flex-wrap:wrap}
+#analyze{margin-top:12px}
+body:has(#analyze) .title h1{font-size:clamp(24px,3vw,34px)}
+@media(max-width:700px){
+ body:has(#analyze) .actions{gap:6px;justify-content:start}
+ body:has(#analyze) .actions button{flex:auto;padding:8px 6px}
+ body:has(#analyze) .preset{flex-wrap:wrap}
+ body:has(#analyze) .preset select{min-width:0;max-width:100%}
+}

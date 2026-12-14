@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparador de huellas · BH Research 2.0</title>
+<link rel="stylesheet" href="portada.css?v=2.0"><link rel="stylesheet" href="ajustes.css?v=2.0">
+<script src="portal.js?v=2.0" defer></script><script src="barra.js?v=2.0" data-root="" data-id="huella" defer></script>
+<script src="huella.js?v=2.0" defer></script>
+<style>
+main{padding-top:30px}h1{font-size:clamp(32px,4vw,46px)}p,label{font-size:14px;color:var(--dim)}#lab{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:20px;margin-top:22px}
+section,aside{padding:20px;border:1px solid var(--line);background:#0b1929;border-radius:16px;min-width:0}
+section{background:linear-gradient(#0f253b,#091529)}button,select,input{font:inherit;color:inherit;accent-color:var(--mint);max-width:100%;min-width:0;cursor:pointer}
+select,button{background:#16283e;border:1px solid #365069;padding:9px;border-radius:8px;font-size:14px}button:hover{border-color:var(--mint)}#run{color:#062022;background:var(--mint);min-width:96px}
+label{display:block;margin:12px 0}aside input,select{display:block;width:100%;margin-top:6px}
+canvas{width:100%;height:clamp(280px,42vh,520px);display:block}#time{width:60%;flex:1}.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+b,output{color:var(--mint)}#message{color:var(--amber);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 0}.stats div{background:#06101d;padding:12px;border-radius:8px;font-size:13px;color:var(--dim)}.stats strong{display:block;font-size:18px;color:white}
+#reading{margin-top:16px}#now{font-variant-numeric:tabular-nums}.rose{color:#ffa4c6}h3{margin-top:15px}
+@media(max-width:850px){#lab{grid-template-columns:1fr}section,aside{padding:12px}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:16px}}
+</style></head><body><main>
+<small>BH RESEARCH 2.0 · TIEMPO / BRILLO / COLOR</small>
+<h1>Comparador de huellas</h1>
+<p>Seguí el movimiento en tres dimensiones. La curva turquesa muestra el modelo y los <span class="rose">puntos rosas</span> tus mediciones.</p>
+<div id="lab"><section><div class="line"><h2 id="source">Trayectoria</h2><output id="now"></output></div>
+<canvas id="space" aria-label="Trayectoria de magnitud g y color g menos r a lo largo del tiempo"></canvas>
+<div class="line"><button id="run">▶ Recorrer</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="Tiempo de la trayectoria"></div>
+<div id="stats" class="stats"></div><p id="reading"></p><p id="rms"></p>
+</section><aside><h2>Representación</h2>
+<label>Escala<select id="scale"><option value="raw">Física · días y magnitudes</option><option value="origin">Desplazamiento desde el inicio</option><option value="amp">Amplitud normalizada</option><option value="both">Forma y tiempo normalizados</option></select></label>
+<label>Giro de la trayectoria<input id="yaw" type="range" min="-180" max="180" value="30"></label>
+<p id="loss"></p>
+<h3>Modelo</h3><label>Curva CSV del simulador<input type="file" id="model" accept=".csv"></label>
+<p><a href="transferencia.html">Generar una simulación ↗</a></p>
+<h3>Fotometría propia</h3><label>CSV · day,g,r,eg,er<input type="file" id="obs" accept=".csv"></label>
+<button id="clear">Quitar mediciones</button> <button id="forget">Descartar modelo</button>
+<p id="message" role="status"></p>
+<p><a href="guia.html">Formatos y métodos ↗</a></p></aside></div>
+<details open><summary>¿Cómo leo las diferencias?</summary><p>El gráfico dibuja hasta 3.000 muestras del modelo. Los ejes se ajustan a la ventana y la dirección vertical indica mayor brillo. Los indicadores y residuos usan la serie completa en unidades físicas. Las vistas normalizadas usan el rango del modelo para ambas series. Una banda constante conserva escala unitaria. La trayectoria de ejemplo es una función ilustrativa.</p><p>La velocidad radial y la fracción de luz estelar provienen del simulador cuando están disponibles. Si el gas aporta solo continuo y la fracción de la estrella en g aproxima la fracción junto a una línea, esa fracción estima cuánto ancho equivalente se conservaría. La emisión de líneas o una fracción local diferente invalidan esta aproximación.</p><p>La coincidencia depende de la época, los filtros, la extinción y el muestreo. El RMS descriptivo no estima una probabilidad de identificación.</p></details>
+</main><footer>BH Research 2.0 · Dario Giménez · <a href="index.html">Inicio</a></footer></body></html>
