@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><script src="portal.js?v=20c" defer></script><script src="barra.js?v=20c" data-root="" data-id="viento" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<head><meta charset="utf-8"><script src="portal.js?v=20e" defer></script><script src="barra.js?v=20c" data-root="" data-id="viento" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BH Research · Fotosferas de viento · Huellas 2.0</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101012;--frame:#2b2b2d;--ink:#f3f5fb;--muted:#a6a5a4;--gold:#ffc083;--success:#ffb580;--mono:"Cascadia Mono",Consolas,monospace;--pad:clamp(18px,1.65vw,32px);--gap:clamp(13px,2.15vh,28px);--head:66px}
@@ -255,9 +255,99 @@ body.zoom{overflow:hidden}
 }
 @media(max-width:440px){.brand{display:none}#atlas{gap:4px;font-size:12px}.actions{gap:1px}.views a{padding:5px 6px}header{gap:5px;padding:0 7px}#help,#csv{padding:6px}#explorer small{display:block;max-width:145px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}
 
-@media(max-width:550px){header .brand{display:none}.views a{font-size:12px;padding:4px}.views{gap:0}header{padding:0 4px;gap:3px}#atlas,#help,#csv{padding:5px}}</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20c"></head>
+@media(max-width:550px){header .brand{display:none}.views a{font-size:12px;padding:4px}.views{gap:0}header{padding:0 4px;gap:3px}#atlas,#help,#csv{padding:5px}}</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20c"><style>
+.orbit #studio{container-type:inline-size}
+.wind-bar,.wind-tools,.remote-title,.remote-data label{display:flex;align-items:center;justify-content:space-between}
+.wind-bar{background:#141415;border-bottom:1px solid #303031;gap:6px;flex:none;padding:9px 15px;flex-wrap:wrap}
+.wind-tools{gap:4px}
+#split{font-size:12px;border:1px solid #414144;margin-right:5px;padding:7px 11px}
+#split[aria-pressed=true]{color:#ffd1a7;background:#30221b;border-color:#704930}
+.wind-bar button{min-height:31px}
+.wind-bar #labels[aria-pressed=true]{color:#ffbf84}
+#studio #watch{position:static;transform:none;align-self:center;white-space:normal;max-width:95%;margin:4px 0}
+#wind-views{display:grid;grid-template-columns:minmax(0,1fr) clamp(212px,32%,400px);flex:1;min-height:246px;position:relative}
+#wind-views:not([data-layout=both]){grid-template-columns:100%}
+#wind-views #stage{min-width:0;min-height:0}
+#stage .viewfoot{left:17px;right:17px;bottom:12px;font-size:11px;text-shadow:0 1px 4px #000}
+#stage #empty{inset:68% 0 auto;width:max-content;max-width:95%;margin:auto;padding:5px 9px;border-radius:4px;background:#111218cc;color:#dedde0}
+#remote{min-width:0;min-height:0;display:flex;flex-flow:column;background:#0c0c10;border-left:1px solid #3a3839;isolation:isolate}
+.remote-field{flex:1;position:relative;min-height:110px;overflow:hidden}
+#remote-canvas{position:absolute;inset:0;width:100%;height:100%}
+.remote-title,#remote-caption{position:absolute;left:15px;right:15px;text-shadow:0 1px 5px #000;pointer-events:none}
+.remote-title{top:13px;font-weight:600;font-size:13px;color:#faf6f0;gap:4px}
+#remote-state{font:11px var(--mono);color:#d8c2a9}
+#remote-caption{bottom:10px;color:#dedbe0;font-size:12px;text-align:center}
+.remote-data{padding:13px 16px 9px;background:linear-gradient(115deg,#19181c,#151416);border-top:1px solid #302f34}
+.remote-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5px}
+.remote-values span{font-size:11px;display:block;color:#bdbabc}
+.remote-values b{font:500 15px/1.7 var(--mono);letter-spacing:-.6px;color:#f7f4f1}
+.remote-values>div:not(:first-child){text-align:center}
+.remote-values>div:last-child{text-align:right}
+#remote .remote-data label{margin-top:9px;font-size:12px;color:#d9d6d6}
+#remote-pc{color:var(--gold);font:13px var(--mono)}
+#remote input{margin:3px 0;width:100%;height:19px}
+[data-layout=far] #remote{border:0}
+[data-layout=far] .remote-data{display:grid;grid-template-columns:minmax(270px,1fr) minmax(150px,.85fr);gap:0 8%;align-content:center;padding:12px 4%}
+[data-layout=far] .remote-values{grid-row:1/3}
+#wind-views[data-layout=far] label{margin:0}
+@container (max-width:800px){
+ .remote-data{padding:10px 10px 6px}
+ .remote-values b{font-size:13px}
+ .remote-values span{font-size:10.5px}
+ .wind-bar{padding:7px 9px}
+ .wind-bar .seg button{padding:6px 9px;gap:4px}
+ .remote-title{font-size:12px;left:10px;right:10px}
+ #remote-state{font-size:10px}
+ #remote-caption{font-size:11px;left:6px;right:6px}
+ #stage .viewfoot{left:10px;right:10px}
+}
+@container (max-width:630px){
+ .wind-bar .seg .ic{display:none}
+ .wind-bar .seg button{padding:5px 8px}
+ .wind-tools{gap:0}
+ #split{margin-right:1px;gap:5px;padding:6px}
+ #stage .viewfoot{font-size:10px}
+}
+@container (max-width:560px){
+ #wind-views[data-layout=both]{min-height:341px;grid-template-columns:100%;grid-template-rows:minmax(216px,1fr) 125px}
+ [data-layout=both] #remote{border:0;border-top:1px solid #38363a;display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,55%)}
+ [data-layout=both] .remote-data{border:0;border-left:1px solid #302f34;align-content:center;padding-inline:9px}
+ #wind-views[data-layout=both] .remote-title{justify-content:center;top:6px;flex-wrap:wrap;gap:2px 6px;font-size:11px}
+ #wind-views[data-layout=both] #remote-caption{bottom:5px;line-height:1.1;font-size:10px}
+ [data-layout=far] .remote-data{display:block;padding:10px 15px}
+ #wind-views[data-layout=far] label{margin-top:5px}
+ #stage .viewfoot{bottom:7px}
+ #stage #empty{font-size:10px}
+ #stage #legend{max-width:46%;text-align:right}
+}
+@container (max-width:410px){
+ .wind-bar{gap:3px;padding:6px;justify-content:center}
+ .wind-bar .seg button,#split{font-size:11px;padding:5px}
+ .wind-bar .icon{width:28px;padding:4px}
+ #split .ic{display:none}
+ .wind-bar .ic{width:15px}
+ #wind-views[data-layout=both] #remote-state{display:none}
+ .remote-values b{font-size:12px}
+}
+@container (max-width:325px){
+ .wind-bar{justify-content:space-between}
+ .wind-bar .seg{flex:1}
+ .wind-bar .seg button{flex:1}
+ .wind-tools{flex:auto}
+ #wind-views[data-layout=both] #remote{grid-template-columns:1fr 168px}
+ [data-layout=both] .remote-data{padding-inline:6px}
+ .remote-values b{font-size:11px}
+ .remote-values span{font-size:10px}
+}
+.orbit #studio{overflow:auto}
+.orbit #studio:has([data-layout=both]){min-height:705px}
+@media(max-width:1050px){.orbit:not(.zoom) #studio:has([data-layout=both]){min-height:810px}}
+@media(max-width:660px){.orbit:not(.zoom) #studio:has([data-layout=both]){min-height:790px}}
+.orbit.zoom #studio{min-height:0!important}
+#studio .wind-bar,#studio #timeline,#studio #metrics{flex-shrink:0}
+</style></head>
 <body data-page="viento" class="orbit">
-<div class="bh-heading"><div><h1>Fotosfera de viento</h1><p>Explorá cuándo el gas expulsado puede parecer una estrella.</p></div><div class="bh-ops"><button id="atlas" aria-label="Abrir atlas de huellas">Huellas <b id="pill"></b></button><div class="actions"><button id="help" aria-label="Guía del visor" data-icon="help"><span>Modelo</span></button><button id="csv" data-icon="download" aria-label="Exportar CSV"><span>Exportar CSV</span></button></div>
+<div class="bh-heading"><div><h1>Fotosfera de viento</h1><p>Compará el gas que rodea al agujero negro con lo que verías desde la Tierra.</p></div><div class="bh-ops"><button id="atlas" aria-label="Abrir atlas de huellas">Huellas <b id="pill"></b></button><div class="actions"><button id="help" aria-label="Guía del visor" data-icon="help"><span>Modelo</span></button><button id="csv" data-icon="download" aria-label="Exportar CSV"><span>Exportar CSV</span></button></div>
 </div></div><nav id="mobile"><button data-panel="studio" data-icon="orbit">Visor</button><button data-panel="left" data-icon="sliders">Parámetros</button><button data-panel="right" data-icon="wave">Análisis</button></nav>
 <main id="bh-main" tabindex="-1">
 <aside id="left">
@@ -268,16 +358,43 @@ body.zoom{overflow:hidden}
  <details id="observer"><summary data-icon="eye">Observación</summary><div id="viewInputs"></div></details>
 </aside>
 <div id="studio">
- <section id="stage">
-  <div class="viewtop">
-   <div class="seg"><button id="outside" data-icon="orbit" aria-pressed="true">Exterior</button><button id="cut" data-icon="layers" aria-pressed="false">Corte</button></div>
-   <div class="tool"><button id="labels" class="icon" data-icon="ruler" title="Mostrar medidas" aria-label="Mostrar medidas" aria-pressed="true"></button><button id="focus" class="icon" title="Ampliar visor" aria-label="Ampliar visor" data-icon="expand"></button></div>
-  </div>
-  <canvas id="sky" aria-hidden="true"></canvas><canvas id="world" aria-label="Simulación del viento y su fotosfera"></canvas>
+<div class="wind-bar">
+ <div class="seg" role="group" aria-label="Vista principal">
+  <button id="cut" data-icon="layers" aria-pressed="true">Corte</button>
+  <button id="outside" data-icon="orbit" aria-pressed="false">Exterior</button>
+  <button id="farOnly" data-icon="eye" aria-pressed="false">A distancia</button>
+ </div>
+ <div class="wind-tools">
+  <button id="split" aria-pressed="true" title="Mostrar las dos vistas juntas" aria-controls="wind-views"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM14 4V20"/></svg>Comparar</button>
+  <button id="labels" class="icon" data-icon="ruler" title="Mostrar medidas y posición del agujero negro" aria-label="Mostrar medidas y posición del agujero negro" aria-pressed="true"></button>
+  <button id="focus" class="icon" title="Ampliar visor" aria-label="Ampliar visor" data-icon="expand"></button>
+ </div>
+</div>
+<button hidden id="watch" title="Quitar seguimiento"></button>
+<div id="wind-views" data-layout="both">
+ <section id="stage" aria-label="Estructura del viento">
+  <canvas id="sky" aria-hidden="true"></canvas><canvas id="world" aria-label="Corte del viento con el agujero negro en el centro"></canvas>
   <svg id="hud" aria-hidden="true"></svg>
   <div id="empty" hidden></div>
-  <button hidden id="watch" title="Quitar seguimiento"></button><div class="viewfoot"><span id="phase"></span><span id="legend">Color intrínseco</span></div>
+  <div class="viewfoot"><span id="phase"></span><span id="legend">Corte esquemático</span></div>
  </section>
+ <section id="remote" aria-label="Vista a distancia">
+  <div class="remote-field">
+   <canvas id="remote-canvas" role="img" aria-label="Aspecto aparente de la fuente a distancia"></canvas>
+   <div class="remote-title">A distancia <span id="remote-state"></span></div>
+   <div id="remote-caption"></div>
+  </div>
+  <div class="remote-data">
+   <div class="remote-values">
+    <div><span>Brillo V</span><b id="remote-v"></b></div>
+    <div><span>Color B−V</span><b id="remote-bv"></b></div>
+    <div title="Diámetro angular de la fotosfera en milisegundos de arco"><span>Ø en mas</span><b id="remote-size"></b></div>
+   </div>
+   <label for="remote-range">Distancia <output id="remote-pc" for="remote-range"></output></label>
+   <input type="range" id="remote-range" min="100" max="50000" step="10" aria-label="Distancia de la vista en pársecs">
+  </div>
+ </section>
+</div>
  <div id="metrics"></div>
  <section id="timeline">
   <div class="sectionTitle"><h2 data-icon="chart">Evolución</h2>
@@ -311,8 +428,13 @@ body.zoom{overflow:hidden}
 </main>
 <dialog id="guide"><div class="sectionTitle"><h2 data-icon="help">Guía del simulador</h2><button id="close" class="icon" aria-label="Cerrar" data-icon="close"></button></div>
 <h3>Explorá el viento</h3><p>Elegí un escenario y ajustá los controles. Pulsá un valor para escribirlo con precisión. La reserva de materia alimenta tanto al viento como a la acreción. La absorción es una hipótesis del modelo.</p>
-<h3>Exterior y corte</h3><p>La esfera representa gas alrededor del agujero negro. Su borde está en la profundidad óptica 2/3. El tono parte del color CIE del continuo intrínseco. La textura, el halo y el movimiento de las partículas son ilustrativos. El brillo de pantalla está comprimido y la escala se adapta al escenario. El polvo sólo afecta a las magnitudes aparentes.</p>
-<p>El corte sitúa la capa de termalización y la base del viento a sus radios relativos. El punto central identifica al agujero negro y exagera su tamaño. El radio equivalente corresponde al cuerpo negro que emitiría la misma luminosidad a la temperatura de color.</p>
+<h3>Comparar el viento con la vista a distancia</h3>
+<p>El visor abre el corte y la vista a distancia en el mismo instante. Con <b>Exterior</b> ves la superficie completa. Con <b>A distancia</b> queda solo el campo observado. <b>Comparar</b> activa o quita el cuadro lateral. La regla oculta las marcas del esquema.</p>
+<p>El punto negro del corte señala el centro y está agrandado. El indicador sobre el exterior marca una posición oculta. El modelo de viento no incluye la luz de una compañera, del disco ni de una corona. La fotosfera representa la capa de profundidad óptica 2/3.</p>
+<p>El tono del esquema usa el color CIE intrínseco. La vista a distancia usa las magnitudes aparentes del modelo, incluida la extinción. El tinte de pantalla aproxima el enrojecimiento mediante las bandas R, V y B. El índice B−V se calcula directamente de las magnitudes aparentes. Los valores menores de V indican mayor brillo.</p>
+<h3>Qué representa el punto de luz</h3>
+<p>El diámetro angular en milisegundos de arco es 2.000 × radio fotosférico en unidades astronómicas / distancia en pársecs, en la aproximación de ángulo pequeño. Se compara con una referencia de 1 segundo de arco. La mancha central usa un perfil gaussiano ilustrativo. El brillo está comprimido, el halo y las estrellas de fondo son gráficos. No se simula una exposición calibrada.</p>
+<p>Si V supera el límite elegido se retira la fuente central. «Sin predicción en V» significa que el modelo no proporciona fotometría térmica para ese instante. «Estimación» indica que falló alguna de las pruebas físicas. Una imagen puntual no identifica el objeto ni prueba que sea una estrella. Ajustá la extinción y el límite en Parámetros → Observación.</p>
 <h3>Tiempo y controles</h3><p>Arrastrá sobre la curva o usá las flechas del teclado con el gráfico seleccionado. La escala amplía el inicio y la cola del episodio. La línea discontinua marca el fin del suministro. En magnitudes V los valores menores significan más brillo. La tecla espacio reproduce y pausa. Escape sale de la vista ampliada.</p>
 <label class="toggle"><input type="checkbox" id="motion"> Animar la textura y el viento</label>
 <h3>Cómo leer los resultados</h3><p>El espectro muestra Bλ de Planck normalizado al máximo visible. Las barras comparan los colores del modelo con la plantilla más próxima, con V como referencia. El centro equivale a cero y los extremos a ±0,20 mag. Los valores numéricos conservan la diferencia completa.</p>
@@ -628,10 +750,22 @@ function observatory(bg,canvas,hud){
  }
  function guide(rad,thermal,baseR,ok){
    const {cut,labels,physical,therm}=config
-   const key=[rad,thermal,baseR,cut,labels,physical,therm,ok].join('/')
+   const key=[rad,thermal,baseR,cut,labels,physical,therm,ok,config.mass].join('/')
    if(key===labelsKey)return
    labelsKey=key
-   if(!labels||!ok){hud.innerHTML='';return}
+   const gap=min(19,max(11,R*.12))
+   const leftEdge=-X+max(11,min(34,W*.048))
+   const head=W<390?10:12
+   const centerText=cut?'Centro · '+config.mass:'Posición oculta'
+   const y0=min(29,H*.091),end=leftEdge+min(102,X*.58)
+   const blackHole='<g style="paint-order:stroke;stroke:#090a10;stroke-width:3;stroke-linejoin:round">'+
+    '<path d="M'+(-gap)+' 0L'+(end+8)+' '+y0+'H'+leftEdge+'" fill="none" stroke="#ffcb97" style="stroke-width:1.1"/>'+
+    '<circle r="'+gap+'" stroke="#ffcc96" stroke-width="1" '+(cut?'':'stroke-dasharray="3 3"')+' fill="none"/>'+
+    '<g transform="translate('+leftEdge+' '+y0+')"><text y="-7" fill="#ffdbb8" font-weight="600" font-size="'+head+'">Agujero negro</text>'+
+    '<text y="15" fill="#ffefdc" font-size="'+(head-1)+'">'+centerText+'</text></g></g>'
+   const origin='<g transform="translate('+X+' '+Y+')">'
+   if(!labels){hud.innerHTML='';return}
+   if(!ok){hud.innerHTML=origin+(cut?blackHole:'')+'</g>';return}
    const a=rad+min(25,R*.18),small=W<530
    let path='',d=''
    for(let i=0;i<120;i++){
@@ -642,12 +776,12 @@ function observatory(bg,canvas,hud){
    function leader(start,ang,left,name,value){
      const dx=left?-1:1,sx=dx*start*cos(ang),sy=start*sin(ang)
      const ex=dx*min(X-(small?75:98),max(.97*R,Math.abs(sx)+26))
-     const ey=(sy>0?1:-1)*max(rad*.86,R*(small?.97:.78)),tx=ex+dx*9
+     const ey=(sy>0?1:-1)*min(H*.31,max(rad*.86,R*(small?.97:.78))),tx=ex+dx*9
      return '<path stroke="#d9eaff" opacity=".66" d="M'+sx+' '+sy+'L'+ex+' '+ey+'h'+dx*12+'" fill="none"/><circle r="2.4" fill="#e5efff" cx="'+sx+'" cy="'+sy+'"/><g text-anchor="'+(left?'end':'start')+'" transform="translate('+tx+' '+ey+')" style="paint-order:stroke;stroke:#07101f;stroke-width:2.5"><text y="-7" fill="#becfe5" font-size="11">'+name+'</text><text y="16" fill="#ffffff" font-size="'+(small?11:13)+'">'+value+'</text></g>'
    }
    d+=leader(rad,-.55,!small&&cut,'Fotosfera',physical)
    if(cut)d+=leader(thermal,.46,false,'Térmica',therm)
-   hud.innerHTML='<g transform="translate('+X+' '+Y+')">'+d+'</g>'
+   hud.innerHTML=origin+d+blackHole+'</g>'
  }
  function draw(){
    if(!config||!W||!H)return
@@ -656,7 +790,7 @@ function observatory(bg,canvas,hud){
    ctx.clearRect(0,0,W,H)
    guide(rad,thermal,baseR,ok)
    if(!ok){
-     ctx.save();ctx.translate(X,Y);circle(R*.86);ctx.setLineDash([3,6]);ctx.strokeStyle='#a2bdd766';ctx.stroke();ctx.restore();return
+     ctx.save();ctx.translate(X,Y);if(cut){circle(7);ctx.fillStyle="#030306";ctx.fill();ctx.strokeStyle="#ffc797";ctx.stroke()}circle(R*.86);ctx.setLineDash([3,6]);ctx.strokeStyle='#a2bdd766';ctx.stroke();ctx.restore();return
    }
    recolor(color)
    ctx.save();ctx.translate(X,Y)
@@ -702,13 +836,13 @@ function observatory(bg,canvas,hud){
      circle(baseR);ctx.fillStyle='#090c13';ctx.fill();ctx.strokeStyle='#ffcb84';ctx.stroke()
      ctx.restore()
      ctx.beginPath();ctx.moveTo(rad*cos(.95),-rad*sin(.95));ctx.lineTo(0,0);ctx.lineTo(rad*cos(.95),rad*sin(.95));ctx.strokeStyle='#ffffff99';ctx.stroke()
-     circle(min(6,rad*.1));ctx.fillStyle='#030306';ctx.fill();ctx.strokeStyle='#ffc797';ctx.stroke()
+     circle(max(6,min(10,rad*.085)));ctx.fillStyle='#030306';ctx.fill();ctx.strokeStyle='#ffc797';ctx.stroke()
    }
    ctx.restore()
  }
  function tick(now){
    frame=0
-   if(!config?.animate||!config.ok||document.hidden||!W)return
+   if(!config?.animate||!config.ok||document.hidden||!W||canvas.parentElement.hidden)return
    if(now-last>=41){elapsed+=min(.1,(now-last)/1000);last=now;draw()}
    frame=requestAnimationFrame(tick)
  }
@@ -778,14 +912,16 @@ for(const [id,label,unit,lo,hi,step] of fields){
  input.onchange=()=>{
   const v=Number(input.value.trim().replace(',','.'))
   if(!input.value.trim()||!Number.isFinite(v)||v<low||v>high){input.setCustomValidity(input.title);input.reportValidity();sync();return}
-  p[id]=step?+(Math.round(v/step)*step).toFixed(4):v;modified=true;run()
+  p[id]=step?+(Math.round(v/step)*step).toFixed(4):v;modified=true;run(id)
  }
  input.oninput=()=>input.setCustomValidity('')
- el.oninput=()=>{p[id]=step?+el.value:10**+el.value;modified=true;run()}
+ el.oninput=()=>{p[id]=step?+el.value:10**+el.value;modified=true;run(id)}
 }
 function reset(){p={...w.presets[mode.value]};modified=false;run()}
-function run(){
- stop();sync();fresh=true
+function run(changed){
+ const observing=['d','av','limit'].includes(changed)&&r
+ if(!observing){stop();fresh=true}
+ sync()
  r=w.simulate(p,240)
  if(!modified||!referenceRadius)referenceRadius=r.ref.rp
  ref=r.rows.indexOf(r.ref)
@@ -804,7 +940,7 @@ function run(){
  $('last').textContent='/ '+day(r.rows.at(-1).t)
  time.max=r.rows.length-1
  $('reset').title=modified?'Descartar ajustes y restaurar escenario':'Restaurar escenario'
- window.refreshAtlas?.();chart();seek(ref)
+ window.refreshAtlas?.();chart();seek(observing?idx:ref)
 }
 function plotSpectrum(s){
  $('colorchip').style.background=s.M?w.rgb(s.T):'transparent'
@@ -828,7 +964,8 @@ function render(){
  $('flag').innerHTML=ico(active?'check':'info')+(excess>1?'Excede Swift':active?'Parecido posible':s.M?'Resultado exploratorio':'Sin continuo térmico')
  $('notice').classList.toggle('pass',active)
  $('alert').textContent=reason
- const cut=pressed('cut')
+ const cut=nearMode==='cut'
+ updateRemote(s,p)
  $('phase').textContent=!s.M?'Sin emisión térmica':s.t>b.engine?'Emisión residual':s.rp<.9*b.steady?'En expansión':'Fase luminosa'
  $('phase').style.setProperty('--phase',s.M?w.rgb(s.T):'#767e8b')
  $('legend').textContent=cut?'Corte esquemático':'Color intrínseco'
@@ -836,7 +973,7 @@ function render(){
  $('empty').textContent=({energy:'Energía insuficiente',thin:'Gas transparente',scatter:'Sólo dispersión'})[b.status]||'Sin color asignado'
  const ratio=r.ref.rp/(referenceRadius||1)
  const scale=1+.32*Math.tanh(Math.log(Math.max(.0001,ratio))*.95)
- scene({color:w.rgb(s.T),size:s.M?Math.min(1.33,scale*s.rp/r.ref.rp):0,heat:s.rth/s.rp,inside:s.rin/s.rp,
+ scene({mass:fmt(p.M,1)+" M☉",color:w.rgb(s.T),size:s.M?Math.min(1.33,scale*s.rp/r.ref.rp):0,heat:s.rth/s.rp,inside:s.rin/s.rp,
    light:s.M?Math.max(0,Math.min(1.5,Math.log10(1+s.L/w.Ls)/5.5)):0,
    cut,labels:pressed('labels'),animate:$('motion').checked,ok:!!s.M,velocity:Math.sqrt(p.v/1200),
    physical:fmt(s.rp/w.Rs,s.rp<w.Rs?3:1)+' R☉',therm:fmt(s.rth/w.Rs,s.rth<w.Rs?3:1)+' R☉'})
@@ -938,7 +1075,129 @@ $('ref').onclick=()=>{stop();seek(ref);fresh=false}
 time.addEventListener('pointerdown',()=>fresh=false)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 time.addEventListener('input',()=>fresh=false)
-for(const id of ['cut','outside'])$(id).onclick=()=>{press('cut',id==='cut');press('outside',id!=='cut');render()}
+// Geometry and apparent photometry of the same thermal component as Wind.observe.
+// A 1 arcsec Gaussian is the illustrative seeing reference, not an instrument fit.
+function apparentWind(p,s){
+ const au=149597870700
+ if(!s.m||!s.M)return null
+ const V=s.m[2],bv=s.m[1]-V,diameter=2000*(s.rp/au)/p.d
+ const rgb=Wind.rgb(s.T).slice(1).match(/../g).map(pair=>parseInt(pair,16)/255)
+ // Illustrative R,V,B attenuation of the intrinsic sRGB values in linear light.
+ const bands=[3,2,1],diff=bands.map(i=>(s.m[i]-V)-(s.M[i]-s.M[2]))
+ const linear=rgb.map((x,i)=>(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)*10**(-.4*diff[i]))
+ const scale=Math.max(...linear)
+ const tint=linear.map(x=>x/scale).map(x=>Math.round(255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)))
+ return {V,bv,diameter,tint,visible:V<=p.limit,unresolved:diameter<1000,eligible:s.ok}
+}
+function distantField(){
+ const canvas=$('remote-canvas'),ctx=canvas.getContext('2d')
+ const field=document.createElement('canvas'),sky=field.getContext('2d')
+ let W=0,H=0,dpr=1,obs=null
+ function resize(){
+  const box=canvas.getBoundingClientRect()
+  W=box.width;H=box.height
+  if(!(W&&H))return
+  dpr=Math.min(devicePixelRatio||1,2)
+  for(const c of [ctx,sky]){
+   c.canvas.width=Math.round(W*dpr);c.canvas.height=Math.round(H*dpr)
+   c.setTransform(dpr,0,0,dpr,0,0)
+  }
+  const g=sky.createRadialGradient(W*.48,H*.57,0,W*.48,H*.57,Math.hypot(W,H)*.59)
+  g.addColorStop(0,'#121321');g.addColorStop(.78,'#07080e');g.addColorStop(1,'#060609')
+  sky.fillStyle=g;sky.fillRect(0,0,W,H)
+  let seed=9215
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  for(let i=0;i<W*H/290;i++){
+   const x=random()*W,y=random()*H,b=random()**7
+   if(Math.hypot(x-W/2,y-H/2)<Math.min(W,H)*.17)continue
+   sky.beginPath();sky.arc(x,y,.23+.68*b,0,Math.PI*2)
+   sky.globalAlpha=.19+.62*b;sky.fillStyle=random()<.17?'#ffd5b3':'#ced7ef';sky.fill()
+   if(b>.84){sky.globalAlpha=.075;sky.beginPath();sky.arc(x,y,2.6,0,Math.PI*2);sky.fill()}
+  }
+  sky.globalAlpha=1
+  draw()
+ }
+ function draw(){
+  if(!W||!H)return
+  const size=Math.min(W,H),x=W/2,y=H/2+1
+  ctx.drawImage(field,0,0,W,H)
+  ctx.save();ctx.translate(x,y)
+  if(obs?.visible){
+   const {V,tint,diameter}=obs
+   // Fixed display transfer. No renormalization to the brightest time sample.
+   const power=1/(1+10**(.112*(V-10))),level=.16+.84*power
+   const unit=Math.min(1.25,size/204)
+   const spread=Math.hypot(1,diameter/1000*2.355/4)
+   const sigma=unit*3.65*spread
+   const col=tint.join(',')
+   const blob=(r,alpha,profile)=>{
+    const g=ctx.createRadialGradient(0,0,0,0,0,r)
+    for(const [k,v] of profile)g.addColorStop(k,'rgba('+col+','+Math.min(1,alpha*v)+')')
+    ctx.fillStyle=g;ctx.fillRect(-r,-r,r*2,r*2)
+   }
+   ctx.globalCompositeOperation='lighter'
+   const halo=unit*(32+96*power)
+   blob(halo,level*.64,[[0,1],[.16,.54],[.38,.16],[.68,.04],[1,0]])
+   blob(sigma*(3+5*power),level*.88,[[0,1],[.2,.64],[.42,.26],[.74,.045],[1,0]])
+   for(let arm=0;arm<4;arm++){
+    const r=halo*.76
+    const g=ctx.createLinearGradient(0,0,r,0)
+    g.addColorStop(0,'rgba('+col+','+(.88*power)+')');g.addColorStop(1,'rgba('+col+',0)')
+    ctx.beginPath();ctx.moveTo(0,-1.45*unit);ctx.lineTo(r,0);ctx.lineTo(0,1.45*unit);ctx.fillStyle=g;ctx.fill()
+    ctx.rotate(Math.PI/2)
+   }
+   const kernel=Array.from({length:17},(_,i)=>[i/16,Math.exp(-.5*(4*i/16)**2)])
+   blob(sigma*4,level,kernel)
+  }
+  ctx.globalCompositeOperation='source-over'
+  const a=Math.min(45,size*.20),l=Math.min(11,size*.055)
+  ctx.lineWidth=1;ctx.strokeStyle='#e8d6c396'
+  for(const i of [-1,1])for(const j of [-1,1]){
+   ctx.beginPath();ctx.moveTo(i*(a-l),j*a);ctx.lineTo(i*a,j*a);ctx.lineTo(i*a,j*(a-l));ctx.stroke()
+  }
+  ctx.restore()
+ }
+ new ResizeObserver(resize).observe(canvas)
+ return (s,p)=>{
+  obs=apparentWind(p,s)
+  const compact=(x,n)=>x.toFixed(n).replace('.',',')
+  $('remote-v').textContent=obs?compact(obs.V,2):'—'
+  $('remote-bv').textContent=obs?compact(obs.bv,2):'—'
+  $('remote-size').textContent=obs?(obs.diameter<.001?'<0,001':compact(obs.diameter,obs.diameter<1?3:2)):'—'
+  $('remote-state').textContent='V lím. '+fmt(p.limit,1)
+  const status=!obs?'Sin predicción en V':!obs.visible?'Fuera del límite V':(obs.unresolved?'Fuente puntual':'Fuente extendida')+(obs.eligible?'':' · estimación')
+  $('remote-caption').textContent=status
+  canvas.setAttribute('aria-label',status+' a '+fmt(p.d,0)+' pc'+(obs?' · V '+fmt(obs.V)+' mag':''))
+  const slide=$('remote-range')
+  slide.value=p.d;slide.style.setProperty('--fill',100*(p.d-100)/49900+'%')
+  slide.setAttribute('aria-valuetext',fmt(p.d,0)+' pc')
+  $('remote-pc').textContent=fmt(p.d,0)+' pc'
+  draw()
+ }
+}
+const updateRemote=distantField()
+let nearMode='cut',compare=true
+function showView(id){
+ const far=id==='farOnly'
+ if(!far)nearMode=id
+ for(const key of ['cut','outside','farOnly'])press(key,key===id)
+ press('split',!far&&compare)
+ $('stage').hidden=far
+ $('remote').hidden=!far&&!compare
+ $('wind-views').dataset.layout=far?'far':compare?'both':'near'
+ $('labels').disabled=far
+ $('world').setAttribute('aria-label',nearMode==='cut'?'Corte del viento con el agujero negro en el centro':'Exterior de la fotosfera con posición central indicada')
+ render()
+}
+for(const key of ['cut','outside','farOnly'])$(key).onclick=()=>showView(key)
+$('split').onclick=()=>{
+ compare=!pressed('split')
+ showView(nearMode)
+}
+$('remote-range').oninput=()=>{
+ $('d').value=$('remote-range').value
+ $('d').dispatchEvent(new Event('input'))
+}
 for(const id of ['photo','physics'])$(id).onclick=()=>{
   const show=id==='photo'
   press('photo',show);press('physics',!show)
@@ -966,7 +1225,7 @@ function panel(active){
    button.setAttribute('aria-pressed',show)
    $(button.dataset.panel).classList.toggle('chosen',show)
  }
- if(active!=='studio')stop()
+ if(active!=='studio')stop();else if(r)requestAnimationFrame(()=>{chart();render()})
 }
 panels.forEach(b=>b.onclick=()=>panel(b.dataset.panel))
 panel('studio')
