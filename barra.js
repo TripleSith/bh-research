@@ -19,23 +19,27 @@ const icons={
  back:'M19 12H5m6-6-6 6 6 6',
  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18',
 };
-const svg=(k)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(icons[k]||icons.atlas)+'"/></svg>';
+const svg=(k)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(icons[k]||icons.mareas)+'"/></svg>';
 const mark='<svg aria-hidden="true" width="39" height="39" viewBox="0 0 42 42" fill="none" stroke="currentColor"><circle cx="21" cy="21" r="13" stroke-width="2.4"/><g transform="rotate(-30 21 21)"><ellipse cx="21" cy="21" rx="21" ry="5" stroke="#ffb887" stroke-width="1.8"/><path d="M10 21Q20 26 32 21" stroke-width="1.5"/><path d="M11 19a10.2 10.2 0 0 1 20 0" stroke="#111" stroke-width="5"/></g></svg>';
+const base=document.currentScript.dataset.root||'';
+for(const m of menu)m.path=base+m.path;
 const current=menu.find(m=>m.id===id), index=menu.indexOf(current);
 const el=(k)=>document.getElementById('bh-'+k);
 const link=(m)=>'<a href="'+m.path+'" '+(m.id===id?'aria-current="page"':'')+' aria-label="'+m.title+'" title="'+m.title+'">'+svg(m.id)+'<span>'+m.title+'</span></a>';
 const left=menu.map((m,i)=>(m.group!==menu[i-1]?.group&&m.group?'<div class="bh-group">'+m.group+'</div>':'')+link(m)).join('');
 const header=document.createElement('bh-shell');
 header.innerHTML='<a class="bh-skip" href="#bh-main">Ir al contenido</a><div class="bh-rail" id="bh-rail" role="navigation" aria-label="Secciones">'+
- '<div class="bh-logo"><a href="index.html" aria-label="BH Research · Inicio">'+mark+'<strong>BH Research</strong><sup>2.0</sup></a><button id="bh-x" aria-label="Cerrar menú">'+svg('close')+'</button></div>'+
+ '<div class="bh-logo"><a href="'+base+'index.html" aria-label="BH Research · Inicio">'+mark+'<strong>BH Research</strong><sup>2.0</sup></a><button id="bh-x" aria-label="Cerrar menú">'+svg('close')+'</button></div>'+
  '<div class="bh-nav">'+left+'</div><div class="bh-base"><a href="https://github.com/TripleSith/bh-research" target="_blank" rel="noopener">'+svg('code')+'<span>Código en GitHub</span>'+svg('external')+'</a></div></div>'+
  '<div id="bh-shade" hidden></div><div class="bh-top">'+
  '<button id="bh-toggle" aria-controls="bh-rail" title="Menú de navegación">'+svg('menu')+svg('bars')+'</button>'+
- '<div class="bh-crumb"><a href="index.html">'+(current.group||'BH Research')+'</a><i>/</i><strong>'+current.title+'</strong></div>'+
+ '<div class="bh-crumb"><a href="'+base+'index.html">'+(current.group||'BH Research')+'</a><i>/</i><strong>'+current.title+'</strong></div>'+
  '<button id="bh-find" title="Buscar herramientas (Ctrl + K)" aria-label="Buscar herramientas" aria-haspopup="dialog">'+svg('search')+'<span>Buscar</span><kbd>Ctrl K</kbd></button>'+
  '<button id="bh-help" aria-haspopup="dialog" aria-label="Ayuda de esta página" title="Ayuda de esta página (F1)">'+svg('help')+'<span>Ayuda</span></button></div>'+
  '<dialog aria-labelledby="bh-name" id="bh-pop"><div class="bh-dialog-title"><b id="bh-name"></b><button id="bh-close" aria-label="Cerrar">'+svg('close')+'</button></div><div id="bh-content"></div></dialog>';
 document.body.prepend(header);
+const selected=header.querySelector('[aria-current]'),list=header.querySelector('.bh-nav');
+if(selected&&selected.offsetTop>list.clientHeight)list.scrollTop=selected.offsetTop-list.clientHeight*.55;
 const media=matchMedia('(max-width:1150px)'),root=document.documentElement;
 let compact=root.classList.contains('compact');
 function update(){
@@ -78,7 +82,7 @@ function show(search){
   query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hits.querySelector('a')?.click()}};
  }else{
   const [,question,steps,reading,limit]=help[id];
-  content.innerHTML='<h2>'+question+'</h2><h3>Probá esto</h3><p>'+steps+'</p><h3>Cómo interpretarlo</h3><p>'+reading+'</p><h3>Límites</h3><p>'+limit+'</p><a class="bh-full" href="guia.html">Abrir guía de uso '+svg('next')+'</a>';
+  content.innerHTML='<h2>'+question+'</h2><h3>Probá esto</h3><p>'+steps+'</p><h3>Cómo interpretarlo</h3><p>'+reading+'</p><h3>Límites</h3><p>'+limit+'</p><a class="bh-full" href="'+base+'guia.html">Abrir guía de uso '+svg('next')+'</a>';
  }
  pop.showModal();pop.scrollTop=0;(search?el('query'):el('close')).focus();
 }

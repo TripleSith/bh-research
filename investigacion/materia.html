@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Química y termalización · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="../recursos/v1_21/lab.css">
+<script defer src="../recursos/v1_21/results/lab.js"></script><script defer src="../recursos/v1_21/view.js"></script><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="materia"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Hipótesis físicas</span><div><a href="../biblioteca.html#materia">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="eyebrow">BH–021 &nbsp; / &nbsp; TRANSPORTE RADIATIVO</div>
+<h1>Química y termalización</h1><p class="bh-question">¿Qué mezcla de gas podría ocultar la estrella?</p>
+<p>Explorá cómo cambia la absorción de una envolvente común. Contrastá cada escenario con la luz de tres fuentes ultraluminosas de rayos X.</p>
+<div class="grid"><aside>
+<h2>Materia y órbita</h2>
+<label>Composición por masa<select id="mix"></select></label><div class="note" id="mass"></div>
+<label>Estructura del viento<select id="struct"></select></label>
+<label>Pérdida de masa · velocidad<select id="wind"></select></label>
+<label>Donante<select id="star"></select></label>
+<label>Distribución angular<select id="shape"></select></label>
+<button id="reset">Restablecer caso B1 V</button>
+</aside>
+<section id="graph"><div class="between"><h2>Profundidad térmica</h2><span class="tag" id="status"></span></div>
+<div class="key"><span id="keyActive">Temperatura recalculada</span><span>Control a T fija</span></div>
+<div id="plot"></div><div class="metrics" id="stats"></div>
+<p id="reason" role="status"></p>
+</section></div>
+<div class="grid"><aside>
+<h2>Vista del observador</h2>
+<label>Época del Hubble<select id="epoch"></select></label>
+<label>Inclinación <output id="incl"></output><input type="range" id="angle" min="0" max="32" value="16"></label>
+<label>Luz estelar directa <output id="leakPct"></output><input type="range" id="leak" min="0" max="20" value="0"></label>
+<p>La inclinación redistribuye el flujo. La fracción directa es libre y permite probar cuánto influye la donante. Ninguno de los dos controles cambia la prueba radial.</p>
+</aside>
+<section><div class="between"><h2>Fotometría del sistema</h2><span class="tag" id="match"></span></div>
+<div id="photo"></div><p id="photNote"></p><p id="control"></p></section></div>
+<section style="margin-bottom:16px"><h2>Prueba independiente de los controles del visor</h2>
+<p>Barrido refinado de la concentración en el caso B1 V ecuatorial, H puro, 2 × 10⁻⁵ M☉/año y 600 km/s. Magnitudes del viento isotrópico. Referencia fija de M81 X-6 en 2001.</p>
+<label>Factor de concentración <output id="contrast"></output><input id="sweep" type="range" min="0" max="10" value="6"></label><div id="zoom" class="metrics"></div><p id="zoomNote"></p></section>
+<div class="two"><section><h2>Espectro ultravioleta observado</h2><div id="uv"></div>
+<a href="https://arxiv.org/pdf/1205.0424#page=18">Bregman et al. · Tabla 1 ↗</a></section>
+<section><h2>Líneas en el viento simulado</h2><div id="lines"></div>
+<p>La profundidad de Sobolev tangencial mide interacción local. Para predecir emisión, absorción o anchos equivalentes hace falta resolver el transporte de líneas.</p></section></div>
+<details><summary>Cómo interpretar las pruebas</summary>
+<p>Se integra la profundidad eficaz hacia afuera desde 1024 puntos de la superficie de la donante. Cada punto de la curva representa el mínimo sobre esa superficie a una longitud de onda. Un mínimo de 1 es el umbral operativo. Las líneas que unen muestras son guías visuales. No se han probado todas las longitudes de onda ni todas las direcciones.</p>
+<p>El control mantiene el perfil de temperatura del viento liso de hidrógeno. La segunda curva usa el perfil recalculado en simetría esférica. Los grumos ocupan 1/C del volumen. La porosidad permite que la radiación atraviese huecos. Los modelos excluidos conservan solo el control en este visor.</p>
+<p>El contraste óptico admite 0,50 mag en Mᵥ y 0,15 por color con al menos 50 % del flujo V del motor. La prueba estricta exige además cobertura térmica y cero luz estelar directa. Los rayos X históricos y las líneas UV constituyen verificaciones separadas.</p>
+</details>
+<footer>BH Research · Experimento exploratorio &nbsp; / &nbsp; <a href="../recursos/v1_21/results/fits.csv">Resultados CSV</a> · </footer></main></body></html>

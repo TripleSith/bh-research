@@ -1,0 +1,24 @@
+@scope (html) to (bh-shell,bh-steps){
+#campaigns{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:0 0 16px}
+#campaigns button{margin:0;font-weight:600;background:#1f1f21;padding:11px 5px}
+#campaigns button span{display:block;font-weight:400;font-size:12px;color:var(--dim)}
+#campaigns button:hover,#campaigns button[aria-pressed=true]{background:#343436;border-color:#ffb580;color:#ffb580}
+.player{display:grid;grid-template-columns:40px auto 40px;gap:7px}
+.player button{margin:0;padding:6px}
+.date{background:#19191b;border-radius:6px;padding:9px;margin-top:15px;font:13px Consolas,monospace}
+#help,#details,#sensitivity,#note{font-size:13px}
+#plot{padding:0 0 10px}
+#heat{padding:8px 15px 0 49px}
+#map{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+.legend{font-size:11px;color:var(--dim)}
+.legend em{display:inline-block;width:68px;height:8px;background:linear-gradient(90deg,#d1b1ed,#212123,#ffae76);margin:0 5px}
+#scores{margin-top:13px}
+#scores .metrics{gap:5px}
+.metrics div{padding:10px}
+.metrics strong{font-size:19px}
+#orbit{margin-top:13px}
+#sensitivity{color:#ffb580}
+#details table{font-size:13px}
+@media(max-width:850px){#campaigns{grid-template-columns:repeat(3,1fr);gap:6px}#campaigns button{font-size:12px}.metrics strong{font-size:16px}.metrics div{font-size:11px;padding:7px}#heat{padding-left:49px}.key{font-size:11px}}
+
+}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><script src="portal.js?v=20b" defer></script><script src="barra.js?v=20b" data-root="" data-id="viento" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<head><meta charset="utf-8"><script src="portal.js?v=20c" defer></script><script src="barra.js?v=20c" data-root="" data-id="viento" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BH Research · Fotosferas de viento · Huellas 2.0</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101012;--frame:#2b2b2d;--ink:#f3f5fb;--muted:#a6a5a4;--gold:#ffc083;--success:#ffb580;--mono:"Cascadia Mono",Consolas,monospace;--pad:clamp(18px,1.65vw,32px);--gap:clamp(13px,2.15vh,28px);--head:66px}
@@ -255,7 +255,7 @@ body.zoom{overflow:hidden}
 }
 @media(max-width:440px){.brand{display:none}#atlas{gap:4px;font-size:12px}.actions{gap:1px}.views a{padding:5px 6px}header{gap:5px;padding:0 7px}#help,#csv{padding:6px}#explorer small{display:block;max-width:145px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}
 
-@media(max-width:550px){header .brand{display:none}.views a{font-size:12px;padding:4px}.views{gap:0}header{padding:0 4px;gap:3px}#atlas,#help,#csv{padding:5px}}</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20b"></head>
+@media(max-width:550px){header .brand{display:none}.views a{font-size:12px;padding:4px}.views{gap:0}header{padding:0 4px;gap:3px}#atlas,#help,#csv{padding:5px}}</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20c"></head>
 <body data-page="viento" class="orbit">
 <div class="bh-heading"><div><h1>Fotosfera de viento</h1><p>Explorá cuándo el gas expulsado puede parecer una estrella.</p></div><div class="bh-ops"><button id="atlas" aria-label="Abrir atlas de huellas">Huellas <b id="pill"></b></button><div class="actions"><button id="help" aria-label="Guía del visor" data-icon="help"><span>Modelo</span></button><button id="csv" data-icon="download" aria-label="Exportar CSV"><span>Exportar CSV</span></button></div>
 </div></div><nav id="mobile"><button data-panel="studio" data-icon="orbit">Visor</button><button data-panel="left" data-icon="sliders">Parámetros</button><button data-panel="right" data-icon="wave">Análisis</button></nav>
@@ -344,7 +344,7 @@ body.zoom{overflow:hidden}
 <dialog id="recipes" aria-label="Combinaciones"><div class="sectionTitle"><h2>Combinaciones</h2><button id="back" aria-label="Volver a las huellas">✕</button></div><div id="solutions"></div></dialog>
 </dialog>
 
-<script src="fotometria.js?v=20b"></script><script>
+<script src="fotometria.js?v=20c"></script><script>
 // BHEF 1.0. Spherical finite wind. Rates in solar masses / yr, times in days, internal SI.
 const Wind=(()=>{
  const {PI:pi,exp,log,log10,max,min,sqrt,hypot,abs,floor}=Math

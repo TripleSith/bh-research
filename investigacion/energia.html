@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance energético · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="../recursos/v1_16/energia.css">
+<script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="energia"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"><body class="bh-research"><div class="bh-paperhead"><span>Experimental · Gas y entorno</span><div><a href="../biblioteca.html#energia">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="intro"><div><small>BH–016 &nbsp; / &nbsp; TRANSPORTE Y ENTORNO</small>
+<h1>Balance energético</h1><p class="bh-question">¿Dónde termina la energía de acreción?</p><p>¿Podría una fuente parecer una estrella en luz visible y delatarse por el gas que ilumina?</p></div>
+<button id="reset">↺ &nbsp; Restablecer</button></div>
+<section class="layout">
+<aside><h2>01 &nbsp; Viento de acreción</h2>
+<label>Escenario calculado<select id="model"></select></label>
+<div class="note">Tasa en 10⁻⁵ M☉/año · velocidad en km/s<br>C indica la concentración de materia.</div>
+<label class="sw"><input type="checkbox" id="on" checked> Compton térmico</label>
+<p id="source"></p><div class="sep"></div>
+<small>BASE FÍSICA</small><p>6,3 M☉ · inyección a 500 000 K<br>Viento de hidrógeno en equilibrio térmico local. Geometría esférica prescrita.</p>
+<p id="force"></p>
+</aside>
+<article><div class="head"><h2>Espectro emergente</h2><div class="legend"><b>━</b> Con Compton &nbsp; <em>┄</em> Coherente</div></div>
+<div id="chart" role="img" aria-label="Potencia por intervalo logarítmico de energía con y sin intercambio Compton"></div>
+<div class="metrics" id="stats"></div>
+<p id="summary" aria-live="polite"></p></article>
+</section>
+<section class="layout">
+<aside><h2>02 &nbsp; Entorno observado</h2>
+<label>Contraparte HST<select id="object"></select></label>
+<label id="lineset" hidden>Extracción de NGC 5408 X-1<select id="aperture"><option value="new">Guo 2026 · He II estrecha y Hβ</option><option value="old">Kaaret 2009 · He II en rendija</option></select></label>
+<button id="fit">Buscar parecido en V y B−V</button>
+<div class="sep"></div>
+<label>Historia de la fuente<select id="history"><option value="pulse">Episodio aislado</option><option value="steady">Persistencia hipotética</option></select></label>
+<div class="double">
+<label>nₑ · cm⁻³<select id="density"><option>1</option><option>5</option><option>10</option><option>20</option><option selected>100</option><option>1000</option></select></label>
+<label>Gas · K<select id="temp"><option>5000</option><option selected>10000</option><option>20000</option></select></label></div>
+<label>Radio del eco · pc<select id="radius"><option value="0">Sin retardo geométrico</option><option>10</option><option>50</option></select></label>
+<label>Intercepción efectiva <output id="perc"></output><input type="range" min="0" max="100" value="100" id="cover"></label>
+<label class="sw"><input type="checkbox" id="cut"> Solo fotones hasta 300 eV</label>
+</aside>
+<article><div class="head"><h2 id="name"></h2><small id="ref"></small></div>
+<p id="phot"></p><p id="fx"></p>
+<div class="sep"></div><h2>Respuesta de la nebulosa</h2><p id="time"></p>
+<div id="bars"></div><p class="note">Escala logarítmica en erg/s. Cada barra es un máximo por separado. La prueba conjunta reparte los fotones sin contarlos dos veces.</p>
+<div id="verdict" aria-live="polite"></div>
+<p id="clock"></p><p id="caveat"></p>
+</article></section>
+<footer><p>Exploración física condicionada a cada escenario. Las mediciones históricas pueden corresponder a estados distintos. Ninguna coincidencia identifica por sí sola un agujero negro.</p>
+<nav><a href="../recursos/v1_16/results/transport.csv">Transporte ↓</a><a href="../recursos/v1_16/sources.csv">Datos publicados ↓</a><a href="../recursos/v1_16/results/lines.csv">Prueba de líneas ↓</a></nav></footer>
+</main><script src="../recursos/v1_16/results/model.js"></script><script src="../recursos/v1_16/lab.js"></script></html>

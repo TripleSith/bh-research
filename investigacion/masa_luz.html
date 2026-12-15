@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masa y luz · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link href="../recursos/v1_11/lab.css" rel="stylesheet"><link href="../recursos/v1_14/masa.css" rel="stylesheet"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="masa_luz"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#masa_luz">Método y fuentes ↗</a><a href="#muestra">Controles</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="eyebrow">BH–014 &nbsp; / &nbsp; OBSERVATORIO VIRTUAL</div>
+<h1>Masa y luz</h1><p class="bh-question">¿La masa dinámica encaja con el brillo observado?</p>
+<p>Si la compañera fuese una estrella normal, ¿brillaría más que todo el sistema que vemos?</p>
+<div class="grid"><aside>
+<h2>Laboratorio de contraste</h2>
+<label>Sistema observado<select id="name"></select></label>
+<label>Restricción de masa<select id="mode"></select></label>
+<label>Compañera hipotética<select id="rival"><option value="one">Una estrella</option><option value="two">Una pareja poco luminosa</option></select></label>
+<label>Extinción en G<select id="law"><option value="stress">Estrés según el color</option><option value="manual">Valor elegido</option></select></label>
+<label>Extinción A_G <output id="av"></output><input type="range" min="0" max="10" step=".01" id="dust"></label>
+<button id="reset">Restablecer prueba inicial</button>
+</aside>
+<article>
+<div class="flex"><h2 id="heading"></h2><span id="status" aria-live="polite"></span></div>
+<div class="legend"><span>● Clase BH</span><span>◆ Clase NS</span><span>＋ Binaria de doble espectro</span></div>
+<svg id="sky" viewBox="0 0 780 338" role="img" aria-label="Masa mínima y diferencia de magnitudes respecto de una compañera normal"></svg>
+<div id="metrics"></div>
+<p id="interp"></p><small id="source"></small>
+</article></div>
+<section id="muestra"><div class="flex"><h2>Qué cambia al exigir la luz esperada</h2><a href="../recursos/v1_14/results/systems.csv" download>Descargar 248 filas ↓</a></div>
+<p>Recuento fijo del protocolo. La primera columna de alertas usa todas las órbitas. Las tres últimas comparan exactamente los mismos objetos evaluables.</p>
+<div class="scroll"><table><thead><tr><th>Grupo</th><th>Total</th><th>Órbita total</th><th>Evaluables</th><th>Órbita</th><th>Luz</th><th>Ambas</th></tr></thead><tbody id="counts"></tbody></table></div>
+<small>Se exige f ≥ 3 M☉ para la alerta orbital y ΔG &gt; 0,75 mag para la de luz. BH y NS son las etiquetas de referencia de agujeros negros y estrellas de neutrones, incluidas candidatas como Gaia NS1. Los datos insuficientes no cuentan como descartes. En 52 controles la cota de masa cae por debajo de la tabla estelar y no genera alerta de luz. <a href="../recursos/v1_14/results/reveal.csv">Revelar las segundas estrellas ↗</a></small>
+</section>
+<section><div class="flex"><h2>Tres pruebas que podés repetir</h2><a href="../recursos/v1_14/results/geometry.csv">Geometría ↗</a></div>
+<div class="cases">
+<button data-target="Gaia BH2" data-mode="joint" data-ext="0.55"><b>Gaia BH2</b>Inclinación de la órbita</button>
+<button data-target="Gaia NS1" data-mode="joint" data-ext="0.21"><b>Gaia NS1</b>Un compacto de menor masa</button>
+<button data-target="MAXI J1820+070" data-mode="radio"><b>MAXI J1820+070</b>Distancia medida por radio</button>
+</div><p>BH2 y NS1 usan extinciones ilustrativas de 0,55 y 0,21 mag. MAXI conserva el supuesto extremo del protocolo. Probá dividir la masa entre dos estrellas.</p>
+<div class="scroll"><table><thead><tr><th>Con inclinación conjunta</th><th>A<sub>G</sub> adoptado</th><th>Masa (M☉)</th><th>ΔG estrella</th><th>ΔG pareja</th></tr></thead><tbody id="boxes"></tbody></table></div>
+<small>Extremos de una prueba de sensibilidad con enrojecimiento publicado. No son intervalos de confianza. En BH1 y BH2, ambas columnas coinciden por el límite de la tabla de luminosidades. En NS1, una alternativa doble evita la contradicción de luz. <a href="../recursos/v1_14/results/stress.csv">Ver cálculos ↗</a></small></section>
+<footer>BH Research · 14 dic 2026 &nbsp; / &nbsp; Gaia DR3 · SB9 · VizieR/CDS · Mamajek · VLBI · ESO/UVES<br>Prueba exploratoria con sistemas conocidos. Una discrepancia tampoco distingue por sí sola entre distintas clases de objetos compactos.</footer>
+</main><script src="../recursos/v1_14/results/model.js"></script><script src="../recursos/v1_14/masa.js"></script></body></html>

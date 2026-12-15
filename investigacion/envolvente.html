@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envolvente compartida · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_20/lab.css">
+<script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="envolvente"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head><body class="bh-research">
+<div class="bh-paperhead"><span>Experimental · Hipótesis físicas</span><div><a href="../biblioteca.html#envolvente">Método y fuentes ↗</a><a href="../recursos/v1_20/results/contrast.csv">CSV ↓</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="intro"><div><small>BH–020 &nbsp; / &nbsp; TRANSFERENCIA RADIATIVA</small><h1>Envolvente compartida</h1><p class="bh-question">¿Puede el viento envolver a ambos objetos?</p></div><p>Explorá la órbita desde distintos ángulos. Contrastá la luz combinada con ocho épocas observadas por Hubble.</p></div>
+<div id="presets" class="flex"></div>
+<div class="layout">
+<section>
+<div class="sky">
+<div class="top"><small>MODELO 3D &nbsp; / &nbsp; τₑ = ⅔</small><span id="scale"></span></div>
+<canvas id="orbit" aria-label="Proyección de la órbita y la superficie de dispersión en radios solares"></canvas>
+<div id="unresolved"><small>Sin resolver</small><div id="point"></div><span id="angle"></span></div>
+<div class="foot"><span class="green">Superficie de dispersión</span><span class="blue">Donante</span><span class="gold">Centro del viento</span></div>
+</div>
+<div class="play">
+<button id="play" type="button">▶ Animar</button>
+<label>Fase <output id="phaseVal"></output><input type="range" min="0" max="479" value="120" id="phase"></label>
+<label>Inclinación <output id="incVal"></output><input type="range" min="0" max="16" value="16" id="inc"></label>
+</div>
+<div class="stats" id="stats"></div><p id="bound"></p><p id="thermal"></p>
+</section>
+<aside>
+<div class="top"><h2>Escenario</h2><button id="reset">Restaurar</button></div>
+<label>Época de referencia<select id="epoch"></select></label>
+<label>Distribución del gas<select id="shape"><option value="suma">Suma directa · BH-019</option><option value="esfera">Esférica</option><option value="ecuador">Concentración ecuatorial</option><option value="bipolar">Concentración bipolar</option></select></label>
+<div class="cols"><label>Donante<select id="star"></select></label><label>Viento · tasa / velocidad<select id="wind"></select></label></div>
+<p id="starData"></p>
+<div class="top"><h2>Modelo y datos</h2><span id="status"></span></div>
+<table><thead><tr><th>Banda</th><th>HST</th><th>Modelo</th><th>Δ</th></tr></thead><tbody id="values"></tbody></table>
+<p id="verdict" aria-live="off"></p>
+<button id="best">Buscar la fase y el ángulo más cercanos</button>
+</aside>
+</div>
+<div class="lower">
+<section class="panel"><div class="top"><h2>Una órbita completa</h2><select id="band" aria-label="Variable del gráfico"><option value="mv">Mᵥ</option><option value="bv">B−V</option><option value="ub">U−B</option><option value="frac">Fracción del viento en V</option></select></div>
+<canvas id="curve" aria-label="Variación con la fase, con referencia HST cuando existe"></canvas>
+<p id="curveData"></p></section>
+<section class="panel"><h2>Origen de la luz visible</h2><div id="bars"></div><p id="energy"></p><button id="save">Guardar escenario JSON ↓</button></section>
+</div>
+<details><summary>Supuestos y límites de esta visualización</summary>
+<p>El diagrama representa el radio radial de dispersión de un viento idealizado en torno a un agujero negro de 6,3 M☉. El punto central marca el origen y la paleta distingue componentes. El punto sin resolver ilustra el color B−V y el brillo relativo. El tamaño en pantalla es simbólico. La cobertura mide el área de la estrella dentro de la superficie radial. Muchos fotones pueden escapar incluso desde allí.</p>
+<p>Las donantes Ho-B y N-B son aproximaciones de supergigantes. La tasa está en 10⁻⁵ M☉/año y la velocidad en km/s. Se supone contacto de Roche y se interpola en fase. El flujo difuso se promedia sobre direcciones. La curva y la animación son predicciones. El punto de comparación HST carece de fase orbital conocida.</p>
+<p>Se exige al menos 50 % del flujo V del viento, 0,50 mag en Mᵥ y 0,15 mag en cada color disponible. El buscador conserva estrella, viento y geometría. Los rayos X son una comprobación condicional de otra época. La compatibilidad óptica no identifica al objeto compacto.</p></details>
+<footer>BH Research · Simulación exploratoria · 14.12.2026 &nbsp; / &nbsp; </footer>
+</main><script src="../recursos/v1_20/results/lab.js"></script><script src="../recursos/v1_20/results/thermal.js"></script><script src="../recursos/v1_20/view.js"></script></body></html>

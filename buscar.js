@@ -18,7 +18,7 @@ window.BHHome=(menu,icon)=>{
   for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(key===b.dataset.filter));
   $('bh-n').textContent=String(count).padStart(2,'0')
  }
- area.innerHTML=tools.map((m,i)=>'<a href="'+m.path+'" data-key="'+m.group+'"><div><svg class="bh-glyph" aria-hidden="true" viewBox="0 0 86 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+signs[m.id]+'</svg>'+icon('next')+'</div><h3>'+m.title+'</h3><p>'+m.summary+'</p></a>').join('');
+ area.innerHTML=tools.map((m,i)=>m.lab?'<a data-lab href="'+m.path+'" data-key="'+m.group+'"><div><small>'+m.group+'</small>'+icon('next')+'</div><h3>'+m.title+'</h3><p>'+m.summary+'</p></a>':'<a href="'+m.path+'" data-key="'+m.group+'"><div><svg class="bh-glyph" aria-hidden="true" viewBox="0 0 86 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+signs[m.id]+'</svg>'+icon('next')+'</div><h3>'+m.title+'</h3><p>'+m.summary+'</p></a>').join('');
  for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>filter(b.dataset.filter);
  filter('all');
  // Artistic diagram. Project circular streamlines and two lensed arcs in a tilted frame.

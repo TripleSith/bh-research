@@ -6,11 +6,15 @@ Use **Ctrl + K** to search tools, **F1** for contextual help and the sidebar to 
 
 ## English
 
+**29 tools** across 6 areas, including 21 exploratory research labs. The [scientific library](https://triplesith.github.io/bh-research/biblioteca.html) links methods, limits and credits to each lab. The static site includes processed observational series, derived profiles, model grids and selected tables. Third-party inputs retain their original terms.
+
 Can an unresolved compact binary resemble a single star? Use the Spanish-language simulator to explore mass transfer, stellar irradiation, tides and color mixing. Start with [mass transfer](https://triplesith.github.io/bh-research/transferencia.html), select **El disco se llena**, then choose **Analizar huella**. Rotate the trajectory and switch between physical and normalized scales. Compare with paired g and r photometry using the CSV format below.
 
 The three simulation entry points share one numerical engine. Separate models explore unresolved binaries, wind photospheres, an atlas of 20 signatures and simulated observations. Templates based on known systems generate synthetic predictions. Similarity alone cannot identify a black hole. This public tool does not bundle the private research archive or original survey light curves.
 
 ## Español
+
+**29 herramientas** en 6 áreas, con 21 laboratorios experimentales. La [biblioteca científica](https://triplesith.github.io/bh-research/biblioteca.html) detalla métodos, fuentes y límites. Se incluyen resultados observacionales procesados y modelos. Las mediciones de terceros conservan sus condiciones originales. Los CSV de cada estudio tienen esquemas específicos.
 
 El menú lateral agrupa las herramientas de simulación y análisis. Buscá por fenómeno con **Ctrl + K**. Podés contraer el menú y consultar la ayuda de la pantalla con **F1**. Transferencia, mezcla y mareas recuerdan por separado el escenario de la pestaña si el navegador permite almacenamiento local de sesión.
 
@@ -32,9 +36,9 @@ Ejemplo sintético. Días relativos, magnitudes AB y errores positivos en magnit
 
 ## Installation / Instalación
 
-Extract the archive and open `index.html` in a modern browser with JavaScript. For static hosting, copy the files together into one directory. Use CSV if browser storage is unavailable.
+Extract the archive and open `index.html` in a modern browser with JavaScript. For static hosting, copy all files and subdirectories together into one directory. Use CSV if browser storage is unavailable.
 
-Extraé el ZIP y abrí `index.html` o copiá los archivos juntos a una carpeta del servidor. Sin base de datos ni dependencias externas para simular. Si el navegador bloquea el almacenamiento usá el intercambio por CSV.
+Extraé el ZIP y abrí `index.html` o copiá los archivos y subdirectorios juntos a una carpeta del servidor. Sin base de datos ni dependencias externas para simular. Si el navegador bloquea el almacenamiento usá el intercambio por CSV.
 
 ## Credits / Créditos
 

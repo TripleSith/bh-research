@@ -1,0 +1,17 @@
+@scope (html) to (bh-shell,bh-steps){
+[hidden]{display:none!important}#tabs{justify-content:flex-start;margin:16px 0 18px;gap:7px}
+article,aside{min-width:0}article{background:linear-gradient(150deg,#242426,#161618)}
+aside{align-content:start}aside small,aside a{display:block;margin-top:18px;font-size:13px}
+aside button{width:100%;margin-top:20px}input[type=range]{margin:14px 0}input[type=number]{padding:6px;background:#151517;border:1px solid var(--line);border-radius:6px;color:white;font:inherit}input[type=checkbox]{width:auto;display:inline}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.cards div{padding:10px 13px;color:var(--sub);background:#141416;border-radius:9px;font-size:13px}.cards b{display:block;color:#fbfaf9;font-size:19px}
+.chip{border:1px solid currentColor;padding:6px 11px;border-radius:30px;font-size:13px}
+#matrix>div{display:grid;grid-template-columns:1fr auto;gap:3px;padding:12px 0;border-bottom:1px solid var(--line)}
+#matrix small{grid-column:1/-1}#matrix span{text-transform:capitalize}
+#depth>div{display:grid;grid-template-columns:170px 1fr 95px;align-items:center;font-size:14px;gap:8px;margin:15px 0}#depth b{text-align:right}
+.track{background:#121214;height:9px;border-radius:9px}.track div{height:100%;border-radius:9px;transition:width .25s}
+#hr g[data-i]{cursor:pointer}#hr g[data-i]:hover{stroke:white}
+#compare .cards{margin-top:6px}#compare b{font-size:17px}#title,#info{overflow-wrap:anywhere}
+#hr,#plot{margin-top:10px}#warning,#meaning,#next,#beta,#uv{font-size:14px;margin-top:13px}
+@media(max-width:670px){.cards{grid-template-columns:1fr 1fr}.cards div{padding:10px;font-size:12px}.cards b{font-size:16px}svg text{font-size:20px}#depth>div{grid-template-columns:116px 1fr 68px;font-size:12px}#tabs button{flex:1;min-height:48px}.legend{font-size:12px}#compare .cards{grid-template-columns:repeat(3,1fr)}#compare b{font-size:13px}aside small{margin:10px 0}}
+
+}

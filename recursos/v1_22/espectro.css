@@ -1,0 +1,14 @@
+@scope (html) to (bh-shell,bh-steps){
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.presets button{margin:0;padding:12px 6px;background:#1e1e20}
+.presets button:hover,.presets .active{border-color:var(--mint);background:#373739}
+.plot{min-height:145px;margin:5px auto 12px}
+.plot svg{overflow:visible}
+.check{display:flex;gap:8px;align-items:center}
+.check input{width:auto;margin:4px 0}
+.key{margin-bottom:14px}
+#coverage,#phase{font-size:13px;color:#ffb580}
+#matter{line-height:1.5}
+@media(max-width:800px){.presets{grid-template-columns:repeat(2,1fr);gap:7px}.presets button{font-size:12px}aside{padding:15px}.plot{min-height:120px}#numbers strong{font-size:16px}.key{gap:10px}}
+
+}

@@ -1,0 +1,417 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="../recursos/curvas.js" defer></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observatorio con datos · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><style>@scope (html) to (bh-shell,bh-steps){
+*{box-sizing:border-box}:scope{color-scheme:dark;--bg:#0d0d0f;--surface:#171719;--line:#363638;--dim:#bfbebd;--mint:#d3b8ff;--gold:#ffcc8f;color:#f8f7f6;background:var(--bg);font:15px/1.52 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}body,h1,h2,p{margin:0}.wrap{max-width:1400px;margin:auto;padding:0 32px}header{border-bottom:1px solid var(--line);background:#141416}header .wrap,.row,nav,.brand,.quick,.play,.tag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}header .wrap{padding-block:16px}.brand{font-weight:650;font-size:19px}.brand i{border:2px solid var(--gold);width:30px;height:25px;border-radius:50%;transform:rotate(-33deg);position:relative}.brand i:after{content:"";position:absolute;inset:5px -8px;border:1px solid var(--gold);border-radius:50%}nav{gap:22px;font-size:14px;color:var(--dim)}a,summary{color:var(--mint);text-decoration:none}nav a{color:var(--dim)}a:hover{text-decoration:underline}.intro{padding:28px 0 18px}.brand b,small,footer{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--mint)}h1{font-size:clamp(30px,3vw,45px);letter-spacing:-1.5px;line-height:1.14;margin:7px 0 10px}h2{font-size:23px;line-height:1.22;letter-spacing:-.5px;margin:9px 0}h3{margin:10px 0 6px}p,label{color:var(--dim);font-size:14px}.intro p{font-size:16px}.quick{justify-content:flex-start;gap:7px;margin-bottom:16px}button,select,input{cursor:pointer;font:inherit;accent-color:var(--mint);max-width:100%}button,select{color:#e6e5e4;background:#1b1b1d;border:1px solid #464648;border-radius:7px;padding:8px 12px;font-size:14px}button:hover,select:hover{border-color:var(--mint)}button[aria-pressed=true]{background:#2f2f31;border-color:#696867;color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:15px}aside,.workspace{display:flex;flex-direction:column;min-width:0;gap:15px}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}.scenes{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid #3e3e40;border-radius:10px;overflow:hidden;margin:12px 0;background:#0d0d0f}.scenes>div{position:relative;min-width:0}.scenes>div+div{border-left:1px solid #3b3b3d}canvas{display:block;width:100%;height:clamp(205px,21vw,315px)}.tag{position:absolute;z-index:1;inset:11px 13px auto;font-size:13px;color:var(--dim)}.tag span{color:white}.legend{font-size:12px;justify-content:flex-start;gap:14px;color:var(--dim)}.legend span:first-child,#answer,output{color:var(--gold)}.legend span:nth-child(2),b{color:var(--mint)}.play{margin:16px 0;flex-wrap:nowrap}.play input{flex:1;min-width:25px}.play button{background:var(--mint);border-color:transparent;color:#1b1b1d;font-weight:600;min-width:106px}.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nums div{padding:10px;border-radius:7px;background:#111113;color:var(--dim);font-size:12px}.nums strong{display:block;font-size:17px;font-weight:550;color:#f7f6f5}#metrics{margin:12px 0;border-block:1px solid var(--line);padding:9px 0}#metrics .row{font-size:13px;color:var(--dim);margin:4px 0}.status{background:linear-gradient(140deg,#222224,#171719 80%)}label{display:block;margin-top:10px;font-size:13px}label select,label input[type=range]{display:block;width:100%;margin:4px 0 0}select{color:var(--gold)}output{float:right}details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}summary{cursor:pointer;font-size:14px}details p,.panel p,#modeInfo{margin-top:8px}.below{margin-top:15px}.explainer{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}#chart{cursor:crosshair;background:#101012;margin:12px 0;border-radius:9px;overflow:hidden}#chart svg{display:block;width:100%;font:12px "Segoe UI",sans-serif}.foot{justify-content:flex-start;margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:12px}td,th{text-align:right;font-size:14px;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:13px}td:first-child,th:first-child{text-align:left}#clock{color:var(--gold);font:14px Consolas,monospace}footer{padding:23px 0 36px;color:var(--dim)}[hidden]{display:none!important}#upload{margin:10px 0}#userStatus{color:#ffacca}
+@media(max-width:1030px){.wrap{padding-inline:16px}.layout{grid-template-columns:minmax(0,1fr) 303px}.scenes .tag{font-size:12px;gap:4px}.nums{grid-template-columns:1fr 1fr}section{padding:13px}.tag span{display:none}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.workspace{display:contents}aside{display:contents}.stage{order:0}.status{order:1}.panel{order:3}aside>section:not(.status){order:2}header .wrap,nav{justify-content:center}.explainer{grid-template-columns:1fr;gap:8px}nav{gap:12px}.quick{gap:6px}.quick button,button,select{font-size:13px;padding:7px}.wrap{padding-inline:10px}.legend{gap:7px}.scenes{grid-template-columns:1fr 1fr}canvas{height:200px}.intro{padding-top:18px}.intro p{font-size:14px}.play button{min-width:88px}.nums strong{font-size:15px}.tag{inset:8px 6px auto}.play{gap:4px}}
+
+}
+</style><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="observado"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Curvas y controles</span><div><a href="../biblioteca.html#observado">Método y fuentes ↗</a><a href="#archivo">Datos reales</a></div></div>
+<main id="bh-main" tabindex="-1" class="wrap"><div class="intro"><small>BH-010 &nbsp; / &nbsp; Observatorio virtual</small><h1>Observatorio con datos</h1><p class="bh-question">¿Podría parecer una sola estrella?</p>
+<p>Compará la evolución modelada de una binaria con la señal que sobreviviría al muestreo. El gas emite luz alrededor del agujero negro.</p></div>
+<div class="quick"><button data-demo="mimic">Camuflaje óptico</button><button data-demo="burst">Erupción</button><button data-demo="quiet">Compañero oscuro</button><button data-demo="wide">Separar las fuentes</button><button data-demo="gap">Perder el máximo</button></div>
+<div class="layout"><div class="workspace">
+<section class="stage"><div class="row"><small>Plano del cielo · simulación</small><span id="clock"></span></div>
+<div class="scenes"><div><canvas id="orbit" aria-label="Órbita proyectada de los dos objetos"></canvas><div class="tag">Estructura física <span id="sep"></span></div></div>
+<div><canvas id="image" aria-label="Perfil instrumental en la banda r"></canvas><div class="tag">Imagen en r <span id="peaks"></span></div></div></div>
+<div class="row legend"><span>● Donante</span><span>● Región de gas</span><span>＋ Baricentro</span><span>◇ Fotocentro</span></div>
+<div class="play"><button id="play">▶ Recorrer</button><input type="range" id="time" min="0" max="119.99" step=".01" value="46" aria-label="Día"><select id="speed" aria-label="Velocidad"><option value=".25">0,25 d/s</option><option value="1" selected>1 d/s</option><option value="5">5 d/s</option></select></div>
+<div id="now" class="nums"></div><p id="relative" class="foot"></p></section>
+<section class="panel"><div class="row"><small>120 días · valores esperados</small><select id="axis" aria-label="Variable"><option value="r">Brillo en r · mag</option><option value="gr">Color g−r · mag</option><option value="x">Rayos X · mCrab</option><option value="rv">Velocidad radial · km/s</option><option value="cx">Fotocentro X · µas</option></select></div>
+<div id="chart"></div><div id="legend" class="row legend"></div><p id="caption"></p>
+<div class="row foot"><button id="save">Exportar serie CSV ↓</button><button id="config">Guardar parámetros ↓</button><button id="remove" hidden>Quitar mis datos</button></div>
+<details><summary>Comparar con fotometría propia</summary><p>CSV local con cabecera exacta <code>day,g,r,eg,er</code>. Un par por fila con día relativo de 0 a menos de 120, magnitudes AB g y r y errores positivos. Usá coma entre columnas y punto decimal. Hasta 5.000 pares. Los datos se dibujan en rosa y se comparan sin reajustar el modelo. No se envían ni cambian la decisión simulada.</p><input id="upload" type="file" accept=".csv,text/csv" aria-label="Fotometría CSV"><button id="example">Ejemplo sintético ↓</button><p role="status" id="userStatus"></p><hr><p><label for="bh-sim"><strong>Curva de simulación</strong></label> · CSV exportado por BH Research. Se usan solo g y r del modelo en días 0 a menos de 120.</p>
+<input type="file" id="bh-sim" accept=".csv,text/csv"><p role="status" id="bh-message"></p></details></section>
+</div><aside>
+<section class="status"><small>Diagnóstico óptico · período completo</small><h2 id="answer"></h2><p id="scenario" style="color:var(--gold);margin-bottom:8px"></p><p id="reason"></p><div id="metrics"></div><p id="other"></p></section>
+<section><small>Configuración del sistema</small>
+<label>Parámetros base<select id="id"><option value="gro">GRO J1655−40</option><option value="maxi">MAXI J1820+070</option><option value="lmc">LMC X−3</option><option value="dark">Control · separado</option><option value="wide">Control · órbita amplia</option></select></label>
+<label>Potencia de acreción<select id="event"><option value="steady">Estacionaria</option><option value="pulse">Subida y caída</option><option value="off">Apagada</option></select></label>
+<div id="physics"></div><details><summary>Órbita, distancia y extinción</summary><div id="geometry"></div><p id="params"></p></details></section>
+<section><small>Instrumento y visitas</small><label>Muestreo<select id="plan"><option value="regular">Regular · idealizado</option></select></label><div id="manual"><label><input type="checkbox" id="third"> Incluir la banda i</label><div id="regular"></div></div><div id="resolution"></div><p id="modeInfo"></p></section>
+</aside></div>
+<section class="below"><small>Sesgo de observación</small><h2>La misma binaria con distintas observaciones</h2><p>Elegí una fila para aplicar esa configuración. Los controles de sensibilidad cambian la medición y mantienen el episodio físico.</p><div id="variants" class="scroll"></div></section>
+<!--evidence--><section class="below" id="archivo"><small>Archivo · mediciones independientes de la simulación</small><h2>MAXI J1820+070 · junio y julio de 2023</h2><p>En las mismas exposiciones de ZTF, la razón de flujo en r del sistema respecto del control de campo aumentó por un factor de <b>4,97 ± 0,25</b> entre el 15 y el 25 de junio. El intervalo entre filtros dificulta interpretar el color. BAT no aportó datos válidos alrededor del 25. Las mediciones no determinan qué componente varió.</p><div id="pairs" class="scroll"></div><p>g y r son magnitudes de la fuente. BAT se promedia sobre el día indicado y sus dos vecinos. Una raya significa que no hay medida válida. <a href="../recursos/v1_10/results/maxi_pairs.csv" download>Descargar pares</a> · </p></section><!--endevidence-->
+<section class="below"><small>Alcance de la simulación</small>
+<div class="explainer"><div><h3>¿Qué se calcula?</h3><p>Órbita circular, ocultaciones, dos hemisferios térmicos y gas de radio fijo. La potencia de acreción se prescribe. El área del gas y el reparto de energía son hipótesis. Los nombres identifican parámetros de partida. Las variantes no son ajustes de esas fuentes.</p></div>
+<div><h3>¿Qué se vería?</h3><p>La imagen usa perfiles gaussianos idealizados. El panel físico amplía radios pequeños y el panel instrumental ajusta campo y contraste. El color es ilustrativo. Las magnitudes AB se aproximan en 477, 623 y 763 nm. Las barras representan un error nominal, sin agregar ruido aleatorio.</p></div>
+<div><h3>¿Cómo se decide?</h3><p>Se prueba si un único cuerpo negro de radio y temperatura constantes reproduce cada medida esperada dentro de tres errores, con distancia y extinción fijadas. El parecido es condicional. Una estrella variable también puede fallar. Las señales orbitales y X requieren comprobación independiente.</p></div></div>
+<details><summary>Condiciones, límites y referencias</summary><p>Se exige un solo máximo en r, tres bandas, al menos cinco visitas completas, cobertura del máximo y de la base en erupciones. Gas ≥20 % del flujo en r en alguna visita distingue una mezcla relevante. No es una probabilidad. Una fuente con diámetro comparable al ancho instrumental exige otro modelo. No se modelan atmósferas, chorros, perfil de disco, distorsión de Roche, líneas, absorción en X ni confusión de campo. La potencia óptica se reparte entre gas y donante. La fracción X libre se aplica a la potencia no reprocesada por el gas. Un valor en X corresponde al modelo con una conversión aproximada tipo Cangrejo.</p>
+<p>Parámetros orbitales de referencia en <a href="https://doi.org/10.1086/321411">Greene et al.</a>, <a href="https://doi.org/10.1088/0004-637X/794/2/154">Orosz et al.</a> y <a href="https://doi.org/10.3847/1538-4357/ac6099">Mikołajewska et al.</a> Esta es una versión de investigación. Las hipótesis físicas continúan en evaluación.</p></details></section>
+<footer>BH Research &nbsp; / &nbsp; 2.0 &nbsp; · &nbsp; Investigación en curso</footer></main><script>/* BH-010. Expected signals, no random realization. SI except labeled units. */
+const Observatory=(()=>{
+ const {PI,log10,exp,expm1,sqrt,hypot,min,max,abs}=Math
+ const Rs=6.957e8,pc=3.085677581491367e16,c=299792458,h=6.62607015e-34,k=1.380649e-23,sb=5.670374419e-8,Ms=1.98847e30
+ const wave=[477,623,763],freq=wave.map(l=>c/(l*1e-9)),ext=wave.map(l=>(550/l)**1.2)
+ const crab=9.7*1.602176634e-9*(15**(-.1)-50**(-.1))/.1 // erg / cm² / s
+ const F=(T,R,j,d,av)=>T<=0||R===0?0:PI*2*h*freq[j]**3/c**2/expm1(h*freq[j]/k/T)*(R*Rs/(d*pc))**2*10**(-.4*av*ext[j])/3.631e-23
+ const mag=x=>-2.5*log10(x)
+ const Wind={Ms,Rs,mags:(T,R,av)=>[0,0,1].map(j=>mag(F(T,R,j,10,av)))}
+ // Circular binary, solar radii and masses, time in days, angles on sky in mas.
+// Each source is a uniform projected disk. The compact object's light comes from gas.
+const Binary=(()=>{
+ const {PI,cos,sin,hypot,log10,acos,max,min,sqrt,abs}=Math
+ const presets={
+   gro:[6.3,2.4,2.62191,70.2,5,6336,1.4,12500,3200,3.72,800],
+   equal:[8,8,10,55,8,12000,4,16000,900,.3,800],
+   inside:[4,20,4.7,46,11,27000,2.1,29000,1500,.4,800],
+   lmc:[6.98,3.63,1.7048089,69.24,4.25,15500,1.05,24000,48084,.223,800],
+   maxi:[6.75,.49,.68549,73.5,1.19,4250,.35,8500,2960,.713,800],
+   dark:[9,1,70,46,1,5772,0,12000,180,0,800],
+   wide:[7,5,180,65,5,8700,2,16000,120,.1,7],
+   eclipse:[8,6,6,88,6,7400,2,17000,1800,.2,800]
+ }
+ const keys=['M','m','P','inc','R','T','G','U','d','av','fwhm']
+ function preset(id){return Object.fromEntries(keys.map((k,i)=>[k,presets[id][i]]))}
+ function roche(q){const x=Math.cbrt(q);return .49*x*x/(.6*x*x+Math.log1p(x))}
+ // Exact number of local maxima of a mixture of two circular, equally wide Gaussians.
+ function peaks(sep,fwhm,f){
+   if(f<=0||f>=1)return 1
+   const d=sep*sqrt(8*Math.LN2)/fwhm
+   if(d<=2)return 1
+   return abs(Math.log(f/(1-f)))<.5*d*sqrt(d*d-4)-2*Math.acosh(d/2)?2:1
+ }
+ // Area and first moment of overlapping disks, along the axis from the gas to the donor.
+ function overlap(d,g,r){
+   if(d>=g+r||g===0)return [0,0]
+   if(d<=abs(g-r))return [PI*min(g,r)**2,g>r?d:0]
+   const a=(d*d+g*g-r*r)/(2*d),b=d-a
+   const cap=(u,x)=>max(0,u*u*acos(max(-1,min(1,x/u)))-x*sqrt(max(0,u*u-x*x)))
+   const A=cap(g,a),B=cap(r,b)
+   return [A+B,A+B?d*B/(A+B):0]
+ }
+ function solve(p){
+   const {M,m,P,inc,R,T,G,U,d,av,fwhm}=p
+   if(!keys.every(k=>Number.isFinite(p[k]))||min(M,m,P,R,d,fwhm)<=0||G<0||inc<0||inc>90||av<0||av>6||min(T,U)<1000||max(T,U)>1e7)throw Error('Parámetros inválidos')
+   const a=Math.cbrt(6.67430e-11*Wind.Ms*(M+m)*(P*86400/(2*PI))**2)/Wind.Rs
+   const l1=a*roche(M/m),l2=a*roche(m/M),rg=a*m/(M+m),rs=a-rg
+   const mas=1000*Wind.Rs/149597870700/d,ci=cos(inc*PI/180),si=sin(inc*PI/180)
+   const K=2*PI*rs*Wind.Rs*si/(P*86400*1000)
+   const invalid=G+R>=a,warning=R>l2*1.03||G>l1*1.03
+   const offset=5*log10(d/10)
+   function flux(t,r){return Wind.mags(t,1,av).map(v=>r*r*10**(-.4*(v+offset)))}
+   const S=flux(T,R),H=flux(U,G)
+   const where=rg<G?'Dentro del gas':rs<R?'Dentro de la estrella':'Entre los objetos'
+   function state(phase){
+     const th=2*PI*phase,x=sin(th),y=ci*cos(th),z=si*cos(th)
+     const proj=hypot(x,y),gap=a*proj
+     const [area,center]=overlap(gap,G,R)
+     const clip=v=>v<1e-10?0:min(1,v)
+     const vs=z<0?clip(1-area/(PI*R*R)):1
+     const vg=z>=0&&G?clip(1-area/(PI*G*G)):1
+     // Keep actual light centroid even when only a crescent is visible.
+     const cs=vs>1e-10?a+(1-vs)*(a-center)/(vs*max(proj,1e-14)):a
+     const cg=vg>1e-10?-(1-vg)*center/(vg*max(proj,1e-14)):0
+     const sv=S[2]*vs,hv=H[2]*vg,f=sv/(sv+hv)
+     const V=-2.5*log10(sv+hv),B=-2.5*log10(S[1]*vs+H[1]*vg)
+     const photo=cs*f+cg*(1-f)-rg,sep=gap*mas
+     const extended=2*max(R,G)*mas>=fwhm
+     const k=peaks(abs(cs-cg)*mas*proj,fwhm,f)
+     return {phase,t:P*phase,x,y,z,sep,vs,vg,V,B,BV:B-V,photo,px:photo*x*mas,py:photo*y*mas,sv,hv,f,cs,cg,
+       rv:K*x,peaks:k,extended,eclipse:area>0,visible:sv>0&&hv>0}
+   }
+   return {p,a,rg,rs,l1,l2,where,mas,ci,si,K,warning,invalid,state,unblocked:S[2]+H[2]}
+ }
+ return {preset,presets,keys,solve,peaks,overlap}
+})()
+
+ const defaults={id:'gro',event:'pulse',peak:-2.5,width:6,center:46,reprocess:.03,xfrac:.08,scale:1,
+  seeing:800,plan:'regular',step:3,error:.03,limit:21,xerr:12,third:true,inc:70.2,d:3200,av:3.72}
+ function preset(id){
+  const b=Binary.preset(id)
+  return {...defaults,id,d:b.d,inc:b.inc,av:b.av,event:id==='dark'?'off':'pulse'}
+ }
+ function engine(p){
+  const b={...Binary.preset(p.id),d:p.d,inc:p.inc,av:p.av,fwhm:p.seeing}
+  if(p.event==='off')b.G=0
+  const o=Binary.solve(b)
+  if(o.invalid||o.warning)throw Error('Geometría fuera de los límites de Roche adoptados.')
+  const Edd=4*PI*6.67430e-11*Ms*b.M*c/.034,Ls=4*PI*sb*(b.R*Rs)**2*b.T**4
+  const capture=(1-sqrt(1-(b.R/o.a)**2))/2
+  const star=wave.map((_,j)=>F(b.T,b.R,j,b.d,b.av))
+  const amp=t=>p.event==='off'?0:p.event==='steady'?1:.001+.999*exp(-.5*((t-p.center)/(p.width*(t<p.center?1:2)))**2)
+  function at(t){
+   const phase=t/b.P%1,q=o.state(phase),L=amp(t)*10**p.peak*Edd
+   const gas=b.G?L*p.reprocess:0,rest=L-gas,hit=rest*capture,heat=.5*hit
+   const direct=rest-hit,reflected=hit-heat
+   const Td=b.T*(1+2*heat/Ls)**.25,Tg=gas>0?(gas/(4*PI*sb*(b.G*Rs)**2))**.25:0
+   const day=(1-q.z)/2
+   const donor=star.map((v,j)=>((1-day)*v+day*F(Td,b.R,j,b.d,b.av))*q.vs)
+   const cloud=star.map((_,j)=>F(Tg,b.G,j,b.d,b.av)*q.vg)
+   const flux=star.map((_,j)=>donor[j]+cloud[j]),m=flux.map(mag)
+   const f=cloud[1]/flux[1],photo=(q.cs*(1-f)+q.cg*f-o.rg)*o.mas*1000
+   const n=Binary.peaks(abs(q.cs-q.cg)*hypot(q.x,q.y)*o.mas,p.seeing,1-f)
+   const xhidden=q.z>=0&&q.sep<b.R*o.mas
+   const x=xhidden?0:rest*p.xfrac/(4*PI*(p.d*pc)**2)*1e6/crab
+   return {t,phase,L,gas,heat,direct,reflected,Td,Tg,donor,cloud,flux,m,color:m[0]-m[1],f,
+    sep:q.sep,n,extended:q.extended,rv:q.rv,cx:photo*q.x,cy:photo*q.y,x,q}
+  }
+  return {at,b,o,Edd,Ls,star}
+ }
+ // Test existence of a common additive magnitude offset at each temperature.
+ // Fixed extinction. Intersection of all 3-error intervals for each passband.
+ const grid=Array.from({length:721},(_,i)=>1500*(1e5/1500)**(i/720))
+ const atlas=grid.map(T=>wave.map((_,j)=>mag(F(T,1,j,10,0))))
+ function fit(rows,p){
+  if(!rows.length)return null
+  const m=rows[0].m.length
+  const a=[],b=[]
+  for(let j=0;j<m;j++){
+   const extin=ext[j]*p.av
+   a.push(max(...rows.map(v=>v.m[j]-3*v.e[j]))-extin)
+   b.push(min(...rows.map(v=>v.m[j]+3*v.e[j]))-extin)
+  }
+  let fit={gap:Infinity}
+  for(let i=0;i<grid.length;i++){
+   let lo=-Infinity,hi=Infinity
+   for(let j=0;j<m;j++){lo=max(lo,a[j]-atlas[i][j]);hi=min(hi,b[j]-atlas[i][j])}
+   if(lo-hi<fit.gap)fit={gap:lo-hi,T:grid[i],R:p.d/10*10**(-(lo+hi)/10),ok:lo<=hi}
+  }
+  return fit
+ }
+ function evaluate(p,archive={},daily=null){
+  const engine0=engine(p),{at}=engine0,cal=archive[p.plan]
+  const dates=cal?cal.pairs:Array.from({length:Math.ceil(120/p.step)},(_,i)=>[i*p.step,i*p.step,p.error,p.error,p.limit,p.limit])
+  const sampled=dates.map(([tg,tr,eg,er,lg,lr])=>{
+   const g=at(tg),r=at(tr),m=[g.m[0],r.m[1]],e=[eg,er],lim=[lg,lr]
+   if(!cal&&p.third){m.push(r.m[2]);e.push(p.error);lim.push(p.limit)}
+   const valid=m.every((v,j)=>v<=lim[j]&&(!cal||v>=13.2))
+   return {t:tr,tg,m,e,lim,valid,f:r.f,n:r.n,extended:r.extended,rv:r.rv,cx:r.cx,sep:r.sep,color:m[0]-m[1]}
+  })
+  const rows=sampled.filter(v=>v.valid)
+  const xdates=cal?cal.x:Array.from({length:120},(_,i)=>[i,p.xerr])
+  const average=daily||Array.from({length:120},(_,t)=>{
+   let x=0
+   for(let i=0;i<24;i++)x+=at(t+(i+.5)/24).x/24
+   return x
+  })
+  const xr=xdates.map(([t,err])=>{
+   const x=average[t]
+   return {t:t+.5,x,err,snr:x/err}
+  })
+  const pulse=p.event==='pulse'
+  const peak=rows.some(v=>abs(v.t-p.center)<=p.width)
+  const base=rows.some(v=>v.t<=p.center-3*p.width||v.t>=p.center+6*p.width)
+  const coverage=rows.length>=5&&(!pulse||(peak&&base))
+  const thermal=fit(rows,p),resolved=rows.some(v=>v.n>1),extended=rows.some(v=>v.extended)
+  const f=max(0,...rows.map(v=>v.f)),bands=cal||!p.third?2:3
+  const flag=!rows.length?'empty':extended?'extended':resolved?'split':!thermal.ok?'different':
+       !coverage?'missing':bands<3?'two':f>=.2?'blend':'quiet'
+  return {p,engine:engine0,sampled,rows,xr,average,thermal,flag,resolved,extended,coverage,bands,peak,base,
+   f,xsnr:max(0,...xr.map(v=>v.snr)),xvis:xr.filter(v=>v.snr>=5).length}
+ }
+ return {engine,evaluate,preset,fit,F,mag,crab,grid,ext}
+})()
+if(typeof module!=='undefined')module.exports=Observatory
+
+;const DB={"cal": {"58270": {"pairs": [[9.358263900001475, 9.379745400001411, 0.0115880687, 0.0108815283, 20.8199997, 20.7099991], [37.351018499997735, 37.359282400000666, 0.0115792574, 0.0109597584, 21.3600006, 21.0100002], [67.18709490000037, 67.20844909999869, 0.0115819136, 0.0109377932, 20.9099998, 21.1299992], [93.1861573999995, 93.21233799999754, 0.0115529709, 0.0110881142, 20.7800007, 20.5200005]], "x": [[0, 60.36412844036697], [1, 55.536697247706414], [2, 53.465596330275226], [10, 48.99720183486239], [11, 37.17275229357798], [12, 34.78013761467889], [13, 37.202568807339446], [14, 36.8255504587156], [15, 34.53123853211009], [16, 36.30688073394496], [17, 31.21821100917431], [18, 44.190642201834855], [19, 31.907385321100914], [20, 32.87761467889908], [21, 34.31440366972477], [22, 37.82591743119266], [23, 61.04504587155963], [24, 40.64032110091743], [25, 42.064816513761464], [26, 47.69325688073394], [27, 47.27064220183486], [28, 50.051651376146786], [29, 54.029266055045866], [30, 56.579816513761465], [31, 56.62224770642201], [32, 61.2797247706422], [33, 56.729770642201835], [34, 42.44082568807339], [35, 28.276192660550457], [36, 20.255963302752292], [37, 13.664633027522935], [38, 15.08926605504587], [39, 10.919036697247705], [40, 8.990550458715596], [41, 9.19380733944954], [42, 8.602935779816512], [43, 8.5951376146789], [44, 8.653577981651376], [45, 8.746788990825687], [46, 9.213853211009173], [47, 8.678256880733944], [48, 7.701743119266055], [49, 9.01105504587156], [50, 19.430917431192658], [51, 11.076605504587155], [52, 14.991146788990825], [53, 9.149449541284405], [54, 12.587568807339448], [55, 9.904449541284404], [56, 9.666192660550458], [57, 17.919541284403667], [58, 18.460321100917433], [59, 10.382614678899081], [60, 7.30288990825688], [61, 8.346055045871559], [62, 15.650045871559632], [63, 8.230963302752292], [64, 14.422889908256879], [65, 12.7848623853211], [66, 6.819174311926605], [67, 13.819816513761467], [68, 9.562155963302752], [69, 11.641376146788991], [70, 11.167477064220183], [71, 12.455412844036697], [72, 12.115917431192658], [73, 16.52077981651376], [74, 7.124999999999999], [75, 12.201651376146787], [76, 10.9197247706422], [77, 12.349082568807338], [78, 12.429495412844037], [79, 7.60197247706422], [80, 10.847798165137615], [81, 20.69743119266055], [82, 27.91275229357798], [83, 8.509449541284402], [84, 7.448440366972476], [85, 7.93954128440367], [86, 5.273348623853211], [87, 5.350963302752293], [88, 5.355550458715596], [89, 10.592339449541283], [90, 8.662844036697248], [91, 15.92334862385321], [92, 11.326605504587155], [93, 7.886100917431191], [94, 9.453302752293578], [95, 5.8073853211009165], [96, 7.900183486238532], [97, 8.056009174311926], [98, 9.503623853211009], [99, 7.215275229357798], [100, 9.569174311926606], [111, 14.736651376146789], [112, 9.838761467889906], [113, 10.614082568807339], [114, 8.014816513761467], [115, 12.189954128440366], [116, 10.520963302752293], [117, 12.73954128440367], [118, 14.872706422018346], [119, 14.273256880733944]]}, "60110": {"pairs": [[0.3113889000014751, 0.33644679999997607, 0.0801168159, 0.0479678437, 21.1299992, 21.2399998], [10.340682900001411, 10.377951399997983, 0.0207117088, 0.0194384102, 20.9699993, 21.0900002], [14.401134300002013, 14.435451400000602, 0.0228927713, 0.0194306709, 20.75, 20.7399998], [16.378993099999207, 16.34825229999842, 0.0231429171, 0.0200474001, 20.0100002, 20.1399994], [29.248715299996547, 29.25493060000008, 0.0718477145, 0.0353092365, 21.0799999, 20.75], [34.275185200000124, 34.29567130000214, 0.042140536, 0.0284089949, 20.7900009, 21.25], [38.27432869999757, 38.25416669999686, 0.0503777266, 0.0324910134, 21.0400009, 21.0799999], [40.22847219999676, 40.206087999999, 0.062396612, 0.0342165343, 20.8799992, 20.8799992], [42.225520799998776, 42.248958299998776, 0.0620194189, 0.039309077, 20.5799999, 20.8199997], [71.20703700000013, 71.2105092999991, 0.0658450797, 0.0382160507, 20.5499992, 20.5100002], [81.19249999999738, 81.17064810000011, 0.0597623438, 0.0409137979, 20.9400005, 20.9300003], [85.17017360000318, 85.189942099998, 0.0870889947, 0.0442563519, 20.9300003, 20.7600002], [92.17518520000158, 92.1660417000021, 0.100926258, 0.0483103357, 20.7000008, 20.9200001], [96.2334606000004, 96.20732639999915, 0.0790309533, 0.0383461639, 20.4400005, 20.9400005], [99.15025459999742, 99.17241900000226, 0.0599475503, 0.0399935544, 20.0300007, 20.2600002], [113.14405090000218, 113.1729398000025, 0.0505441204, 0.0407145582, 20.6499996, 20.1299992], [117.19277780000266, 117.15333329999703, 0.0536708981, 0.0372934788, 20.0400009, 20.7000008]], "x": [[2, 44.0844495412844], [3, 30.590871559633026], [4, 33.56183486238532], [12, 20.29018348623853], [13, 26.85642201834862], [14, 18.862981651376145], [15, 47.06981651376147], [17, 45.85344036697247], [19, 19.53775229357798], [20, 18.161009174311925], [21, 23.562339449541284], [22, 19.850458715596332], [23, 10.636926605504586], [24, 18.661651376146786], [25, 18.764449541284403], [27, 15.987889908256879], [28, 16.98077981651376], [29, 14.340366972477064], [30, 9.892522935779816], [31, 20.452568807339446], [32, 13.974128440366972], [33, 11.679174311926605], [34, 13.259036697247705], [35, 20.481743119266053], [36, 12.67091743119266], [37, 14.206330275229357], [38, 13.80940366972477], [39, 27.51802752293578], [40, 17.347339449541284], [41, 26.275091743119262], [42, 19.226284403669723], [43, 34.108761467889906], [44, 35.78577981651376], [45, 21.017385321100914], [46, 29.77587155963303], [47, 57.95288990825687], [49, 46.79435779816514], [50, 28.791743119266055], [51, 27.453715596330277], [52, 35.11362385321101], [53, 31.9195871559633], [55, 46.449174311926605], [56, 56.815183486238524], [57, 20.9147247706422], [58, 30.02490825688073], [59, 17.37715596330275], [60, 46.207981651376144], [61, 28.914954128440367], [62, 25.117477064220182], [63, 21.011192660550456], [64, 19.972477064220183], [65, 13.873899082568805], [66, 12.611972477064219], [67, 23.890412844036696], [68, 33.16045871559633], [69, 30.117844036697246], [70, 21.859724770642202], [71, 35.92743119266054], [72, 28.056330275229357], [73, 32.372247706422016], [74, 33.306238532110086], [75, 28.810963302752292], [76, 35.900412844036694], [77, 37.91146788990825], [78, 23.17926605504587], [79, 29.64288990825688], [80, 22.159220183486237], [81, 24.2902752293578], [82, 23.152660550458716], [83, 32.1640366972477], [84, 24.75532110091743], [85, 31.93729357798165], [86, 28.652660550458712], [87, 30.07243119266055], [88, 39.56770642201835], [89, 27.56275229357798], [90, 29.02032110091743], [91, 47.999816513761466], [92, 23.632522935779814], [93, 28.07293577981651], [94, 42.7340366972477], [95, 43.405688073394494]]}}, "visits": [{"mjd": "60110", "utc": "2023-06-15", "gid": "235631138", "rid": "235633644", "g_mjd": "60110.3113889", "r_mjd": "60110.3364468", "minutes": "36.08337599784136", "g": "19.5496864", "r": "18.8381443", "eg": "0.0801168159", "er": "0.0479678437", "color": "0.7115420999999991", "ec": "0.0933788960053722", "sep_arcsec": "0.1380022984186876", "ref_r": "13.3409491", "ref_color": "0.4324007000000005", "diff_r": "5.4971952", "diff_color": "0.27914139999999854", "edr": "0.04920143147278283", "edc": "0.09472520626366432", "nBAT": "1", "x_mCrab": "-2.9660091743119263", "ex_mCrab": "31.446467889908252"}, {"mjd": "60120", "utc": "2023-06-25", "gid": "236634068", "rid": "236637795", "g_mjd": "60120.3406829", "r_mjd": "60120.3779514", "minutes": "53.66663999506272", "g": "17.3912659", "r": "17.10923", "eg": "0.0207117088", "er": "0.0194384102", "color": "0.2820359000000003", "ec": "0.0284046945507157", "sep_arcsec": "0.1031485479078318", "ref_r": "13.3519325", "ref_color": "0.4329395999999992", "diff_r": "3.7572975", "diff_color": "-0.15090369999999892", "edr": "0.022312472252152132", "edc": "0.032560650496443695", "nBAT": "0", "x_mCrab": "", "ex_mCrab": ""}, {"mjd": "60124", "utc": "2023-06-29", "gid": "237040113", "rid": "237043545", "g_mjd": "60124.4011343", "r_mjd": "60124.4354514", "minutes": "49.41662399796769", "g": "17.5989246", "r": "17.1081543", "eg": "0.0228927713", "er": "0.0194306709", "color": "0.4907703000000012", "ec": "0.0300271535350624", "sep_arcsec": "0.053278669952415", "ref_r": "13.3530865", "ref_color": "0.4360466000000009", "diff_r": "3.755067799999999", "diff_color": "0.05472370000000032", "edr": "0.022306032054184157", "edc": "0.033985454443183814", "nBAT": "3", "x_mCrab": "-13.668379204892966", "ex_mCrab": "19.127197352481463"}, {"mjd": "60126", "utc": "2023-07-01", "gid": "237237899", "rid": "237234825", "g_mjd": "60126.3789931", "r_mjd": "60126.3482523", "minutes": "44.26675200113095", "g": "17.6204033", "r": "17.1909523", "eg": "0.0231429171", "er": "0.0200474001", "color": "0.4294510000000002", "ec": "0.0306185052324072", "sep_arcsec": "0.1243336188695572", "ref_r": "13.3597584", "ref_color": "0.4257487999999991", "diff_r": "3.831193899999999", "diff_color": "0.003702200000001099", "edr": "0.0228469758073955", "edc": "0.03451019151034675", "nBAT": "2", "x_mCrab": "-3.282477064220184", "ex_mCrab": "32.856147142226945"}, {"mjd": "60139", "utc": "2023-07-14", "gid": "238524871", "rid": "238525493", "g_mjd": "60139.2487153", "r_mjd": "60139.2549306", "minutes": "8.950032005086541", "g": "19.3939743", "r": "18.3454514", "eg": "0.0718477145", "er": "0.0353092365", "color": "1.0485228999999985", "ec": "0.0800552075825579", "sep_arcsec": "0.1288057284815675", "ref_r": "13.3543005", "ref_color": "0.431557699999999", "diff_r": "4.991150900000001", "diff_color": "0.6169651999999994", "edr": "0.0369697770819637", "edc": "0.08162250161356777", "nBAT": "3", "x_mCrab": "2.5178746177370024", "ex_mCrab": "8.109356859806125"}]};
+'use strict'
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,html=(id,v)=>$(id).innerHTML=v
+const O=Observatory,fmt=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',',').replace('-','−'),pct=x=>fmt(x*100,1)+' %'
+const table=(titles,rows)=>'<table><thead><tr>'+titles.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const {PI,max,min,abs,sqrt,exp,hypot}=Math
+const labels={blend:'Camuflaje óptico posible',quiet:'Compatible · domina la estrella',different:'Se distingue del modelo constante',split:'Dos máximos en la imagen',extended:'Fuente extensa · revisar modelo',empty:'Fuera de los límites',missing:'Cobertura insuficiente',two:'Dos bandas no bastan'}
+const reasons={blend:'La luz conjunta cabe en el modelo de una sola temperatura y el gas aporta al menos 20 % de r en una visita.',quiet:'La donante aporta más del 80 % de r en todas las visitas. Un compañero oscuro podría pasar inadvertido.',different:'Ningún cuerpo negro constante de la malla reproduce todas las visitas. Una estrella variable sigue siendo una alternativa.',split:'El perfil en r se desdobla en alguna visita. Es una predicción geométrica ideal, sin ruido de imagen.',extended:'El diámetro de una componente alcanza la resolución elegida. El modelo de dos puntos pierde validez.',empty:'No quedan visitas ópticas completas dentro de los límites.',missing:'Hay menos de cinco visitas completas o falta el máximo o la base de la erupción.',two:'Dos medidas de flujo pueden ajustar dos parámetros. Hace falta una banda adicional para exigir la forma espectral.'}
+const controls={
+ physics:[['peak','log₁₀ potencia / Eddington',-6,-.5,.1,1],['reprocess','Potencia al gas',0,.4,.01,'%'],['xfrac','Fracción dura del resto',0,.4,.01,'%'],['width','Tiempo de subida σ',1,13,.5,1,' d'],['center','Día del máximo',10,110,.5,1]],
+ geometry:[['inc','Inclinación',0,90,.1,1,'°'],['d','Distancia',50,60000,1,0,' pc'],['av','Extinción Aᵥ',0,6,.01,2,' mag']],
+ regular:[['step','Intervalo entre visitas',.5,30,.5,1,' d'],['error','Error por filtro',.005,.15,.005,3,' mag'],['limit','Límite óptico',12,27,.1,1,' mag'],['xerr','Error X diario',1,100,1,0,' mCrab']],
+ resolution:[['seeing','FWHM angular (log)',-2,3.5,.01,'log']]}
+const spec=Object.values(controls).flat()
+let p,v,series,choices=[],custom=[],run=false,last=0,clock=46,active='',axis='r',frame
+const getTime=()=>clock
+for(const [where,list] of Object.entries(controls))html(where,list.map(([k,l,lo,hi,s])=>`<label id="box-${k}">${l}<output id="out-${k}"></output><input id="${k}" type="range" min="${lo}" max="${hi}" step="${s}"></label>`).join(''))
+if(DB.cal){
+ $('plan').insertAdjacentHTML('beforeend','<option value="58270">MAXI · visitas 2018</option><option value="60110">MAXI · visitas 2023</option>')
+ html('pairs',table(['UTC','MJD','g','r','g−r','Separación','r control','BAT · mCrab'],DB.visits.map(q=>[q.utc,q.mjd,fmt(+q.g),fmt(+q.r),fmt(+q.color),fmt(+q.minutes,1)+' min',fmt(+q.ref_r),q.x_mCrab?fmt(+q.x_mCrab,1)+' ± '+fmt(+q.ex_mCrab,1):'—'])))
+}
+function demo(k){
+ active=k
+ p={...O.preset({wide:'wide',quiet:'dark',gap:'maxi'}[k]||'gro'),...({
+  mimic:{inc:40,peak:-3,reprocess:.1,event:'steady'},
+  burst:{event:'pulse',peak:-2.5},quiet:{event:'off'},
+  wide:{event:'steady',inc:45,peak:-2,reprocess:.04,seeing:1},
+  gap:{width:1,step:20,center:50,peak:-5.5,error:.12}}[k])}
+ clock=p.center;stop();refresh()
+}
+function refresh(){
+ v=O.evaluate(p,DB.cal)
+ series=Array.from({length:2881},(_,i)=>v.engine.at(i/24))
+ for(const k of ['id','event','plan'])$(k).value=p[k]
+ for(const [k,l,lo,hi,s,n,u] of spec){
+  $(k).value=n==='log'?Math.log10(p[k]):p[k]
+  txt('out-'+k,n==='%'?pct(p[k]):n==='log'?fmt(p[k],p[k]<1?3:1)+' mas':fmt(p[k],n)+(u||''))
+  $('box-'+k).hidden=['width','center'].includes(k)?p.event!=='pulse':['peak','reprocess','xfrac'].includes(k)&&p.event==='off'
+ }
+ $('third').checked=p.third;$('manual').hidden=p.plan!=='regular'
+ document.querySelectorAll('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.demo===active))
+ const {o,b}=v.engine
+ txt('params',`M = ${b.M} M☉ · donante ${b.m} M☉, ${b.R} R☉ y ${b.T} K · gas ${b.G} R☉ · P = ${b.P} d · separación ${fmt(o.a)} R☉. El radio representa una esfera equivalente.`)
+ txt('modeInfo',p.plan==='regular'?'Muestreo regular ideal. Error fijo y límite débil por banda, sin saturación. Un dato diario en X.':'Simulación con fechas, errores y límites del campo de MAXI J1820+070. Dos bandas ZTF y calendario BAT desde MJD '+p.plan+'. Se aplica el corte brillante 13,2 mag. Transferir errores a otras fuentes es ilustrativo.')
+ txt('answer',labels[v.flag]);txt('reason',reasons[v.flag])
+ const a=v.thermal
+ html('metrics',[['Visitas utilizables',v.rows.length+' / '+v.sampled.length],['Gas máximo en r',v.rows.length?pct(v.f):'—'],['Emisor compatible',a?.ok?fmt(a.T,0)+' K · '+fmt(a.R)+' R☉':'—'],['K de la donante',fmt(o.K,1)+' km/s'],['Días X con S/R ≥ 5',v.xvis+' / '+v.xr.length]].map(([k,x])=>`<div class="row">${k}<b>${x}</b></div>`).join(''))
+ const origin=O.preset(p.id)
+ txt('other',(v.xvis?'La señal X daría otra pista. ':'No se alcanza el corte en X. ')+(v.coverage?'':'Falta cobertura óptica. ')+(v.bands===2?'El color tiene sólo dos bandas. ':'')+'K requiere espectros de la donante. El diagnóstico no clasifica el objeto compacto.')
+ txt('scenario',(origin.inc!==p.inc||origin.d!==p.d||origin.av!==p.av?'Variante hipotética · ':'Simulación · ')+$('id').selectedOptions[0].textContent+' · i = '+fmt(p.inc,1)+'° · '+p.d+' pc')
+ const reg={plan:'regular',third:true}
+ choices=[['Cada 12 h · gri',{...reg,step:.5}],['Cada 7 días · gri',{...reg,step:7}],['Precisión de 0,005 mag',{...reg,step:1,error:.005}],['Sólo g y r',{...reg,third:false}]]
+ if(DB.cal)choices.push(['Calendario de 2018',{plan:'58270'}],['Calendario de 2023',{plan:'60110'}])
+ html('variants',table(['Aplicar','Utilizables','Gas máx.','Días X ≥5σ','Veredicto óptico'],choices.map(([name,z],i)=>{
+  const u=O.evaluate({...p,...z},DB.cal,v.average)
+  return [`<button data-choice="${i}">${name}</button>`,u.rows.length+' / '+u.sampled.length,u.rows.length?pct(u.f):'—',u.xvis,labels[u.flag]]
+ })))
+ plot();display();reportCustom()
+}
+function sky(id,draw){
+ const el=$(id),w=el.clientWidth,h=el.clientHeight,dpr=min(2,devicePixelRatio||1)
+ if(!w||!h)return
+ if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){el.width=Math.round(w*dpr);el.height=Math.round(h*dpr)}
+ const g=el.getContext('2d')
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h/2+12)
+ draw(g,w,h)
+}
+function disc(g,x,y,r,fill){
+ g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill()
+}
+function tint(temp){return temp>12500?'#aacdff':temp>8000?'#d5e7ff':temp>5800?'#fff1cc':temp>4300?'#ffc38a':'#ff955d'}
+function scenes(s){
+ const {o,b}=v.engine,{q}=s
+ sky('orbit',(g,w,h)=>{
+  const u=.41*min(w,h-30)/max(o.rs+b.R,o.rg+b.G)
+  g.strokeStyle='#294359';g.lineWidth=1;g.setLineDash([3,4])
+  for(const r of [o.rg,o.rs]){g.beginPath();g.ellipse(0,0,r*u,r*u*o.ci,0,0,2*PI);g.stroke()}
+  g.setLineDash([])
+  const star=()=>{
+   const x=o.rs*q.x*u,y=o.rs*q.y*u,r=max(3,b.R*u)
+   const c=g.createRadialGradient(x-q.x*r*.45,y-q.y*r*.45,0,x,y,r)
+   c.addColorStop(0,tint(s.Td));c.addColorStop(.66,tint(b.T));c.addColorStop(1,'#915639')
+   g.shadowColor=tint(b.T);g.shadowBlur=10;disc(g,x,y,r,c);g.shadowBlur=0
+  }
+  const gas=()=>{
+   const x=-o.rg*q.x*u,y=-o.rg*q.y*u,r=max(4,b.G*u)
+   if(s.gas){g.shadowColor='#62e7ff';g.shadowBlur=12*sqrt(s.f);disc(g,x,y,r,tint(s.Tg));g.shadowBlur=0}
+   disc(g,x,y,r*.54,'#03070c');g.strokeStyle='#d3b8ff';g.beginPath();g.arc(x,y,r*.65,0,2*PI);g.stroke()
+  }
+  if(q.z>=0){gas();star()}else{star();gas()}
+  g.strokeStyle='white';g.beginPath();g.moveTo(-5,0);g.lineTo(5,0);g.moveTo(0,-5);g.lineTo(0,5);g.stroke()
+  g.translate(s.cx*u/(1000*o.mas),s.cy*u/(1000*o.mas));g.rotate(PI/4);g.strokeStyle='#fa7fba';g.lineWidth=1.8;g.strokeRect(-4,-4,8,8)
+ })
+ sky('image',(g,w,h)=>{
+  const scale=.85*min(w,h-38)/(2*max(o.rs,o.rg)*o.mas+3.5*p.seeing)
+  const sigma=p.seeing*scale/2.35482,flux=s.flux[1],rb=v.engine.star[1]
+  g.globalCompositeOperation='lighter'
+  for(const [pos,f,t] of [[q.cs,1-s.f,b.T],[q.cg,s.f,s.Tg]]){
+   if(!f)continue
+   const x=(pos-o.rg)*q.x*o.mas*scale,y=(pos-o.rg)*q.y*o.mas*scale
+   const r=max(1.5,sigma),c=g.createRadialGradient(x,y,0,x,y,4*r)
+   for(let j=0;j<=24;j++)c.addColorStop(j/24,tint(t)+Math.round(255*min(1,f*flux/(flux+.45*rb))*exp(-.5*(j/6)**2)).toString(16).padStart(2,'0'))
+   disc(g,x,y,r*4,c)
+  }
+  g.globalCompositeOperation='source-over'
+  g.fillStyle='#7792ac';g.fillRect(-p.seeing*scale/2,h/2-35,p.seeing*scale,1.5);g.font='11px Segoe UI';g.textAlign='center';g.fillText('FWHM',0,h/2-21)
+ })
+}
+function display(){
+ const s=v.engine.at(clock)
+ $('time').value=clock;txt('clock','Día '+fmt(clock)+' · fase '+fmt(s.phase))
+ txt('sep',fmt(s.sep,4)+' mas');txt('peaks',s.extended?'Extensa':s.n===1?'Un máximo':'Dos máximos')
+ const items=[['r · mag',fmt(s.m[1])],['g−r · mag',fmt(s.color,3)],['Gas en r',pct(s.f)],['X · mCrab',fmt(s.x,1)],['T día · K',fmt(s.Td,0)],['T gas · K',s.Tg?fmt(s.Tg,0):'—'],['V radial · km/s',fmt(s.rv,1)],['X angular · µas',fmt(s.cx,2)]]
+ html('now',items.map(([k,x])=>`<div>${k}<strong>${x}</strong></div>`).join(''))
+ txt('relative','Respecto a la donante sin irradiar · flujo en r ×'+fmt(s.flux[1]/v.engine.star[1])+' · Δ(g−r) '+fmt(s.color-O.mag(v.engine.star[0]/v.engine.star[1]),3)+' mag · potencia '+s.L.toExponential(2).replace('.',',')+' W')
+ scenes(s)
+ if($('cursor'))$('cursor').setAttribute('transform','translate('+xx(clock)+',0)')
+}
+let xx
+function plot(){
+ const W=max(240,$('chart').clientWidth),H=234
+ const x=t=>52+t/120*(W-66);xx=x
+ const light=axis==='r'||axis==='gr',opt=light||axis==='x'
+ const val=s=>axis==='r'?s.m[1]:axis==='gr'?s.color:s[axis]
+ const samples=axis==='x'?v.xr:v.rows
+ const obs=s=>axis==='r'?s.m[1]:axis==='gr'?s.m[0]-s.m[1]:s[axis]
+ const error=s=>axis==='r'?s.e[1]:axis==='gr'?hypot(...s.e.slice(0,2)):axis==='x'?s.err:0
+ const points=light?(custom.preview||custom):[]
+ const all=[...series.map(val),...samples.flatMap(s=>[obs(s)-error(s),obs(s)+error(s)]),...points.map(obs)]
+ const lo=min(...all),hi=max(...all),span=max(.001,hi-lo)
+ const y=z=>light?19+(z-lo)/span*180:199-(z-lo)/span*180
+ let svg=`<svg viewBox="0 0 ${W} ${H}" aria-label="Comparación de la curva física y las visitas">`
+ for(let j=0;j<=4;j++){
+  const b=lo+span*j/4
+  svg+=`<path stroke="#243748" d="M52 ${y(b)}H${W-14}"/><text x="46" y="${y(b)+4}" fill="#9eb7ca" text-anchor="end">${fmt(b,span<.1?3:span<5?2:1)}</text><text x="${x(j*30)}" y="222" text-anchor="middle" fill="#9eb7ca">${30*j}</text>`
+ }
+ svg+='<polyline fill="none" stroke="#ffca85" stroke-width="1.5" points="'+series.map(s=>x(s.t).toFixed(2)+','+y(val(s)).toFixed(2)).join(' ')+'"/>'
+ for(const s of [...samples,...points]){
+  const c=s.user?'#ff85ba':'#d3b8ff',a=x(s.t),b=obs(s),dy=error(s)
+  svg+=`<path d="M${a} ${y(b+dy)}V${y(b-dy)}" stroke="${c}"/><circle cx="${a}" cy="${y(b)}" r="3" fill="${c}" stroke="#0c1b2b"><title>Día ${fmt(s.t)} · ${fmt(b,3)}</title></circle>`
+ }
+ html('chart',svg+'<path id="cursor" stroke="#ffffff99" d="M0 10V205"/></svg>')
+ $('cursor').setAttribute('transform','translate('+x(clock)+',0)')
+ html('legend','<span>━ Modelo horario</span><span>● '+(opt?'Visitas esperadas':'Fases de visita')+'</span>'+(points.length?'<span style="color:#ff85ba">● '+(points[0].sim?'Simulación importada':'Mis datos')+'</span>':'')+'<span>Tiempo en días</span>')
+ txt('caption',axis==='x'?'Puntos de media diaria y error previsto. El modelo X es una fracción hipotética de la potencia.':light?'Los huecos son momentos sin visita óptica utilizable. Al subir el brillo disminuye la magnitud.':'Valores cinemáticos en las visitas ópticas. No se ha modelado la precisión de un espectrógrafo o un instrumento astrométrico.')
+}
+function stop(){run=false;cancelAnimationFrame(frame);txt('play','▶ Recorrer')}
+function tick(t){
+ if(!run)return
+ clock+=min(.08,(t-last)/1000)*+$('speed').value;last=t
+ if(clock>=119.99){clock=119.99;stop()}
+ display();if(run)frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+ if(run)return stop()
+ if(clock>=119.99)clock=0
+ run=true;last=performance.now();txt('play','Ⅱ Pausar');frame=requestAnimationFrame(tick)
+}
+$('time').oninput=()=>{stop();clock=+$('time').value;display()}
+$('chart').onclick=ev=>{stop();clock=max(0,min(119.99,120*(ev.clientX-$('chart').getBoundingClientRect().left-52)/(xx(120)-52)));display()}
+$('axis').onchange=()=>{axis=$('axis').value;plot()}
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>demo(b.dataset.demo))
+$('variants').onclick=e=>{const k=e.target.dataset.choice;if(k!=null){Object.assign(p,choices[k][1]);active='';refresh();document.querySelector('.stage').scrollIntoView()}}
+for(const [k,l,lo,hi,s,n] of spec)$(k).oninput=()=>{
+ active='';p[k]=n==='log'?10**+$(k).value:+$(k).value
+ if(k==='center')clock=p.center
+ refresh()
+}
+for(const k of ['event','id','plan','third'])$(k).onchange=()=>{
+ active=''
+ if(k==='id')p={...O.preset($('id').value),plan:p.plan}
+ else p[k]=k==='third'?$('third').checked:$(k).value
+ refresh()
+}
+function save(name,text){
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('save').onclick=()=>save('BH010.csv',['kind,day,g_AB,r_AB,i_AB,err_g,err_r,valid,gas_r,rv_km_s,photocenter_x_uas,X_mCrab,err_X_mCrab,g_day,Lacc_W,Tday_K,Tgas_K',
+ ...series.map(s=>['model',s.t,...s.m,'','','',s.f,s.rv,s.cx,s.x,'',s.t,s.L,s.Td,s.Tg].join(',')),
+ ...v.sampled.map(s=>['optical_expected',s.t,s.m[0],s.m[1],s.m[2],...s.e.slice(0,2),s.valid,s.f,s.rv,s.cx,'','',s.tg,'','',''].join(',')),
+ ...v.xr.map(s=>['X_expected',s.t,'','','','','','','','','',s.x,s.err,'','','',''].join(','))].join('\n'))
+$('config').onclick=()=>save('BH010.json',JSON.stringify({version:'1.10',settings:p,binary:v.engine.b,decision:v.flag,trial:v.thermal},null,2))
+$('example').onclick=()=>save('ejemplo.csv',['day,g,r,eg,er',...[2,30,45,54,65,90].map(t=>[t,...v.engine.at(t).m.slice(0,2),.03,.03].join(','))].join('\n'))
+function reportCustom(){
+ $('remove').hidden=!custom.length
+ if(!custom.length)return
+ const rms=j=>sqrt(custom.reduce((sum,q)=>sum+(v.engine.at(q.t).m[j]-q.m[j])**2,0)/custom.length)
+ txt('userStatus',(custom[0].sim?'Simulación · ':'Fotometría · ')+custom.length+' pares. RMS modelo − datos en g '+fmt(rms(0),3)+' mag y r '+fmt(rms(1),3)+' mag. Sin ajuste ni ponderación.')
+}
+$('remove').onclick=()=>{bhRead++;custom=[];$('upload').value='';txt('userStatus','');reportCustom();plot()}
+let bhRead=0
+$('upload').onchange=async ev=>{
+ const request=++bhRead
+ const file=ev.target.files[0];if(!file)return
+ try{
+  if(file.size>1000000)throw Error()
+  const lines=(await file.text()).trim().split(/\r?\n/)
+  if(request!==bhRead)return
+  if(lines.shift().trim()!=='day,g,r,eg,er'||!lines.length||lines.length>5000)throw Error()
+  custom=lines.map(row=>{
+    const cols=row.split(',')
+    const [t,g,r,eg,er]=cols.map(Number)
+    if(cols.length!==5||cols.some(s=>!s.trim()||!Number.isFinite(+s))||t<0||t>=120||min(eg,er)<=0||max(eg,er)>10||max(abs(g),abs(r))>100)throw Error()
+    return {t,m:[g,r],e:[eg,er],user:true}
+  })
+  $('axis').value=axis='r';reportCustom();plot()
+ }catch{txt('userStatus','CSV rechazado. Verificá cabecera, columnas, tiempos y errores. La comparación anterior se conserva.')}
+}
+window.onresize=()=>{plot();display()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+demo('mimic')
+</script></body></html>

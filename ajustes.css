@@ -267,3 +267,20 @@ html body.orbit #bh-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(
  #bh-tools a>div{margin:0;display:contents}#bh-tools a svg+svg{position:absolute;right:12px;top:16px}
  #bh-tools h3{font-size:16px}#bh-tools p{font-size:13px}
 }
+
+.bh-filters>div{flex-wrap:wrap;gap:3px}
+.bh-filters button{padding:7px 10px}
+#bh-tools a[data-lab]>div{color:#dfbf98;align-items:center}
+#bh-tools a[data-lab] small{font:11px/1.4 var(--digit);letter-spacing:.5px;text-transform:uppercase}
+#bh-tools a[data-lab] svg{transform:rotate(-45deg)}
+#bh-tools a[data-lab]:is([data-key="Espectros y dinámica"],[data-key="Hipótesis físicas"])>div{color:#d3b8ff}
+.bh-entry{scroll-margin-top:85px;padding:22px 0;border-top:1px solid #444}
+.bh-entry:target{border-color:var(--copper)}
+.bh-entry>small{font:12px var(--digit);color:var(--copper)}
+.bh-entry h3{font-size:21px;margin:6px 0}
+.bh-entry p{margin:.65em 0}
+.bh-entry div,.bh-refs{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
+.bh-entry div a,.bh-refs a{max-width:100%}
+.bh-entry h3 a{text-decoration:none}
+#creditos{scroll-margin-top:88px}
+@media(max-width:640px){.bh-filters>div{width:100%}.bh-filters button{flex:auto;font-size:12px;padding:9px 6px}}

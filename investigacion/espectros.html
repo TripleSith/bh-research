@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atmósferas estelares · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_11/lab.css"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="espectros"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#espectros">Método y fuentes ↗</a><a href="../recursos/v1_11/results/fits.csv">Ajustes CSV ↓</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="eyebrow">BH–011 &nbsp; / &nbsp; SISTEMA SIN RESOLVER</div>
+<h1>Atmósferas estelares</h1><p class="bh-question">¿Se parece el continuo a una atmósfera estelar?</p>
+<p>Compará la luz de la donante y el gas con una sola estrella constante. Cada intervalo abarca las visitas simuladas.</p>
+<div class="grid">
+<aside><h2>Escenario</h2>
+<label>Inclinación orbital<select id="inc"><option value="40">40° · hipotética</option><option value="70.2">70,2° · referencia GRO</option><option value="85">85° · casi de canto</option><option value="off">Donante aislada</option></select></label>
+<label>Potencia / Eddington<select id="peak"><option value="-5">0,001 %</option><option value="-4">0,01 %</option><option selected value="-3">0,1 %</option><option value="-2">1 %</option></select></label>
+<label>Estrella de comparación<select id="lib"><option value="CK04">ATLAS9 · atmósferas CK04</option><option value="Pickles">Pickles · 39 plantillas</option></select></label>
+<label>Extinción en el ajuste<select id="dust"><option value="0">Fija · Aᵥ = 3,72 mag</option><option value="1">Libre · 3,52 a 3,92 mag</option></select></label>
+<label>Margen por medida <output id="sigma"></output><input type="range" min="1" max="100" value="30" id="s" aria-label="Precisión nominal en milimagnitudes"></label>
+<small>La prueba admite tres veces este valor en cada medida. Las tres vistas suponen igual precisión por canal.</small>
+<button id="reset">Restablecer caso inicial</button></aside>
+<article><div class="flex"><h2>Perfil de luz</h2><div id="tabs"><button data-mode="gri">g r i</button><button data-mode="Ugri">U + g r i</button><button data-mode="opt">15 ventanas</button></div></div>
+<div class="legend"><span>━ Sistema · rango</span><span>● Estrella constante</span><span>▧ Tolerancia ±3s</span></div>
+<div id="chart"></div>
+<div class="readout" aria-live="polite"><div><small>Modelo constante</small><strong id="verdict"></strong></div><div><small>Residuo máximo</small><strong id="err"></strong></div><div><small>Precisión crítica</small><strong id="crit"></strong></div></div>
+<p id="reading"></p></article>
+</div>
+<section><div class="eyebrow">INTERPRETACIÓN &nbsp; / &nbsp; SIMULACIÓN</div><h2 id="best"></h2>
+<p id="scale"></p><p id="note"></p><p id="physics"></p>
+<details><summary>Qué mide esta comparación</summary>
+<p>La posición vertical es la magnitud AB, con los valores más brillantes arriba. En cada canal, el punto representa la predicción de la misma estrella, con una sola escala de flujo. Para ser compatible, todo el segmento turquesa debe entrar en su franja sombreada. El ajuste se repite al cambiar de vista. La precisión crítica es el menor margen por medida que permite cumplir la regla. No es una probabilidad.</p>
+<p>La binaria usa parámetros inspirados en GRO J1655−40 y 40 visitas simultáneas en 117 días. La donante se aproxima con atmósferas estáticas y el gas con una superficie de Planck. Los controles CALSPEC son espectros de referencia independientes del modelo binario. La banda U es Johnson genérica en AB. Las 15 ventanas miden la forma del continuo entre 400 y 850 nm, sin resolver líneas.</p></details>
+</section>
+<section><div class="flex"><div><div class="eyebrow">CONTROL EXTERNO &nbsp; / &nbsp; CALSPEC</div><h2>Seis espectros de referencia</h2></div><a href="../recursos/v1_11/results/controls.csv" download>Controles CSV ↓</a></div>
+<p id="summary"></p><div id="stars"></div><small>Residuos máximos en mag. Un espectro por fuente y sin extinción adicional. La comparación usa la biblioteca y el margen seleccionados. Las calibraciones pueden compartir modelos.</small></section>
+<footer>BH–011 · Investigación exploratoria &nbsp; / &nbsp;  · <a href="../recursos/v1_11/results/sources.csv">Procedencia</a> · <a href="../recursos/v1_11/results/visits.csv">Visitas del caso inicial</a></footer>
+</main><script src="../recursos/v1_11/results/atlas.js"></script><script src="../recursos/v1_11/lab.js"></script></body></html>

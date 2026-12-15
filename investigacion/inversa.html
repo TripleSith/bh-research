@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconstrucción inversa · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_19/lab.css">
+<script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="inversa"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"><body class="bh-research"><div class="bh-paperhead"><span>Experimental · Hipótesis físicas</span><div><a href="../biblioteca.html#inversa">Método y fuentes ↗</a><a href="../recursos/v1_19/results/entries.csv">CSV ↗</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="intro"><div><small>BH–019 &nbsp; / &nbsp; LABORATORIO DE INFERENCIA</small><h1>Reconstrucción inversa</h1><p class="bh-question">¿Qué hipótesis siguen siendo compatibles?</p></div><p>¿Qué sistemas podrían producir la misma señal? Contrastá siete explicaciones y examiná qué dato permitiría distinguirlas.</p></div>
+<section class="quick"><button data-case="GRO J1655-40">GRO J1655−40</button><button data-case="Gaia BH1">Gaia BH1</button><button data-case="Cen X-4">Cen X−4</button><button data-case="OY Car">OY Car</button><button data-case="delta Cep">δ Cep</button><button data-case="alpha Car">Canopus</button><button data-case="IC 342 X-1">IC 342 X-1</button><button data-case="M81 ULS1">M81 ULS1</button><button data-case="M81 X-6">M81 X-6</button><button id="blank">＋ Otro sistema</button></section>
+<div class="grid">
+<aside>
+<div class="line"><h2>Observaciones</h2><button id="reset">Restaurar</button></div>
+<label>Registro · 285 entradas<select id="object"></select></label>
+<p id="ref"></p>
+<div id="fields"></div>
+<p>Dejá vacío lo que no mediste. Al ingresar f se asume una órbita confirmada. Usá valores desextinguidos en el mismo estado.</p>
+<h2>Condiciones de prueba</h2>
+<div class="cols">
+<label>Corte NS/BH · M☉<select id="cut"><option>3</option><option>2.5</option><option>2.2</option></select></label>
+<label>Márgenes<select id="t"><option value="1">Nominal</option><option value=".5">Mitad</option><option value="2">Doble</option></select></label></div>
+<label class="check"><input type="checkbox" id="useU" checked>Exigir U−B cuando exista</label>
+<label class="check"><input type="checkbox" id="mixed" checked>Admitir compañera en H7</label>
+<label class="check"><input type="checkbox" id="force">Exigir impulso suficiente en H7</label>
+<label class="check"><input type="checkbox" id="external">Exigir donante exterior en H7</label>
+<label class="check"><input type="checkbox" id="x">Exigir X en el mismo estado</label>
+<label>Gas ionizado exclusivamente por H7<select id="neb"><option value="off">Sin exigir</option><option value="steady">Fuente persistente</option><option value="pulse">Un solo episodio</option></select></label>
+<p>Con X activa se exige potencia suficiente en H1 y H3, suministro si se conoce en H4–H6 y emisión X en H7. El gas y X pueden ser de otras épocas. Las opciones sin datos se omiten. Para la donante exterior se supone contacto si falta P orbital.</p>
+<button id="save">Descargar ensayo JSON ↓</button>
+</aside>
+<article>
+<div class="plot">
+<div class="line"><div><small id="tag"></small><h2 id="name"></h2></div><strong id="stat"></strong></div>
+<div id="graph"></div><div id="legend"></div>
+</div>
+<div id="error" role="alert"></div>
+<div id="output">
+<div class="line headline"><h2>Siete hipótesis</h2><small>COMPATIBILIDAD PARCIAL</small></div>
+<div id="states"></div>
+<div id="next"></div>
+<div class="trace"><h2>Reconstrucción física</h2><div id="detail"></div></div>
+<details><summary>Cómo leer la comparación</summary>
+<p>Las hipótesis pueden coexistir. «Admite masa» solo evalúa la dinámica. «Compatible» indica que pasó el contraste descrito en la fila. «Tensión» depende de los supuestos. «Fuera de malla» afecta únicamente a las realizaciones simuladas. Una celda vacía nunca cuenta como evidencia.</p>
+<p>D es el mayor residuo absoluto dividido por su margen. Se exige D ≤ 1. Márgenes nominales de 0,50 mag en Mᵥ y 0,15 en cada color. No son errores estadísticos. H1 y H3 usan enanas, H2 comprueba la presencia de modulación indicada por quien analiza y H4–H6 usan masa y estimaciones energéticas. H7 combina el espectro de un viento a 6,3 M☉ con hasta 50 % de luz V estelar. El conteo de combinaciones depende del muestreo.</p>
+<p>Los presupuestos X suponen isotropía y eficiencia fija. En H7, X observado / X del viento o demanda de fotones superior a uno indica tensión bajo las condiciones elegidas. La masa de un agujero negro tampoco demuestra que haya una fotosfera luminosa.</p>
+</details>
+</div>
+</article></div>
+<footer>BH Research &nbsp; / &nbsp; Estudio exploratorio · 14.12.2026 &nbsp; · &nbsp; Sin probabilidades de clasificación ni nuevos candidatos confirmados.</footer>
+</main><script src="../recursos/v1_19/results/data.js"></script><script src="../recursos/v1_19/inverse.js"></script><script src="../recursos/v1_19/view.js"></script></html>

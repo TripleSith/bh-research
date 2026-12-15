@@ -1,0 +1,18 @@
+@scope (html) to (bh-shell,bh-steps){
+article{background:linear-gradient(148deg,#202022,#171719);min-width:0}
+#status{padding:5px 12px;border:1px solid;border-radius:20px;font-size:13px}
+#metrics,.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#metrics div,.cases button{padding:12px 16px;border-radius:10px;background:#272729;color:var(--sub);font-size:13px}
+#metrics b,.cases b{display:block;font-size:21px;font-weight:600;color:white}
+.cases{margin-top:14px}.cases button{text-align:left}.cases b{font-size:17px;color:var(--teal)}
+#sky{margin-bottom:10px}#sky g[data-n]{cursor:pointer}#sky g[data-n]:hover{stroke:white;stroke-width:3}
+#source{display:block;margin-top:7px;font-size:12px;overflow-wrap:anywhere}
+#interp{color:#e6e5e4;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-size:14px}td:last-child{color:var(--teal);font-weight:bold}
+footer{padding:24px 0 38px;font-size:13px}#dust{margin-top:13px}
+@media(max-width:740px){.cases{grid-template-columns:1fr}#metrics{gap:4px}#metrics div{padding:8px 5px;font-size:11px}#metrics b{font-size:15px}article{overflow:hidden}#sky{min-height:190px}#sky text{font-size:18px}#sky .zone{display:none}.line nav{font-size:13px}}
+
+}

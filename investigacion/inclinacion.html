@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inclinación y masa · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_11/lab.css"><link rel="stylesheet" href="../recursos/v1_13/orbit.css"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="inclinacion"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#inclinacion">Método y fuentes ↗</a><a href="#gaia">Gaia DR3</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="eyebrow">BH–013 &nbsp; / &nbsp; LABORATORIO DE GEOMETRÍA ORBITAL</div>
+<h1>Inclinación y masa</h1><p class="bh-question">¿Qué masa puede quedar oculta por la orientación?</p>
+<p>La masa del compacto se mantiene en 6,3 M☉. Girá el plano orbital para ver qué podría inferir un observador.</p>
+<div class="grid"><aside>
+<h2>Sistema simulado</h2>
+<label>Inclinación <output id="ang"></output><input id="incl" type="range" min="0" max="91" step="1" value="40" aria-label="Inclinación orbital en grados"></label>
+<div id="preset"><button data-i="0">0°</button><button data-i="40">40°</button><button data-i="55">55°</button><button data-i="70.2">70,2°</button><button data-i="90">90°</button></div>
+<label>Potencia / Eddington<select id="power"><option value="-5">0,001 %</option><option value="-4">0,01 %</option><option value="-3" selected>0,1 %</option><option value="-2">1 %</option></select></label>
+<label>Error por visita <output id="err"></output><input id="precision" type="range" min="5" max="80" step="1" value="30"></label>
+<label>Margen angular supuesto <output id="range"></output><input id="unc" type="range" min="0" max="40" value="10"></label>
+<small>El margen angular supone una medición externa. Se usa su extremo superior para obtener la masa mínima.</small>
+<button id="reset">Restablecer caso de 40°</button>
+</aside>
+<article>
+<div class="flex"><h2>Órbita proyectada</h2><button id="play">Pausar</button></div>
+<div class="legend"><span>● Centro de luz en G</span><span>● Donante</span><span class="blue">● Gas del compacto</span><span>✛ Centro de masa</span></div>
+<svg id="sky" viewBox="0 0 640 252" aria-label="Órbita aparente sobre el cielo" role="img">
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#213449"/></pattern>
+<radialGradient id="sun" cx=".38" cy=".34" r=".69"><stop stop-color="#fffce8"/><stop offset=".76" stop-color="#ffc17a"/><stop offset="1" stop-color="#b05b2c"/></radialGradient>
+<radialGradient id="gas"><stop stop-color="#0b1827"/><stop offset=".34" stop-color="#09111e"/><stop offset=".53" stop-color="#fff"/><stop offset=".83" stop-color="#74acfa"/><stop offset="1" stop-color="#3374e1"/></radialGradient></defs>
+<rect width="640" height="252" rx="10" fill="#07121e"/><rect width="640" height="252" rx="10" fill="url(#grid)"/>
+<g transform="translate(320 126)"><ellipse id="es" rx="86" ry="86" stroke="#eeaf67" fill="none" opacity=".65" stroke-dasharray="4 4"/><ellipse id="eg" rx="33" ry="33" stroke="#80b7ff" fill="none" stroke-dasharray="3 3"/>
+<polyline id="path" fill="none" stroke="#d3b8ff" stroke-width="1.4"/>
+<g id="pair"><circle id="star" r="35.78" fill="url(#sun)"/><circle id="cloud" r="10.18" fill="url(#gas)"/></g>
+<path d="M-6 0H6M0-6V6" stroke="white" stroke-width="2" style="filter:drop-shadow(0 0 1px black)"/>
+<circle id="pc" r="4.9" stroke="#02242b" stroke-width="1.4" fill="#d3b8ff"/></g>
+<g stroke="#adc0d3"><path d="M23 217v8m0-4h50m0-4v8"/></g>
+<text x="23" y="208">10 μas</text><text id="phase" x="20" y="27"></text><text id="velocity" x="620" y="27" text-anchor="end"></text><text id="light" x="620" y="228" text-anchor="end"></text></svg>
+<input type="range" id="clock" min="0" max="119" value="0" aria-label="Fase orbital">
+<div class="readout"><div><small>Semiamplitud K₂</small><strong id="K"></strong></div><div><small>Rotación proyectada</small><strong id="V"></strong></div><div><small>Fotocentro máximo</small><strong id="P"></strong></div></div>
+<p id="caption"></p>
+</article></div>
+<section><div class="eyebrow">INFERENCIA &nbsp; / &nbsp; MASAS SOLARES</div><h2>Qué cambia al combinar las medidas</h2>
+<div id="bars"></div><p id="meaning"></p><small>Cotas condicionadas al modelo. La línea vertical marca 3 M☉, una referencia de trabajo. La masa sola tampoco descarta una estrella luminosa o un sistema múltiple.</small></section>
+<div class="two"><section><div class="eyebrow">PRUEBA DE UNA ESTRELLA CONSTANTE</div><h2 id="color"></h2><p id="photo"></p></section>
+<section><div class="eyebrow">VARIACIÓN DOS VECES POR ÓRBITA</div><h2 id="harm"></h2><p id="harmText"></p></section></div>
+<section id="gaia"><div class="flex"><div class="eyebrow">DATOS REALES &nbsp; / &nbsp; UVES Y GAIA DR3</div><a href="../recursos/v1_13/results/empirical.csv" download>Resultados UVES ↓</a></div>
+<h2>¿Se sostiene la cota con espectros reales?</h2><div id="observed"></div>
+<p>Tres plantillas por campaña. Se supone giro sincronizado, ejes alineados y llenado de Roche. A0620−00 queda sin ajuste orbital propio. Ninguna de las tres fuentes tiene una solución orbital indicada en Gaia DR3.</p>
+<div id="fields"></div></section>
+<section><div class="flex"><div class="eyebrow">DATOS REALES &nbsp; / &nbsp; ÓRBITAS LARGAS</div><a href="../recursos/v1_13/results/wide.csv" download>Cálculos Gaia ↓</a></div>
+<h2>Dos formas de estimar la masa del compañero</h2>
+<div id="wide"></div>
+<p>Medianas de simulaciones de error. La primera estimación usa el tamaño del fotocentro y supone un compañero oscuro. La segunda combina la función de masa espectroscópica publicada y la inclinación de Gaia. Son diagnósticos separados. El desacuerdo requiere ajustar conjuntamente la órbita.</p></section>
+<footer> ·  · <a href="../recursos/v1_13/results/inclinations.csv" download>Simulaciones</a> · <a href="../recursos/v1_13/results/tide_inverse.csv" download>Sensibilidad</a> · <a href="../recursos/v1_13/results/fields.csv" download>Identificaciones Gaia</a></footer>
+</main><script src="../recursos/v1_13/results/model.js"></script><script src="../recursos/v1_13/orbit.js"></script></body></html>

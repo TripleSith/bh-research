@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella fósil · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_17/fossil.css"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="fosil"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head><body class="bh-research">
+<div class="bh-paperhead"><span>Experimental · Gas y entorno</span><div><a href="../biblioteca.html#fosil">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="intro"><div><small>BH–017 &nbsp; / &nbsp; MEMORIA DEL ENTORNO</small>
+<h1>Huella fósil</h1><p class="bh-question">¿Puede el entorno recordar una erupción?</p><p>¿Qué queda cuando se apaga la fuente de acreción?</p></div>
+<div class="actions"><button id="one">Reserva original</button><button id="train">Cinco pulsos</button><button id="long">Emisión larga</button></div></div>
+<div class="lab">
+<aside>
+<h2>Historia de la fuente</h2>
+<label>Viento · 10⁻⁵ M☉/año · km/s<select id="model"></select></label>
+<label class="switch"><input type="checkbox" id="compton" checked> Compton térmico</label>
+<div class="two">
+<label>Pulsos<input type="number" id="count" min="1" max="100" value="5"></label>
+<label>Duración · años<input type="number" id="duration" step="any" min=".00001" max="1000000" value="100"></label>
+<label>Pausa · años<input type="number" id="gap" step="any" min="0" max="1000000" value="80"></label>
+<label>Gas · K<select id="temp"><option>5000</option><option selected>10000</option><option>20000</option></select></label>
+<label>nₑ · cm⁻³<input type="number" id="density" min="1" max="1000" value="10"></label>
+<label>Radio gas · pc<input type="number" id="gas" step="any" min="0" max="500" value="10"></label>
+</div>
+<p id="budget"></p>
+<details><summary>Polvo y reparto de fotones</summary>
+<label>Radio del polvo · pc<input type="number" id="dustR" min=".01" step="any" max="500" value="6"></label>
+<label>Interceptado por polvo <output id="pd"></output><input type="range" id="dust" value="15"></label>
+<label>Gas en sector restante <output id="pg"></output><input type="range" id="cover" value="100"></label>
+<label>Fotones ≥ 54,4 eV para He⁺ en el gas <output id="ph"></output><input type="range" id="helium" value="50"></label>
+<p>El polvo dispersa un 30 % de la luz interceptada y absorbe el resto. Aproximación gris.</p>
+</details>
+</aside>
+<article>
+<div class="row"><h2>Ecos de luz y recombinación</h2><small id="phase"></small></div>
+<div class="sky">
+<canvas id="map" width="630" height="530" role="img" aria-label="Proyección de las capas de gas y polvo en falso color"></canvas>
+<div class="readout"><div id="clock"></div><div id="values"></div><p id="memory"></p></div></div>
+<div class="legend"><span class="white">Fuente</span><span class="mint">He II 4686</span><span class="purple">Hβ</span><span class="amber">Eco del polvo</span></div>
+<div id="plot" role="img" aria-label="Respuestas normalizadas en función de los años desde el último apagado"></div>
+<div class="controls"><button id="play" aria-label="Reproducir o pausar">▶ Reproducir</button><input aria-label="Recorrer la historia" type="range" id="scrub" max="10000" value="0">
+<label>Tiempo · años<input type="number" step="any" id="age" value="30"></label></div>
+<p class="hint">Cero marca el último apagado. Los tiempos negativos recorren la actividad previa. Cada curva se divide por su propia respuesta en régimen permanente. La proyección usa colores y contraste ilustrativos.</p>
+</article></div>
+<section>
+<div class="row"><div><small>01 &nbsp; / &nbsp; RECONSTRUCCIÓN INVERSA</small><h2>¿Alcanza para iluminar la nebulosa?</h2></div>
+<label>Comparar con<select id="target"></select></label></div>
+<div class="scroll"><table><thead><tr><th>Línea</th><th>Publicada</th><th>Simulada</th><th>Máximo individual</th></tr></thead><tbody id="lines"></tbody></table></div>
+<p class="hint">Luminosidades en erg/s. Los máximos destinan todos los fotones posibles a cada línea por separado.</p>
+<div id="diagnosis"></div>
+<div class="pair"><p id="constraint"></p><p id="origin"></p></div>
+<details><summary>Buscar otras historias para esta medición</summary>
+<p id="search"></p><div id="alternatives"></div></details>
+</section>
+<section>
+<div class="row"><div><small>02 &nbsp; / &nbsp; MEMORIA MECÁNICA</small><h2>Expansión de la burbuja</h2></div>
+<div class="two"><label>Potencia activa<select id="engine"><option value="wind">Viento del modelo</option><option value="jet">Chorro · 10³⁷ erg/s</option></select></label>
+<label>n exterior · cm⁻³<input id="ambient" type="number" min=".01" max="1000" value="10" step="any"></label></div></div>
+<div class="metrics" id="bubble"></div><p id="mechanics"></p>
+<div class="pair"><p id="pulsar"></p><p id="stars"></p></div>
+</section>
+<footer>BH Research · Modelo exploratorio. Ningún eco identifica por sí solo un agujero negro.<nav>
+<a href="../recursos/v1_17/results/histories.csv">Historias ensayadas ↓</a><a href="../recursos/v1_17/results/sources.csv">Contrastes ↓</a><a href="energia.html">Huella energética ↗</a></nav></footer>
+</main><script src="../recursos/v1_17/results/data.js"></script><script src="../recursos/v1_17/physics.js"></script><script src="../recursos/v1_17/lab.js"></script></body></html>

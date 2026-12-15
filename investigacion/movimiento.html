@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identidad cinemática · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_21/lab.css"><link rel="stylesheet" href="../recursos/v1_23/movimiento.css">
+<script defer src="../recursos/v1_23/results/lab.js"></script><script defer src="../recursos/v1_23/movimiento.js"></script><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="movimiento"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#movimiento">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="eyebrow">BH–023 &nbsp; / &nbsp; ESO · UVES</div>
+<h1>Identidad cinemática</h1><p class="bh-question">¿El hidrógeno acompaña a la donante?</p>
+<p>Seguí las líneas de hidrógeno de tres binarias y compará su movimiento con el de las absorciones metálicas. Cada paso muestra un espectro real.</p>
+<div id="campaigns"></div>
+<div class="grid"><aside>
+<h2>Marco de referencia</h2>
+<label>Línea espectral<select id="line"><option value="Ha">Hα · 6562,80 Å</option><option value="Hb">Hβ · 4861,33 Å</option></select></label>
+<label>Alinear con<select id="frame"><option value="0">Observador baricéntrico · α = 0</option><option value="1">Donante · α = 1</option><option value="2">Escala de mejor ajuste</option></select></label>
+<p id="help"></p>
+<div class="between date"><strong id="date"></strong><output id="step"></output></div>
+<input id="visit" type="range" min="0" value="0" aria-label="Espectro seleccionado">
+<div class="player"><button id="back" aria-label="Anterior">‹</button><button id="play">▶ Recorrer</button><button id="next" aria-label="Siguiente">›</button></div>
+<div id="details"></div>
+<a id="fits">Descargar FITS de ESO ↗</a>
+</aside><section>
+<div class="between"><h2 id="title">Perfil de la línea</h2><span class="tag" id="flag"></span></div>
+<div class="key"><span>Observación</span><span>Forma de otras noches</span></div>
+<div id="plot"></div>
+<div class="between"><strong>Secuencia de visitas</strong><span class="legend">Absorción <em></em> Emisión</span></div>
+<div id="heat"><canvas id="map" aria-label="Perfiles por fecha, del más antiguo al más reciente"></canvas></div>
+<p>Seleccioná una fila para ver esa visita. La altura de cada fila es uniforme, aunque el tiempo entre visitas varía.</p>
+</section></div>
+<div class="two"><section>
+<h2>Prueba por noches</h2><div id="scores"></div>
+<p id="interpret"></p><p id="sensitivity"></p>
+</section><section>
+<div class="between"><h2>Movimiento de la donante</h2><span class="tag" id="k2"></span></div>
+<div id="orbit"></div><p id="note"></p>
+</section></div>
+<details><summary>Cómo leer las curvas y sus límites</summary>
+<p>La escala α multiplica los cambios de velocidad de la estrella. Con α = 0 se mantiene el perfil en un marco baricéntrico fijo. Con α = 1 el perfil sigue a los metales. La tercera opción explora una escala ajustada con todas las visitas.</p>
+<p>Para predecir la curva naranja se omite la noche seleccionada y se usa la forma de las demás noches. El contraste se adapta al espectro mostrado. En el modo de mejor ajuste, α ya se ha elegido mirando toda la campaña. Consultá la prueba anidada en el informe para evaluar su capacidad predictiva.</p>
+<p>El eje horizontal de la línea se mide en km/s respecto del centro aproximado de la ventana. Al cambiar de marco se resta el desplazamiento relativo a la media de la campaña. La escala de color se ajusta a cada campaña y línea. Las filas muestran perfiles suavizados. Las posiciones y colores de los píxeles codifican velocidad y flujo relativo.</p>
+<p>Una variación en la asimetría de dos picos fijos puede imitar movimiento. El índice de continuo es instrumental y depende de la calibración. Estos diagnósticos no identifican por sí solos el tipo de objeto compacto.</p></details>
+<footer>BH Research · <a href="../recursos/v1_23/results/visits.csv">Velocidades y fechas</a> · <a href="../recursos/v1_23/results/fits.csv">Pruebas</a> · </footer>
+</main></body></html>

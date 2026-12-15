@@ -1,8 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comparador de huellas · BH Research 2.0</title>
-<link rel="stylesheet" href="portada.css?v=20b"><link rel="stylesheet" href="ajustes.css?v=20b">
-<script src="portal.js?v=20b" defer></script><script src="barra.js?v=20b" data-root="" data-id="huella" defer></script>
-<script src="huella.js?v=20b" defer></script>
+<link rel="stylesheet" href="portada.css?v=20c"><link rel="stylesheet" href="ajustes.css?v=20c">
+<script src="portal.js?v=20c" defer></script><script src="barra.js?v=20c" data-root="" data-id="huella" defer></script>
+<script src="huella.js?v=20c" defer></script>
 <style>
 main{padding-top:30px}h1{font-size:clamp(32px,4vw,46px)}p,label{font-size:14px;color:var(--dim)}#lab{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:20px;margin-top:22px}
 section,aside{padding:20px;border:1px solid var(--line);background:#171719;border-radius:16px;min-width:0}
@@ -13,7 +13,7 @@ canvas{width:100%;height:clamp(280px,42vh,520px);display:block}#time{width:60%;f
 b,output{color:var(--mint)}#message{color:var(--amber);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 0}.stats div{background:#0f0f11;padding:12px;border-radius:8px;font-size:13px;color:var(--dim)}.stats strong{display:block;font-size:18px;color:white}
 #reading{margin-top:16px}#now{font-variant-numeric:tabular-nums}.rose{color:#ffa4c6}h3{margin-top:15px}
 @media(max-width:850px){#lab{grid-template-columns:1fr}section,aside{padding:12px}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:16px}}
-</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20b"></head><body data-page="huella"><div class="bh-heading"><div><h1>Comparador de huellas</h1><p>Recorré la trayectoria 3D y comparala con tu fotometría.</p></div><div class="bh-ops"><a href="transferencia.html">Simulador ↗</a></div></div><main id="bh-main" tabindex="-1"><p>La curva naranja muestra el modelo y los <span class="rose">puntos rosas</span> tus mediciones.</p><div id="lab"><section><div class="line"><h2 id="source">Trayectoria</h2><output id="now"></output></div>
+</style><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20c"></head><body data-page="huella"><div class="bh-heading"><div><h1>Comparador de huellas</h1><p>Recorré la trayectoria 3D y comparala con tu fotometría.</p></div><div class="bh-ops"><a href="transferencia.html">Simulador ↗</a></div></div><main id="bh-main" tabindex="-1"><p>La curva naranja muestra el modelo y los <span class="rose">puntos rosas</span> tus mediciones.</p><div id="lab"><section><div class="line"><h2 id="source">Trayectoria</h2><output id="now"></output></div>
 <canvas id="space" aria-label="Trayectoria de magnitud g y color g menos r a lo largo del tiempo"></canvas>
 <div class="line"><button id="run">▶ Recorrer</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="Tiempo de la trayectoria"></div>
 <div id="stats" class="stats"></div><p id="reading"></p><p id="rms"></p>

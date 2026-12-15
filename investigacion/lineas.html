@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilución de líneas · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link href="../recursos/v1_11/lab.css" rel="stylesheet"><link href="../recursos/v1_12/lineas.css" rel="stylesheet"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="lineas"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research">
+<div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#lineas">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1">
+<div class="eyebrow">BH–012 &nbsp; / &nbsp; ESPECTROSCOPÍA ÓPTICA</div>
+<h1>Dilución de líneas</h1><p class="bh-question">¿Cuánta luz adicional se mezcla con la estrella?</p>
+<p>Observá cómo cambia una absorción estelar al sumar luz del gas. Contrastá esa señal con el movimiento de la donante.</p>
+<div id="cases" class="flex"><div id="tabs"><button data-id="GRO">GRO J1655−40</button><button data-id="CenX4">Cen X−4 · 2004</button><button data-id="Cen08">Cen X−4 · 2008</button><button data-id="A0620">A0620−00</button></div><a href="../recursos/v1_12/results/sources.csv" download>49 espectros UVES · Fuentes ↓</a></div>
+<div class="duo"><article>
+<div class="eyebrow">01 &nbsp; / &nbsp; LUZ OBSERVADA Y MODELO</div>
+<div class="flex"><h2>Perfil de absorción</h2>
+<select id="feature" aria-label="Rasgo espectral"><option value="Mg b">Mg b · 5184 Å</option><option value="Ca I">Ca I · 6439 Å</option><option value="Ca I 6463">Ca I · 6463 Å</option></select></div>
+<div class="legend"><span>━ Media UVES</span><span>━ Plantilla + gas</span><span id="ref"></span></div>
+<div id="absorption"></div>
+<label>Fracción simulada del gas <output id="pc"></output><input type="range" min="0" max="100" value="30" id="f"></label>
+<div class="readout"><div><small>Área observada</small><strong id="ew"></strong></div><div><small>Área simulada</small><strong id="pred"></strong></div><div><small>Productos usados</small><strong id="n"></strong></div></div>
+<p id="ewNote"></p>
+</article><article>
+<div class="eyebrow">02 &nbsp; / &nbsp; VELOCIDADES MEDIDAS</div><div class="flex"><h2 id="orbitTitle">Órbita de la donante</h2><select id="template" aria-label="Plantilla para velocidades"></select></div>
+<div class="legend"><span>● Correlación UVES</span><span id="fitLabel"></span><span>× Regiones discrepantes</span></div>
+<div id="orbit"></div><p id="velocityNote"></p>
+<div class="readout"><div><small>Semiamplitud</small><strong id="K"></strong></div><div><small>Función de masa</small><strong id="mass"></strong></div><div><small>Contraste aparente</small><strong id="frac"></strong></div></div>
+<p id="orbitNote"></p></article></div>
+<section><div class="flex"><div class="eyebrow">HIDRÓGENO &nbsp; / &nbsp; MEDICIÓN UVES</div><a href="../recursos/v1_12/results/balmer.csv" download>Balmer CSV ↓</a></div>
+<h2 id="balmer"></h2><p>Medianas en ventanas de 60 Å para la campaña seleccionada. El signo positivo indica absorción neta y el negativo, emisión neta. La superposición de ambas impide atribuir este valor a la dilución del continuo.</p></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; PREDICCIÓN BH–011</div><h2>¿Cuánto se ocultan las líneas en el modelo?</h2>
+<div class="options"><label>Inclinación<select id="inc"><option>40</option><option value="70.2">70,2</option><option>85</option></select></label>
+<label>Potencia / Eddington<select id="power"><option value="-5">0,001 %</option><option value="-4">0,01 %</option><option value="-3" selected>0,1 %</option><option value="-2">1 %</option></select></label>
+<div><small>Gas a 5.000 Å</small><strong id="blue"></strong></div><div><small>Gas junto a Mg b</small><strong id="mg"></strong></div><div><small>Gas junto a Hα</small><strong id="ha"></strong></div></div>
+<p id="model"></p><p>La predicción usa un continuo térmico sin líneas. Las fracciones junto a Balmer no modelan la emisión de hidrógeno. El cambio de inclinación afecta sólo esta simulación.</p></section>
+<div class="duo"><article><div class="eyebrow">04 &nbsp; / &nbsp; A0620−00 · ZHENG ET AL.</div><h2>Brillo y dilución simultáneos</h2>
+<div id="photo"></div><p id="photoNote"></p><a href="../recursos/v1_12/results/zheng_flux.csv" download>Serie simultánea ↓</a></article>
+<article><div class="eyebrow">05 &nbsp; / &nbsp; INYECCIÓN SIMULADA</div><h2>¿Se recupera la órbita a 40°?</h2>
+<div id="rates"></div>
+<p>Se inyectan 147,8 km/s con período conocido, plantilla coincidente y ruido ideal. Se exige recuperar la semiamplitud dentro del 10 % con residuo RMS inferior a 20 km/s.</p>
+<p>La función de masa esperada es sólo 0,88 masas solares. Recuperar el movimiento revela una binaria y deja abierta la identidad del compañero.</p><a href="../recursos/v1_12/results/recovery.csv" download>Pruebas y controles ↓</a></article></div>
+<footer><a href="../recursos/v1_12/results/lines.csv" download>Áreas por espectro</a> · <a href="../recursos/v1_12/results/velocities.csv" download>Velocidades</a> · <a href="../recursos/v1_12/results/orbits.csv" download>Ajustes</a> · <a href="../recursos/v1_12/results/quality.csv" download>Sensibilidad</a> · </footer></main>
+<script src="../recursos/v1_12/results/viewer.js"></script><script src="../recursos/v1_12/lineas.js"></script></body></html>

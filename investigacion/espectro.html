@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formación de líneas · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_21/lab.css"><link rel="stylesheet" href="../recursos/v1_22/espectro.css">
+<script defer src="../recursos/v1_22/results/spectra.js"></script><script defer src="../recursos/v1_22/espectro.js"></script><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="espectro"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Espectros y dinámica</span><div><a href="../biblioteca.html#espectro">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="eyebrow">BH–022 &nbsp; / &nbsp; LABORATORIO DE ESPECTROSCOPÍA</div>
+<h1>Formación de líneas</h1><p class="bh-question">¿Puede desaparecer una línea que sigue presente?</p>
+<p>Compará el perfil que produce el viento con espectros reales. Una zona en emisión puede compensar otra en absorción y dejar un área casi nula.</p>
+<div class="presets" aria-label="Experimentos"><button id="cancel">01 · Cancelación</button><button id="weak">02 · Señal débil</button><button id="blend">03 · Luz de la donante</button><button id="helium">04 · Helio en el UV</button></div>
+<div class="grid"><aside>
+<h2>Viento e instrumento</h2>
+<label>Modelo de viento<select id="model"></select></label><div class="note" id="matter"></div>
+<label>Excitación y radiación<select id="mode"></select></label>
+<label>Espectro observado<select id="target"></select></label>
+<label>Resolución espectral<select id="R"><option value="1000">R = 1 000</option><option value="5000">R = 5 000</option></select></label>
+<label>Señal / ruido <output id="signal"></output><input type="range" id="sn" min="5" max="100" value="20" step="5"></label>
+<label>Luz de HD 144470 <output id="pct"></output><input type="range" id="share" min="0" max="100" value="0" step="5"></label>
+<label>Velocidad de la donante <output id="rv"></output><input type="range" id="shift" min="-300" max="300" value="0" step="10"></label>
+<label class="check"><input type="checkbox" id="noise"> Simular una toma con ruido</label>
+</aside>
+<section><div class="between"><h2 id="title">Perfiles de Balmer</h2><span class="tag" id="verdict"></span></div>
+<div class="key"><span>Modelo</span><span id="reference">ESO / UVES</span></div>
+<div class="plot" id="alpha"></div><div class="plot" id="beta"></div>
+<div class="metrics" id="numbers"></div>
+<p id="explain" aria-live="polite"></p><p id="coverage"></p></section></div>
+<div class="two">
+<section><h2>¿Se distingue del continuo?</h2><div id="compare"></div>
+<p>W es el área neta en Å. Un valor positivo indica absorción. D mide cuánto se separan los perfiles con el ruido elegido. Usamos 5 como umbral exploratorio.</p>
+<p id="phase"></p></section>
+<section><h2>He II · 1640 Å</h2><div id="uv"></div>
+<p>Los anchos UV publicados son positivos en emisión. El modelo de helio refinado reproduce un ancho parecido con una pequeña fracción del flujo observado.</p>
+<a href="https://arxiv.org/pdf/1205.0424#page=18">Bregman et al. · Tabla 1 ↗</a></section></div>
+<details><summary>Cómo se construye la comparación</summary>
+<p>El simulador calcula la transferencia de líneas aisladas sobre un disco de continuo uniforme. El flujo vale 1 fuera de la línea. La escala vertical se ajusta a cada perfil. La comparación automática busca entre seis espectros estelares de ESO un mismo desplazamiento para Hα y Hβ. Las binarias se muestran como medianas de campaña en el marco observado.</p>
+<p>Los puntos de una toma con ruido son ilustrativos y reproducibles. D se calcula sobre los perfiles esperados con ruido blanco por elemento de resolución. Una separación pequeña también ocurre si ambas señales son muy débiles. Los ajustes no prueban la identidad del objeto.</p>
+<p>El control de velocidad desplaza el espectro de la donante respecto del viento. Es una prueba cinemática, sin imponer una órbita. El porcentaje de luz estelar es la fracción del continuo local en las dos ventanas ópticas.</p>
+</details>
+<footer>BH Research · <a href="../recursos/v1_22/results/summary.csv">Resultados CSV</a> · <a href="../recursos/v1_22/results/observations.csv">Espectros de ESO</a> · </footer></main>
+</body></html>

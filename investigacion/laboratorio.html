@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luz de acreción · BH Research 2.0</title><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script>
+<link rel="stylesheet" href="../recursos/v1_11/lab.css"><link rel="stylesheet" href="../recursos/v1_15/style.css"><script defer src="../portal.js?v=20c"></script><script defer src="../barra.js?v=20c" data-root="../" data-id="laboratorio"></script><link rel="stylesheet" href="../laboratorios.css?v=20c"></head>
+<body class="bh-research"><div class="bh-paperhead"><span>Experimental · Gas y entorno</span><div><a href="../biblioteca.html#laboratorio">Método y fuentes ↗</a></div></div>
+<main id="bh-main" tabindex="-1"><div class="eyebrow">BH–015 &nbsp; / &nbsp; LABORATORIO DE HIPÓTESIS</div>
+<h1>Luz de acreción</h1><p class="bh-question">¿El gas puede producir el brillo requerido?</p>
+<div id="tabs"><button data-tab="origin">01 · Fotosfera de acreción</button><button data-tab="data">02 · Datos de Hubble</button><button data-tab="binary">03 · Compañero invisible</button></div>
+<div id="origin">
+<p>Explorá el continuo de un viento de hidrógeno alrededor de un agujero negro de 6,3 M☉. No se añade luz de la estrella donante.</p>
+<div class="grid"><aside>
+<h2>Viento simulado</h2>
+<label>Expulsión de gas <output id="loss"></output><input type="range" id="rate" min="0" max="4" value="2"></label>
+<label>Velocidad <output id="speed"></output><input type="range" id="vel" min="0" max="2" value="1"></label>
+<label>Microfísica<select id="gas"><option value="LTE">H con niveles ligados · LTE</option><option value="ff">Solo libre-libre · control</option><option value="example">Ejemplo exploratorio · C = 10</option></select></label>
+<label>Qué observa el instrumento<select id="bands"><option value="gri">Tres bandas · g r i</option><option value="Ugri">Cuatro bandas · U g r i</option><option value="win">15 ventanas ópticas</option><option value="all">Las 19 medidas</option></select></label>
+<label>Margen en magnitudes <output id="precision"></output><input type="range" id="eps" min="1" max="50" value="9"></label>
+<button id="restore">Volver al caso azul</button><small>Instantánea al final del suministro. La reserva es de 1,6 × 10⁻⁵ M☉. Malla precalculada.</small>
+</aside>
+<article><div class="flex"><h2 id="match"></h2><span class="chip" id="verdict" aria-live="polite"></span></div>
+<div id="formal">
+<div class="legend"><span>● Viento</span><span>◇ Plantilla estelar ajustada</span><span>Franja de tolerancia</span></div>
+<svg id="plot" viewBox="0 0 760 285" role="img" aria-label="Magnitudes absolutas AB del viento y forma espectral estelar ajustada"></svg>
+<div id="numbers"></div>
+<p id="meaning"></p>
+</div><p class="warn" id="warning"></p></article></div>
+<section><div class="flex"><h2>Desde qué profundidad escapa la luz</h2><a href="../recursos/v1_15/results/wind.csv" download>Descargar malla ↓</a></div>
+<p id="stellar"></p>
+<div id="depth"></div><p>La última absorción depende de la longitud de onda. El radio de dispersión usa la columna electrónica de hidrógeno ionizado. Las profundidades son diagnósticos aproximados.</p>
+<details><summary>Qué significa el parecido</summary><p>Se desplaza cada espectro de Pickles en magnitud hasta minimizar la mayor diferencia. El parecido mide la forma en las bandas elegidas. La temperatura indicada corresponde al flujo bolométrico en el radio de dispersión. El gas no tiene una temperatura única. Una forma compatible no garantiza el brillo de esa clase estelar, sus líneas ni la estabilidad del viento. LTE significa equilibrio termodinámico local.</p></details></section></div>
+<div id="data" hidden><p>24 épocas publicadas para 13 fuentes ultraluminosas. Compará el color y el brillo absolutos sin cambiar la escala de cada simulación.</p>
+<div class="grid"><aside><h2>Contrapartes ópticas</h2><label>Fuente y fecha<select id="epoch"></select></label>
+<small>La cruz indica la observación elegida. El rectángulo admite ±0,50 mag en V y ±0,15 en B−V. Es una tolerancia exploratoria.</small>
+<button id="showWind">Abrir el viento más cercano ↗</button><a href="../recursos/v1_15/results/hst.csv" download>Descargar contraste ↓</a></aside>
+<article><div class="flex"><h2 id="target"></h2><span id="test" class="chip"></span></div>
+<div class="legend"><span>● Modelos LTE</span><span>＋ Hubble</span><span>◇ Viento más cercano</span></div>
+<svg id="hr" viewBox="0 0 760 340" role="img" aria-label="Color B menos V y magnitud absoluta V"></svg><div id="compare"></div>
+<p class="warn" id="uv"></p></article></div>
+<section><h2>La medida que cambia la interpretación</h2><p>Cuatro épocas de tres fuentes admiten alguna combinación de la malla en V y B−V. Hay siete épocas con un valor medido de U−B. Entre ellas solo una coincidía antes de agregar U y ninguna coincide al incluirla. Las otras 17 épocas quedan sin esa prueba.</p>
+<p>Fotometría transformada por <a href="https://doi.org/10.1088/0004-637X/737/2/81">Tao et al. (2011), tabla 3 ↗</a>. Las contrapartes pueden incluir donante, disco, viento y contaminación. La naturaleza de cada compacto no se deduce de estos colores.</p></section></div>
+<div id="binary" hidden><p>Partí de la órbita de una estrella visible. Examiná qué acompañantes siguen siendo posibles bajo los supuestos seleccionados.</p>
+<div class="grid"><aside><h2>Reconstrucción</h2>
+<label>Sistema<select id="system"><option value="manual">Ingresar mis observaciones</option></select></label>
+<label id="use">Restricciones<select id="mode"><option value="all">Masa, luz y fotocentro</option><option value="light">Masa y luz</option><option value="orbit">Solo función de masa</option></select></label>
+<form id="own" hidden>
+<label><input type="checkbox" id="confirmed" checked> Órbita confirmada</label>
+<label>Período (d)<input type="number" id="period" required min=".00001" step="any" value="5"></label>
+<label>Semiamplitud K (km/s)<input type="number" id="K" min=".001" max="5000" step="any" required value="190"></label>
+<label>Excentricidad<input type="number" id="e" required min="0" max=".9999" step="any" value="0"></label>
+<label>Masa visible (M☉)<input type="number" id="star" required min=".01" step="any" value="1"></label>
+<label>Inclinación (°, opcional)<input type="number" id="inc" min=".1" max="90" step="any"></label>
+<label>Magnitud G absoluta sin polvo<input type="number" id="absg" min="-30" max="35" step="any" value="3"></label>
+<label>Máximo de luz secundaria (%, opcional)<input type="number" id="maxlight" min="0" max="100" step="any"></label>
+<small>Entradas puntuales. Para evaluar errores repetí con los extremos. Los datos quedan en este navegador.</small></form>
+<label>Corte de masa <output id="cutValue"></output><input id="cut" type="range" min="2" max="4" step=".1" value="3"></label>
+<label>Margen de luz <output id="marginValue"></output><input id="margin" type="range" min="0" max="1.5" step=".05" value=".75"></label>
+<small id="info"></small></aside>
+<article><h2 id="title"></h2><div id="bounds"></div>
+<div id="matrix"></div><p id="beta"></p><p class="ok" id="next"></p></article></div>
+<section><div class="flex"><h2>Cómo leer una exclusión</h2><a href="../recursos/v1_15/results/reconstruction.csv" download>Descargar 248 sistemas ↓</a></div><p>Las alternativas abiertas cumplen únicamente condiciones necesarias. No se ha comprobado la estabilidad de un triple, ni se han descartado dos remanentes, una estrella despojada o una fuente oscurecida. El corte de masa es operativo. La última fila solo ensaya un compañero oscuro. El laboratorio de viento estudia por separado la emisión de acreción.</p></section></div>
+<footer>BH Research · 14 dic 2026 &nbsp; / &nbsp; Gaia DR3 · VizieR · SB9 · HST · Pickles · SVO<br>Experimento exploratorio. Sin probabilidades de clasificación ni candidatos nuevos.</footer></main>
+<script src="../recursos/v1_15/results/winds.js"></script><script src="../recursos/v1_15/results/example.js"></script><script src="../recursos/v1_15/results/hst.js"></script><script src="../recursos/v1_15/results/orbits.js"></script><script src="../recursos/v1_15/inverse.js"></script><script src="../recursos/v1_15/lab.js"></script></body></html>

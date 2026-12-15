@@ -1,0 +1,55 @@
+id;huella;estado;medida necesaria o límite
+mass;Función de masa;Parcial;P y K disponibles. Falta separar la luz en V y excluir un compañero luminoso.
+rv;Velocidad radial;Parcial;K de catálogo. Faltan curvas de absorción simultáneas con la fotometría para la muestra.
+ast;Movimiento del fotocentro;Pendiente;Astrometría por época con paralaje y movimiento propio separados.
+cid;Fotocentro cromático;Pendiente;Centroides simultáneos en dos filtros y calibración cromática del instrumento.
+dip;Eclipse en brillo;Parcial;Se mide amplitud. Hacen falta varios eclipses resueltos en fase para atribuir la causa.
+color;Cambio de color en eclipse;Parcial;Hay colores emparejados. Falta conocer el contacto del eclipse y corregir la mezcla.
+gray;Eclipse casi acromático;Pendiente;Cota de color durante contactos con precisión suficiente y filtros simultáneos.
+blend;Dos luces sin resolver;Pendiente;Función de dispersión y descomposición de ambos flujos. Las mezclas de catálogo son una advertencia.
+tint;Cambio aparente de color;Parcial;Separar espectro de donante y disco mediante líneas y fotometría en fase.
+split;Cambio de máximos espaciales;Pendiente;Imagen resuelta o interferometría durante la órbita.
+null;Fotocentro inmóvil;Pendiente;Límite astrométrico más razón de masas y de luz.
+dark;Compañero ópticamente oscuro;Pendiente;Límite al continuo del compañero tras restar la donante y corregir extinción.
+inside;Baricentro dentro de la estrella;Pendiente;Masas y radio estelar con incertidumbres y geometría orbital.
+match;Viento con color estelar;Pendiente;Distribución espectral calibrada y comparación con atmósferas estelares.
+lasting;Persistencia de apariencia estelar;Pendiente;Seguimiento continuo y límites de detección de cada banda.
+hot;Continuo azul caliente;Pendiente;Ultravioleta y óptico corregidos por polvo y emisión de líneas.
+large;Fotosfera extensa;Pendiente;Distancia y flujo bolométrico más temperatura efectiva y geometría.
+scatter;Dispersión sin termalización;Pendiente;Opacidad de absorción y dispersión o espectropolarimetría.
+recomb;Recombinación del hidrógeno;Pendiente;Espectros temporales y cocientes de líneas con modelos de transporte.
+energy;Energía del viento;Pendiente;Tasa de masa y velocidad del viento y balance bolométrico.
+B;Amplitud de brillo;Evaluada;Percentil 90 menos 10 por banda y sistema. La cadencia limita los extremos.
+C;Variación cromática;Evaluada;Amplitud W1−W2. En g−r sólo hay dos BH con doce noches emparejadas.
+O;Modulación en fase;Evaluada;Predicción cruzada en r con dos armónicos. No equivale a una medida de velocidad radial.
+X;Rayos X duros;Evaluada;Swift BAT de 15 a 50 keV. El estado blando puede escapar.
+sync;Brillo y color relacionados con X;Evaluada;Correlación de rangos en visitas con datos BAT cercanos. No mide retardos rápidos.
+lag;Retardo óptico respecto a X;Parcial;Se exploraron ventanas diarias. Para medir retardos breves hacen falta más datos. Series simultáneas a alta cadencia y modelo de ruido correlacionado.
+pulse;Pulsaciones y oscilaciones;Pendiente;Fotometría rápida y eventos X con tiempos baricéntricos. Distinguir pulsación estelar y acreción.
+jet;Chorros y eyecciones;Pendiente;Radio multibanda con polarización y evolución espectral. Un exceso infrarrojo es ambiguo.
+tide;Mareas y cambio de radio;Parcial;La modulación a medio período admite varias causas. Ajustar luz y velocidades con geometría de Roche.
+wind;Viento y absorción variable;Pendiente;Perfiles de líneas y columnas de absorción por fase.
+redshift;Corrimiento gravitacional;Pendiente;Espectros resueltos y separación de efectos Doppler y de transferencia relativista.
+gravity;Ondas gravitacionales;Condicional;Evaluar frecuencia y amplitud frente al ruido del detector antes de proponer detección.
+hysteresis;Histéresis entre color y brillo;Parcial;Diferencia V−I en GX 339−4 en 2002–03 a I comparable. Falta confirmar repetición.
+polar;Polarización variable;Pendiente;Polarimetría temporal con corrección interestelar y control de fuentes vecinas.
+onset;Orden de inicio entre bandas;Evaluada;Cronología con incertidumbre en una erupción de GRO en 1996. Requiere repetir en otras erupciones.
+direction;Sentido temporal de las fluctuaciones;Evaluada;Seis órdenes de tres semanas BAT. Sin mejora concluyente para clasificar.
+repeat;Repetibilidad individual;Evaluada;Reconocimiento entre mitades temporales con control de identidad por clase.
+response;Secuencia de respuesta en L1;Pendiente;El orden de los máximos se simuló. Faltan medidas independientes del calentamiento y la transferencia.
+xloop;Histéresis de dureza en X;Evaluada;Fracción de cuentas duras a tasa similar. Hay solapamiento entre clases.
+hidden;Temperatura local a brillo constante;Pendiente;El modelo predice dos temperaturas en L1. Hace falta espectroscopia de la corriente y la donante.
+jointloop;Rayos X a brillo óptico comparable;Parcial;Cobertura diaria escasa. Comparar también color y fase orbital.
+oriented;Área y orientación proyectadas;Parcial;Medidas con cierre por cuerda. Una curva abierta no verifica un ciclo físico.
+turn;Curvatura y velocidad de recorrido;Parcial;Giro discreto por longitud y recorrido por día. Sensibles a la cadencia y al ruido.
+secondary;Bucles secundarios;Parcial;Cruces de proyección con área mínima. Falta confirmar con observaciones independientes.
+shape3;Distancia y repetibilidad de la forma 3D;Evaluada;Fréchet discreta entre episodios de cinco binarias. Sin separación concluyente.
+splitpath;Asimetría entre mitades del recorrido;Parcial;Fracción de longitud adicional en la segunda mitad del tiempo. No implica una causa física.
+offset;Posición de la trayectoria en el diagrama;Evaluada;Extremos y centro por canal. La distancia al sistema afecta el brillo observado.
+span;Duración y amplitud del tramo;Parcial;Separar duración cubierta y duración física. La sensibilidad y los huecos truncan episodios.
+orbitclock;Tiempo en unidades orbitales;Parcial;Usar P independiente. En 4U 1608−52 el período es tentativo.
+jointscale;Huella combinada con escala;Evaluada;Sin mejora primaria frente a órbita y escalas. Requiere validación externa.
+pulse_limit;Límite de subida y bajada en X;Evaluada;Intervalo simultáneo para excesos sobre ambos flancos, restringido a las fechas evaluables.
+recovery;Recuperación de pulsos;Evaluada;Depende de forma, calendario, duración y ruido. No prueba ausencia.
+chromatic_limit;Rango de color observable;Parcial;Controlar separación entre exposiciones y cambios en huecos.
+sign_stability;Estabilidad del sentido de giro;Parcial;Probar cadencia, ruido, selección y cierre geométrico.
