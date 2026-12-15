@@ -1,54 +1,54 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><script src="portal.js?v=2.0" defer></script><script src="barra.js?v=2.0" data-root="" data-id="mezcla" defer></script><link href="ajustes.css?v=2.0" rel="stylesheet">
+<meta charset="utf-8"><script src="portal.js?v=20b" defer></script><script src="barra.js?v=20b" data-root="" data-id="mezcla" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mezcla de luz · BH Research 2.0</title>
 <style>*{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#090f19;--panel:#101a29;--muted:#9bacc1;--line:#243146;--white:#f1f5ff;--a:#74ead0;--gold:#ffc083;--deep:#0b1220}
+:root{color-scheme:dark;--bg:#0f0f11;--panel:#19191b;--muted:#acabaa;--line:#303032;--white:#f7f6f5;--a:#ffb580;--gold:#ffc083;--deep:#121214}
 body{margin:0;background:var(--bg);color:var(--white);font:15px/1.44 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{max-width:1520px;width:94%;margin:auto}header{border-bottom:1px solid var(--line);background:#0c1421}
+.wrap{max-width:1520px;width:94%;margin:auto}header{border-bottom:1px solid var(--line);background:#141416}
 .mast,.brand,.actions,.title,.line,.topbar,.time,.captions,.preset{display:flex;align-items:center;gap:10px}
-.mast,.title,.line,.topbar,.captions{justify-content:space-between}.mast{height:67px}.brand{font-size:20px;letter-spacing:-.6px;font-weight:650}.brand span{letter-spacing:.3px;padding:2px 7px;border:1px solid #345350;border-radius:6px;color:var(--a);font-size:12px}
-button,select,input{font:inherit;color:inherit;accent-color:var(--a)}button,select{border:1px solid #334158;border-radius:8px;background:#141f30;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:500}
-button:hover,select:hover{border-color:var(--a);background:#1a2c3c}button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}
+.mast,.title,.line,.topbar,.captions{justify-content:space-between}.mast{height:67px}.brand{font-size:20px;letter-spacing:-.6px;font-weight:650}.brand span{letter-spacing:.3px;padding:2px 7px;border:1px solid #4a4a4c;border-radius:6px;color:var(--a);font-size:12px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a)}button,select{border:1px solid #404042;border-radius:8px;background:#1e1e20;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:500}
+button:hover,select:hover{border-color:var(--a);background:#29292b}button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
-.primary{background:var(--a);border-color:transparent;color:#082f2e;font-weight:650}.primary:hover{background:#adffeb}
+.primary{background:var(--a);border-color:transparent;color:#242426;font-weight:650}.primary:hover{background:#ffe6d3}
 .title{margin:22px 0 21px}h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:clamp(26px,2.25vw,36px);letter-spacing:-1px;line-height:1.2}h2{font-size:18px;font-weight:600;letter-spacing:-.35px}h3{font-weight:600;font-size:15px}
 .title p,.preset,.detail p,footer{color:var(--muted);font-size:14px;margin-top:5px}.preset select{min-width:212px;padding:10px 15px;color:var(--white)}
 .work{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,29vw,417px);gap:18px;align-items:start}
 .panel,.frame,.metrics{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
 .panel{padding:19px 21px}.screen{display:grid;gap:14px;min-width:0}
-.stage{height:clamp(300px,25vw,404px);position:relative;background:#050917}
+.stage{height:clamp(300px,25vw,404px);position:relative;background:#0a0a0c}
 canvas{display:block;width:100%;height:100%}
 .topbar,.captions{position:absolute;left:0;right:0;padding:14px 20px;pointer-events:none}
-.topbar{top:0;background:linear-gradient(#070e1c88,transparent)}.captions{bottom:0;background:linear-gradient(transparent,#060a14de);padding-top:22px}
-.captions strong{font-weight:600;display:block}.captions div:last-child{text-align:right}.captions small{font-size:13px;color:#c0cce0}.captions .center{text-align:center;flex:1}
+.topbar{top:0;background:linear-gradient(#0e0e1088,transparent)}.captions{bottom:0;background:linear-gradient(transparent,#0a0a0cde);padding-top:22px}
+.captions strong{font-weight:600;display:block}.captions div:last-child{text-align:right}.captions small{font-size:13px;color:#cdcccb}.captions .center{text-align:center;flex:1}
 .topbar .switch{pointer-events:auto}#live{font:600 11px/1.2 'Segoe UI',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--a)}
-#live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 8px 1px 0;background:var(--a);box-shadow:0 0 12px #4cd9bb}
-.switch{display:flex;align-items:center;gap:2px;background:#080f1ddd;border:1px solid var(--line);border-radius:10px;padding:3px}
-.switch button{flex:1;white-space:nowrap;background:transparent;border:1px solid transparent;color:#adbed5;padding:5px 10px;font-size:13px;border-radius:7px}
-.switch button[aria-pressed=true]{background:#203748;color:var(--a);border-color:#31505d;font-weight:600}.switch button:hover{color:white}
+#live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 8px 1px 0;background:var(--a);box-shadow:0 0 12px #ffb580}
+.switch{display:flex;align-items:center;gap:2px;background:#0f0f11dd;border:1px solid var(--line);border-radius:10px;padding:3px}
+.switch button{flex:1;white-space:nowrap;background:transparent;border:1px solid transparent;color:#bebdbc;padding:5px 10px;font-size:13px;border-radius:7px}
+.switch button[aria-pressed=true]{background:#333335;color:var(--a);border-color:#49494b;font-weight:600}.switch button:hover{color:white}
 .time{padding:11px 18px;gap:14px;border-top:1px solid var(--line)}.time button,.time select{font-size:13px;padding:5px 9px}
 .time .play{width:36px;height:36px;border-radius:50%;flex:none;font-size:16px;padding:0}.stamped{white-space:nowrap;min-width:74px;font-size:14px;color:var(--muted)}.stamped b{color:var(--white)}
-input[type=range]{appearance:none;height:5px;background:linear-gradient(to right,var(--a) var(--progress,0%),#2d3c51 var(--progress,0%));border-radius:5px;width:100%;margin:10px 0;cursor:pointer;min-width:40px;touch-action:pan-y}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#d7fff4;box-shadow:0 0 0 3px #5fe8c92a;border-radius:100%}
-input[type=range]::-moz-range-thumb{border:none;width:15px;height:15px;background:#d7fff4;border-radius:100%}
+input[type=range]{appearance:none;height:5px;background:linear-gradient(to right,var(--a) var(--progress,0%),#3b3b3d var(--progress,0%));border-radius:5px;width:100%;margin:10px 0;cursor:pointer;min-width:40px;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#ffe6d3;box-shadow:0 0 0 3px #ffb5802a;border-radius:100%}
+input[type=range]::-moz-range-thumb{border:none;width:15px;height:15px;background:#ffe6d3;border-radius:100%}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0}.metrics div{padding:0 17px;border-right:1px solid var(--line)}.metrics div:last-child{border:none}
-.metrics span,.metrics small{display:block;font-size:13px;color:var(--muted)}.metrics b{display:block;font-size:clamp(21px,1.8vw,29px);line-height:1.5;font-weight:600;letter-spacing:-.7px}.metrics em{font-size:14px;font-style:normal;font-weight:400;letter-spacing:0;color:#c1ccda}.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;margin:0 8px 1px 0}
+.metrics span,.metrics small{display:block;font-size:13px;color:var(--muted)}.metrics b{display:block;font-size:clamp(21px,1.8vw,29px);line-height:1.5;font-weight:600;letter-spacing:-.7px}.metrics em{font-size:14px;font-style:normal;font-weight:400;letter-spacing:0;color:#cdcccb}.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;margin:0 8px 1px 0}
 .controls{position:sticky;top:10px}.link{border:none;background:none;color:var(--a);padding:3px;font-size:13px}.controls .switch{margin:16px 0 4px}.controls .switch button{padding:7px 4px}
-.field{padding:13px 0 10px;border-bottom:1px solid var(--line)}.field .line{gap:4px}.field label{font-size:14px;font-weight:500}.field .number{display:flex;align-items:center;color:#b6c4d8;font-size:12px;gap:7px}
-input[type=number]{background:var(--deep);color:var(--white);border:1px solid #2c3b51;border-radius:6px;padding:4px 6px;text-align:right;width:87px;font-size:14px;-moz-appearance:textfield;appearance:textfield}
+.field{padding:13px 0 10px;border-bottom:1px solid var(--line)}.field .line{gap:4px}.field label{font-size:14px;font-weight:500}.field .number{display:flex;align-items:center;color:#c5c4c3;font-size:12px;gap:7px}
+input[type=number]{background:var(--deep);color:var(--white);border:1px solid #3a3a3c;border-radius:6px;padding:4px 6px;text-align:right;width:87px;font-size:14px;-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-inner-spin-button{appearance:none}
-.field input[type=range]{margin-top:17px;margin-bottom:8px}.bounds{display:flex;justify-content:space-between;color:#93a6bf;font:12px/1.2 'Segoe UI',sans-serif}
-.controlFooter{margin-top:15px;color:#b1bfd2;font-size:13px;line-height:1.6}.controlFooter b{font-weight:600;color:var(--a)}.controlFooter p+p{margin-top:6px}
-.curves{padding:14px 18px}.legend,.foot{font-size:12px;color:#adbed5}.legend{margin:6px 0 0}.legend span{white-space:nowrap;margin-right:18px}.legend span:before{content:"";display:inline-block;width:16px;height:3px;margin:0 6px 3px 0;background:var(--s);border-radius:4px}
+.field input[type=range]{margin-top:17px;margin-bottom:8px}.bounds{display:flex;justify-content:space-between;color:#a6a5a4;font:12px/1.2 'Segoe UI',sans-serif}
+.controlFooter{margin-top:15px;color:#c0bfbe;font-size:13px;line-height:1.6}.controlFooter b{font-weight:600;color:var(--a)}.controlFooter p+p{margin-top:6px}
+.curves{padding:14px 18px}.legend,.foot{font-size:12px;color:#bebdbc}.legend{margin:6px 0 0}.legend span{white-space:nowrap;margin-right:18px}.legend span:before{content:"";display:inline-block;width:16px;height:3px;margin:0 6px 3px 0;background:var(--s);border-radius:4px}
 #curve{height:clamp(145px,12vw,230px);cursor:crosshair;touch-action:pan-y}
 .detail{margin-top:18px}#readout{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
-#readout h3{color:var(--a);margin-bottom:6px}#readout .line{font-size:13px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #213044;color:#b4c2d4}
+#readout h3{color:var(--a);margin-bottom:6px}#readout .line{font-size:13px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #2f2f31;color:#c3c2c1}
 #readout b{text-align:right;color:var(--white);font-weight:500}#readout small{display:block;color:var(--gold);font-size:12px}
-footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1px solid #405671;border-radius:15px;width:min(94%,660px);padding:24px}dialog::backdrop{background:#040810cb}dialog p{margin-top:16px;color:#c1d2e6}dialog b{color:var(--white)}
-#invalid{position:absolute;inset:0;background:#0c1425f7;padding:12% 8%;color:#ffd6a9}#invalid button{margin:10px 5px 0 0}
+footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1px solid #545456;border-radius:15px;width:min(94%,660px);padding:24px}dialog::backdrop{background:#08080acb}dialog p{margin-top:16px;color:#d2d1d0}dialog b{color:var(--white)}
+#invalid{position:absolute;inset:0;background:#141416f7;padding:12% 8%;color:#ffd6a9}#invalid button{margin:10px 5px 0 0}
 #message{padding:10px;margin:0 0 10px;background:#34281d;color:var(--gold);border-radius:8px}
 @media(max-width:1080px){.wrap{width:96%}.work{gap:12px;grid-template-columns:minmax(0,1fr) 320px}.controls{padding:14px}.metrics div{padding:0 10px}.metrics small{font-size:11px}.switch button{padding:5px 6px}.field label{font-size:13px}.field .number{gap:4px}.field input[type=number]{width:75px}.curves{padding:12px}.title p{font-size:13px}}
 @media(max-width:875px){.wrap{width:94%}.work{display:flex;flex-direction:column}.screen{display:contents}.work>*:not(.screen),.frame,.metrics,.curves{width:100%}.controls{position:static;order:2}.curves{order:3}.stage{height:clamp(258px,48vw,350px)}#fields{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.title{align-items:start;flex-direction:column;margin:14px 0}.title p{display:none}.preset{width:100%;justify-content:space-between}.mast{height:auto;padding:10px 0;flex-wrap:wrap}.mast button{padding:6px 8px;font-size:13px}#readout{grid-template-columns:1fr}.metrics small{font-size:12px}}
@@ -69,16 +69,16 @@ footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1
 #outcome{color:var(--a);font-size:18px}
 #spark{position:relative;margin:10px 0;--key:83px;--amount:92px}
 .trend{display:grid;grid-template-columns:var(--key) minmax(0,1fr) var(--amount);align-items:center;color:var(--ink);font-size:13px}
-.trend b{font-weight:600;text-align:right}.trend svg{cursor:crosshair;width:100%;height:40px;background:#0b1321}
+.trend b{font-weight:600;text-align:right}.trend svg{cursor:crosshair;width:100%;height:40px;background:#131315}
 .trend+.trend{margin-top:6px}
 .trend polyline{stroke:var(--ink);stroke-width:1.7;vector-effect:non-scaling-stroke;fill:none}
 .place{position:absolute;inset:0 var(--amount) 0 var(--key);pointer-events:none}
-#late{position:absolute;inset:0 0 0 50%;background:#94b5ff10;border-left:1px dashed #92a8d1}
+#late{position:absolute;inset:0 0 0 50%;background:#d1b1ed10;border-left:1px dashed #d1b1ed}
 #clockMark{position:absolute;top:0;bottom:0;border-left:1px solid white}
 .curves>.line{flex-wrap:wrap}
 #targets p{line-height:1.55}
 @media(max-width:590px){.cycleBox{padding:10px}#spark{--key:64px;--amount:67px}.trend{font-size:11px}#outcome{font-size:14px}#nextPeak{font-size:11px}.mast .actions{flex-wrap:wrap}.actions button{font-size:12px;padding:5px 4px}}
-#targetRead{margin-top:13px;padding:13px;background:#0a1422;border:1px solid #293c52;border-radius:10px;font-size:13px;color:#b1c3d8}
+#targetRead{margin-top:13px;padding:13px;background:#131315;border:1px solid #3a3a3c;border-radius:10px;font-size:13px;color:#c3c2c1}
 #targetRead .line{margin-bottom:4px}
 #targetRead p{margin-top:8px;line-height:1.5}#targetRead b{color:var(--white)}#targetRead strong{color:var(--a);font-size:16px}
 #targetRead small{font-size:12px}#targetRead .line:first-child{margin-bottom:10px}
@@ -97,9 +97,9 @@ footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1
 #plots,.curves>.line{flex-wrap:wrap}
 .visibility{width:100%;padding:14px 20px}
 .durationHead{margin-top:6px}.durationHead strong,#instant{color:var(--a)}
-.track{position:relative;height:10px;background:#060e18;border-radius:5px;margin:9px 0}
+.track{position:relative;height:10px;background:#0d0d0f;border-radius:5px;margin:9px 0}
 .track i,#now{position:absolute;top:0;bottom:0;border-radius:3px}
-.source i{background:#627389}.excess i{background:var(--a)}
+.source i{background:#737271}.excess i{background:var(--a)}
 #now{top:-4px;bottom:-4px;width:2px;background:white;box-shadow:0 0 3px #000}
 .rules,summary{font-size:14px;margin-top:8px}summary{color:var(--a);cursor:pointer}
 .times{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
@@ -111,16 +111,10 @@ footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1
 @media(max-width:875px){#readout{grid-template-columns:1fr}.time{flex-wrap:wrap}#clock{flex:1}}
 @media(max-width:590px){#view button{padding:5px 4px}.stage{height:264px}#live{font-size:0}#live:before{margin-right:0}.time{gap:4px}.time button,.time select{font-size:12px;padding:4px 5px}#clock{order:5;flex-basis:100%}.time{justify-content:space-between}.controls .switch button{font-size:12px}.captions .center strong{font-size:12px}.captions .center small{font-size:11px}}
 </style>
-</head>
-<body data-start="mix">
-<header><div class="wrap mast">
-<div class="brand"><svg width="41" height="40" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="#edf6ff" stroke-width="3"/><ellipse cx="21" cy="21" rx="21" ry="5.5" transform="rotate(-32 21 21)" fill="none" stroke="#6ee8ce" stroke-width="2.4"/><circle cx="33" cy="8" r="2" fill="#6ee8ce"/></svg>BH Research <span>v2.0</span></div>
-<div class="actions"><button id="openTargets">Sistemas</button><button id="help">Guía</button><button id="load">Abrir JSON</button><input type="file" id="json" accept=".json" hidden>
-<button id="save">Guardar</button><button id="export" class="primary">↓ <span>Curva </span>CSV</button></div>
-</div></header>
-<main class="wrap">
-<div class="title"><div><h1>Mezcla de luz</h1><p>Color de la estrella y contribución del disco</p></div>
-<label class="preset">Escenario<select id="preset" aria-label="Escenario">
+<script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20b"></head>
+<body data-page="mezcla" data-start="mix">
+<div class="bh-heading"><div><h1>Mezcla de luz</h1><p>Separá el color de la estrella del aporte del disco.</p></div><div class="bh-ops"><div class="actions"><button id="openTargets">Sistemas</button><button id="help" title="Supuestos del modelo">Modelo</button><button id="load">Abrir JSON</button><input type="file" id="json" accept=".json" hidden>
+<button id="save">Guardar</button><button id="export" class="primary">Exportar CSV</button></div></div></div><main id="bh-main" tabindex="-1" class="wrap"><div class="title"><label class="preset">Escenario<select id="preset" aria-label="Escenario">
 <option value="mix">Mezcla · disco e irradiación</option><option value="gro">GRO J1655−40</option><option value="lmc">LMC X−3</option><option value="maxi">MAXI J1820+070</option><option value="aligned">MAXI · alineación con el jet</option>
 <option value="cycle">Sombra intensa · ensayo</option><option value="smooth">Sombra gradual</option><option value="hot">Calentamiento sin sombra</option><option value="fixed">Atmósfera fija · control</option>
 <option value="contact">Transferencia por L1</option><option value="onset">El disco se llena</option><option value="drain">El suministro se corta</option><option value="wind">Captura de viento</option><option value="quiet">Sin transferencia</option>
@@ -153,11 +147,11 @@ footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1
 <button data-plot="flow">Tasas</button><button data-plot="tide">Ejes</button><button data-plot="radial">Pulso</button><button data-plot="color">Color</button><button data-plot="g">Brillo</button><button data-plot="temp">Temp.</button><button data-plot="size">Tamaño</button><button data-plot="sed">Espectro</button></div></div>
 <div class="legend" id="legend"></div>
 <canvas id="curve" aria-label="Curvas de la estrella y del sistema"></canvas>
-<button id="analyze" class="primary">Analizar huella ↗</button><div class="foot" id="chartNote"></div></section>
+<button id="analyze" class="primary">Analizar huella →</button><div class="foot" id="chartNote"></div></section>
 </div>
 <aside class="panel controls">
 <div class="line"><h2>Parámetros</h2><button id="reset" class="link">↺ Restablecer</button></div>
-<div id="targetRead" hidden>Plantilla orbital sintética · <a href="guia.html#fuentes" style="color:#84ecd3">Parámetros y fuentes ↗</a></div>
+<div id="targetRead" hidden>Plantilla orbital sintética · <a href="guia.html#fuentes" style="color:#ffbc8d">Parámetros y fuentes ↗</a></div>
 <div class="switch" id="groups"><button data-group="flow">Materia</button><button data-group="feedback">Atmósfera</button><button data-group="tide">Marea</button><button data-group="star">Estrella</button><button data-group="bh">Acreción</button><button data-group="orbit">Órbita</button><button data-group="time">Observación</button></div>
 <div id="modes"><label>Respuesta estelar<select id="law">
 <option value="2">Dinámica afín</option><option value="3">Superficie ajustada con Radau</option><option value="1">Equilibrio afín</option><option value="0">Esfera de control</option></select></label>
@@ -197,9 +191,9 @@ footer{padding:16px 0 30px}dialog{background:var(--panel);color:inherit;border:1
 <p><b>Plazo largo.</b> Sólo en L1 con atmósfera fija se estima cuándo se perdería la última fase favorable si sólo actúan los mecanismos elegidos. Se mantienen fijos la atmósfera y el exponente de respuesta estelar. La señal puede ser intermitente antes de esa fecha. No es la vida de la estrella. En viento se desconoce cuánto durará el suministro.</p>
 <p><b>Comparar.</b> Fijá una referencia. Aumentá la distancia a la Tierra con extinción fija y después la distancia al lóbulo. Sólo la segunda modifica la tasa física.</p>
 <p><b>Tamaño.</b> R☉ indica radios solares. En Sistema se exageran las escalas y se orienta la cara caliente hacia el disco. Órbita proyecta las distancias y radios externos a la misma escala, con un marcador para el centro. Luz total muestra el punto sin resolver con una escala de brillo comprimida. El color en pantalla es orientativo. La magnitud y el índice g − r son las salidas cuantitativas.</p>
-<p><b>Mareas.</b> En sistemas separados la estrella es un politropo sin rotación inicial. En Marea, la esfera de referencia es la línea punteada, la superficie coloreada usa los semiejes calculados y el contorno verde amplifica sólo su desviación cinco veces. Es un corte ecuatorial orientado hacia el agujero negro. No mide la luz vista desde la Tierra.</p>
+<p><b>Mareas.</b> En sistemas separados la estrella es un politropo sin rotación inicial. En Marea, la esfera de referencia es la línea punteada, la superficie coloreada usa los semiejes calculados y el contorno naranja amplifica sólo su desviación cinco veces. Es un corte ecuatorial orientado hacia el agujero negro. No mide la luz vista desde la Tierra.</p>
 <p><b>Mareas.</b> Usá Captura de viento o Sin transferencia para explorar la respuesta de una estrella separada. En el régimen L1 la esfera representa un radio de igual volumen y no la superficie exacta de Roche.</p>
 <p><b>Comparación.</b> Fijá una referencia y cambiá Dinámica afín por Equilibrio afín o Esfera de control. El ajuste de Radau corrige la amplitud superficial estática de forma aproximada. La amortiguación es incierta. El modelo omite el calor disipado en la fotometría. Verificá la advertencia térmica.</p>
 <p><b>La acreción.</b> Se combina disco térmico, corona y un chorro opcional. El horizonte permanece oscuro. El dibujo del disco es ilustrativo. La luz de su entorno puede mezclarse con la estelar. No se modelan la dinámica de un chorro, el transporte relativista ni vientos variables. La eficiencia radiativa es aproximada, con incertidumbre especial por debajo de 0,01 y por encima de 1 en unidades de Eddington.</p>
 <p><b>Archivos.</b> Guardar descarga un JSON v2.0 con parámetros y tiempo. Abrir JSON recupera ese formato. Curva CSV descarga toda la serie calculada, con punto decimal y unidades en la cabecera. Los cálculos se realizan localmente.</p></dialog>
-<script src="sistema.js?v=2.0"></script></body></html>
+<script src="sistema.js?v=20b"></script></body></html>

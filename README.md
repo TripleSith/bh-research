@@ -2,6 +2,8 @@
 
 [**Try the app**](https://triplesith.github.io/bh-research/) · [**Guía en español**](https://triplesith.github.io/bh-research/guia.html)
 
+Use **Ctrl + K** to search tools, **F1** for contextual help and the sidebar to switch between simulations and analysis.
+
 ## English
 
 Can an unresolved compact binary resemble a single star? Use the Spanish-language simulator to explore mass transfer, stellar irradiation, tides and color mixing. Start with [mass transfer](https://triplesith.github.io/bh-research/transferencia.html), select **El disco se llena**, then choose **Analizar huella**. Rotate the trajectory and switch between physical and normalized scales. Compare with paired g and r photometry using the CSV format below.
@@ -9,6 +11,8 @@ Can an unresolved compact binary resemble a single star? Use the Spanish-languag
 The three simulation entry points share one numerical engine. Separate models explore unresolved binaries, wind photospheres, an atlas of 20 signatures and simulated observations. Templates based on known systems generate synthetic predictions. Similarity alone cannot identify a black hole. This public tool does not bundle the private research archive or original survey light curves.
 
 ## Español
+
+El menú lateral agrupa las herramientas de simulación y análisis. Buscá por fenómeno con **Ctrl + K**. Podés contraer el menú y consultar la ayuda de la pantalla con **F1**. Transferencia, mezcla y mareas recuerdan por separado el escenario de la pestaña si el navegador permite almacenamiento local de sesión.
 
 [Simulador](https://triplesith.github.io/bh-research/transferencia.html) · [Comparador](https://triplesith.github.io/bh-research/huella.html) · [Atlas](https://triplesith.github.io/bh-research/atlas.html) · [Observatorio](https://triplesith.github.io/bh-research/observatorio.html)
 

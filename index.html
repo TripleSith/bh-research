@@ -1,32 +1,22 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="portal.js?v=2.0" defer></script><script src="barra.js?v=2.0" data-root="" data-id="index" defer></script><link href="ajustes.css?v=2.0" rel="stylesheet"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio · BH Research 2.0</title><link rel="stylesheet" href="portada.css?v=2.0"></head>
-<body><noscript>Activá JavaScript para utilizar los laboratorios y la ayuda.</noscript><main><section class="hero"><div><div class="eyebrow">BH RESEARCH 2.0 · LABORATORIO INTERACTIVO</div>
-<h1>¿Qué esconde la luz de una estrella?</h1><p>Explorá cómo se mezclan la luz de una estrella y la del gas que cae hacia un objeto compacto. Probá qué señales sobrevivirían a una observación.</p>
-<div class="actions"><a class="go" href="transferencia.html">Simular una binaria ↗</a><a href="guia.html">Cómo empezar</a></div></div><svg class="sky" viewBox="0 0 480 260" role="img" aria-label="Esquema de una estrella y un disco de acreción alrededor del centro de masa. Sin escala física.">
-<defs>
-<radialGradient id="sun" cx=".34" cy=".3" r=".7"><stop stop-color="#fffde7"/><stop offset=".67" stop-color="#ffd692"/><stop offset=".91" stop-color="#f48e56"/><stop offset="1" stop-color="#ad4836"/></radialGradient>
-<radialGradient id="fire"><stop stop-color="#ffae58" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
-<radialGradient id="gas"><stop stop-color="#010812"/><stop offset=".22" stop-color="#050e1a"/><stop offset=".26" stop-color="#ecffff"/><stop offset=".38" stop-color="#78eee8"/><stop offset=".74" stop-color="#4385c4"/><stop offset="1" stop-color="#176087" stop-opacity="0"/></radialGradient>
-<pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle r="1.1" cx="2" cy="2" fill="#6697b4" opacity=".44"/></pattern></defs>
-<rect width="480" height="260" fill="url(#dots)" rx="18"/>
-<g transform="translate(260 132) rotate(-16)" stroke="#80b5d1" stroke-width="1" fill="none">
-<ellipse rx="199" ry="75" stroke-dasharray="5 6"/><ellipse rx="80" ry="30" opacity=".55"/>
-<circle cx="-199" r="86" fill="url(#fire)" stroke="none"/><circle cx="-199" r="36" fill="url(#sun)" stroke="#ffe2a3"/>
-<path d="M-164 6 Q-115 44 -40 10 T55 2" stroke="#ffd694" stroke-dasharray="2 4"/>
-<path d="M-7 0H7M0 -7V7" stroke="white"/>
-<g transform="translate(80 0)" stroke="#a6ffef">
-<ellipse rx="99" ry="30" fill="url(#gas)" stroke="none"/><ellipse rx="72" ry="21" opacity=".5"/><ellipse rx="57" ry="16" opacity=".7"/>
-<circle r="17" fill="#030811" stroke-width="3"/><path d="M-45 3 Q0 16 45 3" stroke-width="4" stroke="#d8ffff"/></g></g>
-<g stroke="#9ec7dc" fill="none"><path d="M72 137V75H120"/><path d="M366 142V192H397"/></g>
-<g font-family="system-ui" font-size="13" fill="#d3e6f7"><text x="68" y="64">Estrella donante</text><text x="285" y="213">Disco de acreción</text></g></svg></section>
-<section><div class="bar"><h2 id="count" aria-live="polite">Herramientas</h2><label>Buscar <input type="search" id="buscar" placeholder="Color, órbita, brillo…" autocomplete="off"></label></div>
-<div class="filters"><button data-id="all">Todas</button><button data-id="0">Simulación</button><button data-id="1">Huellas y observación</button></div><div class="cards"><a href="transferencia.html" data-group="0" data-keywords="Compará Atmósfera fija y Sombra intensa. Mirá la tasa, el color sin fase y la duración. Usá Analizar huella para llevar el cálculo al comparador. La respuesta atmosférica, el retardo y la reserva del disco modifican la tasa que llega al objeto compacto. Los ciclos dependen de la ley de sombra elegida. Las plantillas de sistemas conocidos generan predicciones sintéticas."><small><b aria-hidden="true">↗</b>01 · Simulación</small><h3>Transferencia de materia</h3><p>¿Puede la irradiación modificar el suministro?</p></a>
-<a href="mezcla.html" data-group="0" data-keywords="Fijá una referencia y cambiá la irradiación en el grupo de acreción. Probá la vista Luz total. Compará el color conjunto y el de la estrella en el mismo instante. Las fracciones dependen de la banda. La imagen es esquemática y las magnitudes son predicciones del modelo."><small><b aria-hidden="true">↗</b>02 · Simulación</small><h3>Mezcla de luz</h3><p>¿Qué parte del color proviene del gas?</p></a>
-<a href="mareas.html" data-group="0" data-keywords="En Marea, cambiá la respuesta estelar. Recorré el periastro y observá Ejes y Pulso. La amplitud depende de la órbita, la estructura y el amortiguamiento. El régimen de contacto usa otra aproximación y desactiva la marea débil."><small><b aria-hidden="true">↗</b>03 · Simulación</small><h3>Mareas y pulsaciones</h3><p>¿Cómo responde la estrella a una órbita excéntrica?</p></a>
-<a href="colores.html" data-group="0" data-keywords="Variá la distancia y la inclinación. Recorré la órbita y compará la vista de la binaria con la luz combinada. El centro de masa depende de las masas. El centro de luz se mueve según el brillo y la posición de cada componente. Una sola imagen puede ocultar dos emisores. El dibujo no mide el tamaño del horizonte."><small><b aria-hidden="true">↗</b>04 · Simulación</small><h3>Binaria sin resolver</h3><p>¿Cuándo vemos una sola fuente?</p></a>
-<a href="viento.html" data-group="0" data-keywords="Explorá una configuración y alterná entre el exterior y el corte. Cambiá el suministro de gas y su velocidad. Una columna de gas más densa cambia dónde escapa la luz. Compará el radio aparente, la temperatura y el tiempo de alimentación. Una superficie de dispersión puede ser transparente a la absorción. La estabilidad requiere una prueba adicional."><small><b aria-hidden="true">↗</b>05 · Simulación</small><h3>Fotosfera de viento</h3><p>¿Qué aspecto tendría un viento luminoso?</p></a>
-<a href="atlas.html" data-group="1" data-keywords="Elegí una huella, desplegá su explicación y seguí el ejemplo para cargar una combinación de parámetros. Compará la predicción con las condiciones necesarias para medirla. Usá los ejemplos negativos para descubrir falsas coincidencias. La prioridad sirve para planificar mediciones. No representa la probabilidad de que haya un agujero negro."><small><b aria-hidden="true">↗</b>06 · Huellas y observación</small><h3>Atlas de huellas</h3><p>¿Qué señales conviene buscar juntas?</p></a>
-<a href="huella.html" data-group="1" data-keywords="Alterná entre las cuatro vistas, girá el gráfico y compará una curva propia con la simulación. Los puntos en el espacio de tiempo, brillo y color siguen el orden temporal. Los residuos usan solo épocas que se solapan. La semejanza depende de la época, la cadencia y las bandas. No identifica al compacto."><small><b aria-hidden="true">↗</b>07 · Huellas y observación</small><h3>Comparador de huellas</h3><p>¿Cuánto se pierde al cambiar la escala?</p></a>
-<a href="observatorio.html" data-group="1" data-keywords="Probá Camuflaje óptico y después Perder el máximo. Variá la precisión o la frecuencia de visitas. Abrí la sección de fotometría propia para comparar un CSV. La curva representa el modelo y los puntos representan las visitas simuladas. El contraste evalúa si un único emisor térmico constante explica las mediciones retenidas. Una coincidencia no identifica al objeto. El error RMS resume diferencias de magnitud sin ajustar parámetros."><small><b aria-hidden="true">↗</b>08 · Huellas y observación</small><h3>Observatorio virtual</h3><p>¿Podría parecer una sola estrella?</p></a>
-</div></section></main><script src="buscar.js?v=2.0" defer></script>
-<footer>BH Research · Laboratorio 2.0 · Resultados exploratorios &nbsp; / &nbsp; <a href="guia.html">Guía de uso</a> &nbsp; / &nbsp; <a href="index.html">Inicio</a><br>Dario Giménez · 2026 · <a href="https://github.com/TripleSith/bh-research">Código y licencias</a></footer></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="portal.js?v=20b" defer></script><script src="buscar.js?v=20b" defer></script><script src="barra.js?v=20b" data-root="" data-id="index" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · BH Research 2.0</title><link rel="stylesheet" href="portada.css?v=20b"><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20b"></head>
+<body data-page="index"><main id="bh-main" tabindex="-1">
+ <div class="bh-hero">
+  <figure><canvas id="bh-sky" role="img" aria-label="Ilustración de un disco de acreción alrededor de la sombra de un agujero negro"></canvas>
+   <figcaption><span>Fig. 01 &nbsp; / &nbsp; Disco de acreción</span><button id="bh-stop" aria-label="Pausar animación">Ⅱ</button></figcaption>
+  </figure>
+  <div class="bh-intro"><small>Laboratorio de astrofísica</small>
+   <h1>Binarias compactas</h1>
+   <p>Explorá cómo cambia la luz de una estrella al transferir materia a un agujero negro y qué señales podemos medir desde la Tierra.</p>
+   <div><a class="bh-go" href="transferencia.html">Abrir simulador <span>→</span></a><a href="guia.html">Guía de uso</a></div>
+  </div>
+ </div>
+ <div class="bh-catalog">
+  <div class="bh-filters"><h2>Herramientas <sup id="bh-n">08</sup></h2>
+   <div role="group" aria-label="Filtrar por área"><button data-filter="all" aria-pressed="true">Todas</button><button data-filter="Simulación">Simulación</button><button data-filter="Análisis">Análisis</button></div>
+  </div>
+  <div id="bh-tools"></div>
+  <footer>BH Research 2.0 &nbsp; / &nbsp; Dario Giménez &nbsp; · &nbsp; Modelos exploratorios <a href="guia.html#fuentes">Métodos y fuentes ↗</a></footer>
+ </div>
+</main>
+</body></html>

@@ -789,7 +789,7 @@ const Art=(()=>{
      }
      ctx.globalCompositeOperation='source-over';
    }
-   ctx.fillStyle='#010208';ctx.beginPath();ctx.arc(0,0,hole,0,tau);ctx.fill();
+   ctx.fillStyle='#030303';ctx.beginPath();ctx.arc(0,0,hole,0,tau);ctx.fill();
    ctx.lineWidth=scaleMode?1.3:1.7;
    ctx.strokeStyle=power?rgb([255,207,154],power):'#7e96bc';
    if(!power)ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
@@ -822,7 +822,7 @@ const Art=(()=>{
  }
  function draw(canvas,p,m,s,view) {
    const {ctx,w,h}=context(canvas);
-   ctx.fillStyle='#04091a';ctx.fillRect(0,0,w,h);
+   ctx.fillStyle='#070708';ctx.fillRect(0,0,w,h);
    glow(ctx,w*.7,h*.45,w*.52,[51,66,133],.18);
    const rng=random(33);
    for(let i=0;i<w*h/365;i++){
@@ -848,7 +848,7 @@ const Art=(()=>{
      ctx.restore();
      ctx.strokeStyle='#fff9';ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.stroke();
      ctx.rotate(off);ctx.setLineDash([]);
-     ctx.strokeStyle='#74ead0';ctx.lineWidth=1.7;
+     ctx.strokeStyle='#ffb580';ctx.lineWidth=1.7;
      ctx.beginPath();ctx.ellipse(0,0,r*(1+s.stretch/20),r*(1+s.compression/20),0,0,tau);ctx.stroke();
      ctx.restore();
    }else if(view==='orbit'){
@@ -911,7 +911,7 @@ function forecasts(info,p){
  $('visibility').innerHTML='<div class="line"><h2>Visibilidad de la acreción</h2><button class="link" id="observe">Ajustar límites</button></div>'+
  '<div class="line durationHead"><b>'+timeSpan(w.total)+' de '+timeSpan(span)+'</b><strong>'+fmt(fraction,1)+' %</strong></div>'+
  '<div class="track"><div class="source">'+mark(src)+'</div><div class="excess">'+mark(w)+'</div><span id="now"></span></div>'+
- '<div class="line foot"><span>0 d</span><span>Gris · fuente &nbsp; / &nbsp; Verde · exceso visible</span><span>'+fmt(span,1)+' d</span></div>'+
+ '<div class="line foot"><span>0 d</span><span>Gris · fuente &nbsp; / &nbsp; Naranja · exceso visible</span><span>'+fmt(span,1)+' d</span></div>'+
  '<div class="rules">g ≤ '+fmt(p.limit,1)+' mag &nbsp; · &nbsp; Δg ≥ '+fmt(p.contrast,3)+' mag &nbsp; · &nbsp; <span id="instant"></span></div>';
  $('observe').onclick=()=>{group='time';controls();schedule();document.querySelector('.controls').scrollIntoView({block:'nearest'})};
  const last=w.windows.at(-1);
@@ -977,7 +977,7 @@ function cyclePanel(m){
    const points=data.map(v=>[+(1000*v.t/span).toFixed(2),+(20+34*(v[k]-.5*(a+b))/size).toFixed(2)].join(',')).join(' ');
    return '<div class="trend" style="--ink:'+ink+'"><span>'+label+'</span><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+points+'"/></svg><b>'+(width<.001?'&lt; 0,001':fmt(width,3))+' mag</b></div>';
  }
- $('spark').innerHTML=row('meanG','Brillo g',c.g,'#74ead0')+row('meanColor','Color g − r',c.color,'#ffb77e')+
+ $('spark').innerHTML=row('meanG','Brillo g',c.g,'#ffb580')+row('meanColor','Color g − r',c.color,'#d3b8ff')+
  '<div class="place"><div id="late"></div><i id="clockMark"></i></div>';
  $('cycleNote').textContent='Vista fija · 0 a '+fmt(span,1)+' d. Recorridos en la mitad sombreada. Órbita de '+fmt(m.info.period,3)+' d.';
  $('spark').onpointerdown=e=>{
@@ -1179,7 +1179,7 @@ function chart(s,sp){
    size:[['Estrella + disco',v=>v.extent],['Estrella',v=>v.starWidth]],
    sed:[['Sistema',v=>v.total*1e29],['Estrella',v=>v.star*1e29]]
  }[plot];
- const colors=['#71ead2','#ffba7c','#b3befd'];
+ const colors=['#ffb580','#d3b8ff','#e9ebe9'];
  $('chartTitle').textContent=sed?'Espectro':'Evolución';
  $('legend').innerHTML=series.map(([name],j)=>'<span style="--s:'+colors[j]+'">'+name+'</span>').join('')+labels[plot][0];
  $('chartNote').textContent=labels[plot][1];
@@ -1194,8 +1194,8 @@ function chart(s,sp){
  ctx.font='12px Segoe UI';ctx.textBaseline='middle';ctx.textAlign='right';
  for(let j=0;j<=4;j++){
    const v=a+(b-a)*j/4;
-   ctx.strokeStyle='#253349';ctx.beginPath();ctx.moveTo(left,Y(v));ctx.lineTo(right,Y(v));ctx.stroke();
-   ctx.fillStyle='#a4b4cb';ctx.fillText((Math.abs(v)>9999||b-a<.01)?sci(v,1):fmt(v,b-a>50?0:b-a<.1?3:2),left-7,Y(v));
+   ctx.strokeStyle='#393838';ctx.beginPath();ctx.moveTo(left,Y(v));ctx.lineTo(right,Y(v));ctx.stroke();
+   ctx.fillStyle='#b9b8ba';ctx.fillText((Math.abs(v)>9999||b-a<.01)?sci(v,1):fmt(v,b-a>50?0:b-a<.1?3:2),left-7,Y(v));
  }
  ctx.textAlign='center';
  const steps=w<430?4:6;
@@ -1211,7 +1211,7 @@ function chart(s,sp){
    ctx.stroke();ctx.setLineDash([]);
  }
  if(!sed){
-   ctx.strokeStyle='#a6bcd4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(t),top);ctx.lineTo(X(t),bottom);ctx.stroke();
+   ctx.strokeStyle='#bfbab7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(t),top);ctx.lineTo(X(t),bottom);ctx.stroke();
    series.forEach(([,f],j)=>{ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(X(t),Y(f(s)),4,0,Math.PI*2);ctx.fill()});
  }
  $('curve').style.cursor=sed?'default':'crosshair';
@@ -1253,7 +1253,7 @@ function values(m,s,sp){
  };
 }
 function show(m,s,sp){
- $('captions').innerHTML=mode==='tide'?'<div class="center"><strong>Corte ecuatorial · '+$('law').selectedOptions[0].textContent+'</strong><small>Blanco: esfera inicial · Verde: deformación ×5</small></div>':mode==='scene'?'<div><strong>Estrella</strong><small>'+fmt(s.R,3)+' R☉ · '+fmt(s.baseT,0)+' K de base</small></div><div><strong>Agujero negro'+(s.diskL?' y disco':'')+'</strong><small>'+fmt(p.M,p.target?2:1)+' M☉ · Esquema sin escala</small></div>':
+ $('captions').innerHTML=mode==='tide'?'<div class="center"><strong>Corte ecuatorial · '+$('law').selectedOptions[0].textContent+'</strong><small>Blanco: esfera inicial · Naranja · deformación ×5</small></div>':mode==='scene'?'<div><strong>Estrella</strong><small>'+fmt(s.R,3)+' R☉ · '+fmt(s.baseT,0)+' K de base</small></div><div><strong>Agujero negro'+(s.diskL?' y disco':'')+'</strong><small>'+fmt(p.M,p.target?2:1)+' M☉ · Esquema sin escala</small></div>':
  '<div class="center"><strong>'+(mode==='point'?'Fuente sin resolver':'Proyección orbital · '+fmt(s.extent,2)+' µas')+'</strong><small>'+(mode==='point'?'Color ilustrativo · Brillo comprimido':'Radios externos a escala · Centro ampliado')+'</small></div>';
  const items=mode==='tide'?[
  ['Eje largo',fmt(s.stretch,3),'%','Frente al radio aislado'],
@@ -1378,7 +1378,12 @@ $('json').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
    if(file.size>32000)throw Error();
-   const v=JSON.parse(await file.text());
+   applyScenario(JSON.parse(await file.text()));
+   $('preset').selectedOptions[0].textContent+=' · JSON';schedule(true);
+ }catch{status('Archivo no válido. Se conserva el escenario actual.')}
+ finally{e.target.value=''}
+};
+function applyScenario(v){
    if(['0.5','0.6','0.7'].includes(v.version)){
      if(!v.p||typeof v.p!=='object'||Array.isArray(v.p))throw Error();
      const added={};
@@ -1394,10 +1399,7 @@ $('json').onchange=async e=>{
    }
    if(!Number.isFinite(v.t)||v.t<0||v.t>v.p.duration||Model.create(v.p).invalid)throw Error();
    $('preset').value=v.preset;loadPreset();p=v.p;t=v.t;controls();
-   $('preset').selectedOptions[0].textContent+=' · JSON';schedule(true);
- }catch{status('El archivo no contiene una configuración válida del simulador BH Research 2.0. Se mantiene el caso actual.')}
- finally{e.target.value=''}
-};
+}
 $('export').onclick=()=>{
  const columns={day:'t',g_fixed_view_AB:'meanG',color_fixed_view:'meanColor',T_L1_K:'nozzle',Hp_km:'scaleKm',delta_H_km:'expansion',gap_in_Hp:'heights',L1_transmission:'transmission',supply_ratio:'boost',phase:'phase',g_no_acc_AB:'g0',r_no_acc_AB:'r0mag',no_acc_g_r:'color0',delta_g:'delta',detectable:'detectable',lost_kg_s:'lost',feed_kg_s:'feed',donated_kg:'donated',escaped_kg:'escaped',supplied_kg:'supplied',disk_kg:'disk',g_AB:'g',r_AB:'r',g_r:'color',star_g_AB:'gs',star_r_AB:'rs',star_g_r:'cs',star_g_fraction:'share',disk_g_fraction:'diskShare',jet_g_fraction:'jetShare',corona_g_fraction:'corShare',Tday_K:'hot',Tbase_K:'baseT',Rstar_Rsun:'R',diameter_uas:'starWidth',extent_uas:'extent',separation_uas:'gap',Lstar_heated_Lsun:'starSolar',Ltotal_Lsun:'solar',Lacc_W:'L',Lheat_W:'heat',inflow_kg_s:'inflow',consumed_kg:'mass',rv_kms:'rv',echo_s:'echo',fill:'fill',geometric_flux_pct:'tide',sep_Rsun:'distance',epsilon:'eps',axis_a_Rsun:'ra',axis_b_Rsun:'rb',polar_Rsun:'rz',toward_BH_Rsun:'depth',vol_delta_pct:'radial',axis_delta_pct:'stretch',area_ratio:'area',projected_ratio:'projected'};
  if(p.target)Object.assign(columns,{phase_inferior:'orbitalPhase',B_Vega:'B',V_Vega:'V',B_donor:'B0',V_donor:'V0'});
@@ -1436,3 +1438,25 @@ $('analyze').onclick=()=>{
 for(const b of document.querySelectorAll('[data-candidate]'))b.onclick=()=>{
  $('targets').close();$('preset').value=b.dataset.candidate;loadPreset();
 };
+
+/* Per-tab, per-tool. Validate saved input through the same checks as a JSON file. */
+(()=>{
+ const key='BH20:scenario:'+location.pathname;
+ const validOption=(attribute,value)=>Array.from(document.querySelectorAll('[data-'+attribute+']')).some(b=>b.dataset[attribute]===value);
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(key));
+  if(saved){
+   applyScenario(saved);
+   if(validOption('group',saved.group))group=saved.group;
+   if(validOption('view',saved.mode))choose(saved.mode);
+   if(validOption('plot',saved.plot))graph(saved.plot);
+   controls();schedule(true);
+  }
+ }catch{}
+ window.addEventListener('pagehide',()=>{
+  try{
+   if(model?.invalid||needsModel)return;
+   sessionStorage.setItem(key,JSON.stringify({version:'2.0',module:'sistema',preset:$('preset').value,p,t,group,mode,plot}));
+  }catch{}
+ });
+})();

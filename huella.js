@@ -73,13 +73,13 @@ function start(){
   const project=([x,y,z])=>[w/2+size*((x-.5)*C-(z-.5)*S),h/2+size*((y-.5)*.66+((z-.5)*C+(x-.5)*S)*.25)];
   const pix=v=>project(v.map((x,j)=>(x-ext[j][0])/ext[j][2]));
   function path(list,color,width){c.strokeStyle=color;c.lineWidth=width;c.beginPath();for(const p of list)c.lineTo(...p);c.stroke()}
-  for(let i=0;i<=6;i++){const f=i/6;for(const ends of [[[0,1,f],[1,1,f]],[[f,1,0],[f,1,1]],[[0,f,1],[1,f,1]]])path(ends.map(project),'#31475b',1)}
-  c.font='12px system-ui';c.fillStyle='#c5dded';
+  for(let i=0;i<=6;i++){const f=i/6;for(const ends of [[[0,1,f],[1,1,f]],[[f,1,0],[f,1,1]],[[0,f,1],[1,f,1]]])path(ends.map(project),'#423d39',1)}
+  c.font='12px system-ui';c.fillStyle='#ded7cd';
   for(const [v,s] of [[[1,1,0],mode==='both'?'Tiempo':'Días'],[[0,0,0],'↑ Brillo g'],[[0,1,1],'g − r']]){
    const [x,y]=project(v);c.fillText(s,Math.min(w-64,Math.max(5,x-20)),Math.max(16,Math.min(h-6,y+(v[1]?16:-8))));
   }
   const i=lower(model,range[0][0]+range[0][2]*$('time').value/1000),row=model[i];
-  path(points.map(pix),'#61dcc7',2);
+  path(points.map(pix),'#ffb580',2);
   function dot(p,r,color){c.beginPath();c.arc(...pix(p),r,0,2*Math.PI);c.fillStyle=color;c.fill()}
   visible.forEach(v=>dot(v,3,'#ffa4c6'));dot(data[i],6,'#ffcb82');
   $('now').textContent='Día '+fmt(row[0]);
