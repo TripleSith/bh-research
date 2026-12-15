@@ -21,71 +21,61 @@ window.BHHome=(menu,icon)=>{
  area.innerHTML=tools.map((m,i)=>m.lab?'<a data-lab href="'+m.path+'" data-key="'+m.group+'"><div><small>'+m.group+'</small>'+icon('next')+'</div><h3>'+m.title+'</h3><p>'+m.summary+'</p></a>':'<a href="'+m.path+'" data-key="'+m.group+'"><div><svg class="bh-glyph" aria-hidden="true" viewBox="0 0 86 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+signs[m.id]+'</svg>'+icon('next')+'</div><h3>'+m.title+'</h3><p>'+m.summary+'</p></a>').join('');
  for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>filter(b.dataset.filter);
  filter('all');
- // Artistic diagram. Project circular streamlines and two lensed arcs in a tilted frame.
- const canvas=$('bh-sky'),ctx=canvas.getContext('2d'),still=document.createElement('canvas'),c=still.getContext('2d');
- still.width=canvas.width=1440;still.height=canvas.height=780;
- let seed=8317;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const pi=Math.PI,full=2*pi;
- c.fillStyle='#0b0b0c';c.fillRect(0,0,1440,780);
- function dot(x,y,r,tone){c.fillStyle=tone;c.beginPath();c.arc(x,y,r,0,full);c.fill()}
- for(let i=0;i<1850;i++)dot(1440*rand(),780*rand(),.3+rand()**6*1.6,'rgba(249,234,226,'+(.08+.7*rand())+')');
- c.translate(808,383);c.rotate(-.21);
- function haze(rx,ry,color,power){
-  c.save();c.scale(rx,ry);
-  const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba('+color+','+power+')');g.addColorStop(1,'rgba('+color+',0)');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+ // This film is an illustration. It neither reads nor changes simulation state.
+ const video=$('bh-sky'),pause=$('bh-stop'),label=$('bh-identify'),parts=$('bh-labels');
+ label.onclick=()=>{
+  parts.hidden=!parts.hidden;
+  label.setAttribute('aria-pressed',String(!parts.hidden));
+  label.querySelector('b').textContent=parts.hidden?'Ver partes':'Ocultar partes';
+ };
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const small=matchMedia('(max-width: 760px)');
+ const saveData=Boolean(navigator.connection?.saveData);
+ let wantsPlay=!reduced.matches&&!saveData,visible=false,request=0;
+ function sync(){
+  pause.dataset.paused=String(video.paused);
+  pause.title=video.paused?'Reproducir animación':'Pausar animación';
+  pause.setAttribute('aria-label',pause.title);
  }
- c.globalCompositeOperation='lighter';haze(650,520,'147,71,32',.32);haze(835,110,'255,128,62',.5);
- for(const [r,h,alpha] of [[614,260,.18],[681,301,.09],[510,195,.24]]){
-  c.strokeStyle='rgba(231,204,170,'+alpha+')';c.lineWidth=1.1;c.beginPath();c.ellipse(0,0,r,h,0,0,full);c.stroke()
- }
- // Layered texture and hot inner edge. The disc passes in front of the shadow.
- const rad=162;
- function layers(bottom){
-  for(let i=0;i<480;i++){
-   const u=rand()**2,r=rad+6+u*251,alpha=(1-u)**3;
-   const y=(bottom?1:-1)*Math.abs(r),g=c.createLinearGradient(-r,0,r,0);
-   for(const [q,p] of [[0,.03],[.38,1],[.66,.62],[1,.05]])g.addColorStop(q,'rgba(255,'+(125+115*(1-u)**6)+','+(55+161*(1-u)**10)+','+p*alpha*rand()*(bottom?.12:.24)+')');
-   c.beginPath();c.ellipse(0,0,r,rad+6+(r-rad-6)*(bottom?.34:.55),0,bottom?0:pi,bottom?pi:full);
-   c.lineWidth=rand()*3+.8;c.strokeStyle=g;c.stroke()
+ video.addEventListener('playing',sync);
+ video.addEventListener('pause',sync);
+ video.addEventListener('play',sync);
+ function playFilm(){
+  const id=++request;
+  if(!video.hasAttribute('src')){
+   video.muted=true;
+   video.src=(small.matches||saveData)?'acrecion-movil.mp4':'acrecion.mp4';
   }
+  video.play().then(sync,()=>{
+   if(request===id){wantsPlay=false;sync()}
+  });
  }
- layers(false);layers(true);haze(367,340,'255,135,70',.62);
- c.globalCompositeOperation='source-over';dot(0,0,rad+4,'#030303');
- c.beginPath();c.arc(0,0,rad+4,0,full);c.strokeStyle='#ffebd6';c.lineWidth=2.8;c.shadowColor='#ffb277';c.shadowBlur=19;c.stroke();c.shadowBlur=0;
- c.globalCompositeOperation='lighter';
- for(let i=0;i<870;i++){
-  const u=rand(),ry=19+u*u*160,rx=200+u*u*720;
-  const g=c.createLinearGradient(-rx,0,rx,0);
-  for(const [q,p] of [[0,.01],[.20,1],[.35,1],[.5,.65],[.82,.33],[1,.01]])g.addColorStop(q,'rgba(255,'+(123+115*(1-u)**3)+','+(47+167*(1-u)**4)+','+p*(1-u)**1.45*(.08+rand()*.17)+')');
-  c.strokeStyle=g;c.lineWidth=.5+rand()*2.5;c.beginPath();c.ellipse(0,-19+rand()*5,rx,ry,0,-.1,pi+.1);c.stroke()
+ function updateFilm(){
+  if(!wantsPlay||document.hidden||!visible){++request;video.pause()}
+  else if(video.paused)playFilm();
+  sync();
  }
- haze(830,24,'255,164,103',.44);
- for(let i=0;i<49000;i++){
-  let a=rand()*pi,u=rand()**1.45;
-  const x=(215+u*602)*Math.cos(a),y=(18+u*173)*Math.sin(a)-17+(rand()+rand()-1)*24;
-  dot(x,y,rand()*1.5,'rgba(255,198,141,'+rand()*.32*(1-u)+')')
- }
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'),pause=$('bh-stop');
- let running=!reduce.matches,frame=0,last=-100,active=true;
- const particles=Array.from({length:230},()=>[rand(),rand()*pi,rand()]);
- function draw(t){
-  if(t-last<36&&running){frame=requestAnimationFrame(draw);return}
-  last=t;ctx.drawImage(still,0,0);ctx.save();ctx.translate(808,383);ctx.rotate(-.21);
-  ctx.globalCompositeOperation='lighter';
-  for(const [u,a,b] of particles){
-   let phase=(a+t*.00024/(.34+u)**1.5)%pi;
-   ctx.strokeStyle='rgba(255,226,184,'+(.27*b*Math.sin(phase))+')';ctx.lineWidth=.7+b*1.8;
-   ctx.beginPath();ctx.ellipse(0,-17,(210+u*640),20+u*156,0,phase,phase+.025+.1*b);ctx.stroke()
-  }
-  ctx.restore();if(running&&active)frame=requestAnimationFrame(draw)
- }
- function refresh(){
-  cancelAnimationFrame(frame);pause.setAttribute('aria-label',running?'Pausar animación':'Animar disco');
-  pause.textContent=running?'Ⅱ':'▶';pause.title=pause.getAttribute('aria-label');
-  if(active&&running)frame=requestAnimationFrame(draw);
- }
- ctx.drawImage(still,0,0);pause.onclick=()=>{running=!running;refresh()};
- reduce.onchange=()=>{running=!reduce.matches;refresh()};
- new IntersectionObserver(([e])=>{active=e.isIntersecting;refresh()}).observe(canvas);
- refresh();
+ video.addEventListener('error',()=>{
+  ++request;
+  video.pause();
+  pause.hidden=true;
+  video.removeAttribute('src');
+  video.load();
+ },{once:true});
+ pause.onclick=()=>{
+  wantsPlay=video.paused;
+  if(wantsPlay)playFilm();
+  else{++request;video.pause()}
+  sync();
+ };
+ reduced.addEventListener('change',()=>{wantsPlay=!reduced.matches&&!saveData;updateFilm()});
+ document.addEventListener('visibilitychange',updateFilm);
+ window.addEventListener('pageshow',updateFilm);
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   updateFilm();
+  }).observe(video.closest('figure'));
+ }else visible=true;
+ updateFilm();
 };

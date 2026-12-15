@@ -1,9 +1,26 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="portal.js?v=20c" defer></script><script src="buscar.js?v=20c" defer></script><script src="barra.js?v=20c" data-root="" data-id="index" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio · BH Research 2.0</title><link rel="stylesheet" href="portada.css?v=20c"><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20c"></head>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="portal.js?v=20c" defer></script><script src="buscar.js?v=20d" defer></script><script src="barra.js?v=20c" data-root="" data-id="index" defer></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · BH Research 2.0</title><link rel="stylesheet" href="portada.css?v=20c"><script>try{if(localStorage.getItem("bh:nav")==="mini")document.documentElement.classList.add("compact")}catch{}</script><link rel="stylesheet" href="ajustes.css?v=20d"></head>
 <body data-page="index"><main id="bh-main" tabindex="-1">
  <div class="bh-hero">
-  <figure><canvas id="bh-sky" role="img" aria-label="Ilustración de un disco de acreción alrededor de la sombra de un agujero negro"></canvas>
-   <figcaption><span>Fig. 01 &nbsp; / &nbsp; Disco de acreción</span><button id="bh-stop" aria-label="Pausar animación">Ⅱ</button></figcaption>
+  <figure class="bh-binary">
+   <div class="bh-film">
+    <video id="bh-sky" width="1440" height="720" muted playsinline loop preload="none" poster="acrecion.webp" aria-label="Una estrella azulada cede gas al disco luminoso que rodea un agujero negro de masa estelar. La gravedad curva la luz del lado lejano del disco."></video>
+    <div id="bh-labels" hidden>
+     <svg viewBox="0 0 1000 500" aria-hidden="true" fill="none">
+      <path d="M169 91 V106 L235 171 M335 412 V381 L402 259 M826 91 V107 L732 205 M839 352 V320 L805 269"/>
+      <circle cx="235" cy="171" r="4"/><circle cx="402" cy="259" r="4"/><circle cx="732" cy="205" r="4"/><circle cx="805" cy="269" r="4"/>
+     </svg>
+     <span style="left:16.9%;top:16%">Estrella donante</span>
+     <span style="left:33.5%;top:85%">Flujo de gas</span>
+     <span style="left:82.6%;top:16%">Agujero negro</span>
+     <span style="left:83.9%;top:73%">Disco de acreción</span>
+    </div>
+   </div>
+   <figcaption>
+    <span>Ilustración sin escala</span>
+    <button id="bh-identify" aria-controls="bh-labels" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="5" cy="14" r="2.4"/><path d="m7 12 6-7h6"/></svg> <b>Ver partes</b></button>
+    <button id="bh-stop" aria-controls="bh-sky" aria-label="Pausar animación"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="bh-halt" d="M4 2h3v12H4zM10 2h3v12h-3z"/><path class="bh-play" d="M4 2 14 8 4 14z"/></svg></button>
+   </figcaption>
   </figure>
   <div class="bh-intro"><small>Laboratorio de astrofísica</small>
    <h1>Binarias compactas</h1>
