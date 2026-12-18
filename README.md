@@ -2,6 +2,8 @@
 
 [**Try the app**](https://triplesith.github.io/bh-research/) · [**Video introductorio · 2:47**](https://triplesith.github.io/bh-research/video/) · [**Guía en español**](https://triplesith.github.io/bh-research/guia.html)
 
+[**DOI 10.5281/zenodo.25215979**](https://doi.org/10.5281/zenodo.25215979) · [**Informe científico / Technical report**](https://zenodo.org/records/25215979) · [BibTeX](BH-Research.bib)
+
 Use **Ctrl + K** to search tools, **F1** for contextual help and the sidebar to switch between simulations and analysis.
 
 ## English
@@ -21,6 +23,16 @@ El menú lateral agrupa las herramientas de simulación y análisis. Buscá por 
 [Simulador](https://triplesith.github.io/bh-research/transferencia.html) · [Comparador](https://triplesith.github.io/bh-research/huella.html) · [Atlas](https://triplesith.github.io/bh-research/atlas.html) · [Observatorio](https://triplesith.github.io/bh-research/observatorio.html)
 
 Mezcla, mareas y transferencia comparten motor, escenarios y formato de parámetros. La binaria sin resolver, la fotosfera de viento y el observatorio tienen supuestos físicos propios. Consultá el botón Ayuda y la guía para interpretar cada resultado. Los umbrales y las diferencias entre curvas son exploratorios. Guardá el commit, el escenario JSON y la curva CSV para repetir el ensayo.
+
+## Citation / Cómo citar
+
+Giménez, D. (2026). *¿Cuándo puede una binaria compacta parecer una sola estrella? De la semejanza fotométrica a la identificación física del emisor* (v0.2.1). Zenodo. [10.5281/zenodo.25215979](https://doi.org/10.5281/zenodo.25215979).
+
+The DOI identifies the exploratory technical report, which covers research through series 1.23 and has not been peer reviewed. For BH Research 2.0, also record the Git commit, scenario and parameters. Cite the original observational sources separately.
+
+El DOI identifica el informe técnico exploratorio, sin revisión por pares, que cubre los ensayos hasta la serie 1.23. Al usar BH Research 2.0 indicá también el commit, el escenario y los parámetros. Citá por separado las [fuentes observacionales](https://triplesith.github.io/bh-research/biblioteca.html). El parecido fotométrico por sí solo no permite identificar un agujero negro.
+
+[Zenodo · PDF y suplemento](https://zenodo.org/records/25215979) · [CITATION.cff](CITATION.cff) · [BibTeX](BH-Research.bib)
 
 ## CSV
 

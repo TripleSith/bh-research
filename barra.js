@@ -30,7 +30,7 @@ const left=menu.map((m,i)=>(m.group!==menu[i-1]?.group&&m.group?'<div class="bh-
 const header=document.createElement('bh-shell');
 header.innerHTML='<a class="bh-skip" href="#bh-main">Ir al contenido</a><div class="bh-rail" id="bh-rail" role="navigation" aria-label="Secciones">'+
  '<div class="bh-logo"><a href="'+base+'index.html" aria-label="BH Research · Inicio">'+mark+'<strong>BH Research</strong><sup>2.0</sup></a><button id="bh-x" aria-label="Cerrar menú">'+svg('close')+'</button></div>'+
- '<div class="bh-nav">'+left+'</div><div class="bh-base"><a href="https://github.com/TripleSith/bh-research" target="_blank" rel="noopener">'+svg('code')+'<span>Código en GitHub</span>'+svg('external')+'</a></div></div>'+
+ '<div class="bh-nav">'+left+'</div><div class="bh-base"><a href="https://zenodo.org/records/25215979" target="_blank" rel="noopener" title="Informe en Zenodo · DOI 10.5281/zenodo.25215979" aria-label="Informe en Zenodo, DOI 10.5281/zenodo.25215979">'+svg('guia')+'<span>Informe en Zenodo</span>'+svg('external')+'</a><a href="https://github.com/TripleSith/bh-research" target="_blank" rel="noopener">'+svg('code')+'<span>Código en GitHub</span>'+svg('external')+'</a></div></div>'+
  '<div id="bh-shade" hidden></div><div class="bh-top">'+
  '<button id="bh-toggle" aria-controls="bh-rail" title="Menú de navegación">'+svg('menu')+svg('bars')+'</button>'+
  '<div class="bh-crumb"><a href="'+base+'index.html">'+(current.group||'BH Research')+'</a><i>/</i><strong>'+current.title+'</strong></div>'+

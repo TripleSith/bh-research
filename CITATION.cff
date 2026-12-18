@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the technical report and record the software revision used.
+type: software
+title: BH Research — Black Hole Evolutionary Fingerprint
+authors:
+- family-names: Giménez
+  given-names: Dario
+version: '2.0'
+license: MIT
+url: https://triplesith.github.io/bh-research/
+repository-code: https://github.com/TripleSith/bh-research
+preferred-citation:
+  type: report
+  title: ¿Cuándo puede una binaria compacta parecer una sola estrella? De la semejanza fotométrica a la identificación física del emisor
+  authors:
+  - family-names: Giménez
+    given-names: Dario
+  year: 2026
+  version: 0.2.1
+  doi: 10.5281/zenodo.25215979
+  url: https://zenodo.org/records/25215979
+  institution:
+    name: Zenodo
