@@ -1,6 +1,6 @@
 # BH Research 2.0 — Black Hole Evolutionary Fingerprint
 
-[**Try the app**](https://triplesith.github.io/bh-research/) · [**Guía en español**](https://triplesith.github.io/bh-research/guia.html)
+[**Try the app**](https://triplesith.github.io/bh-research/) · [**Video introductorio · 2:47**](https://triplesith.github.io/bh-research/video/) · [**Guía en español**](https://triplesith.github.io/bh-research/guia.html)
 
 Use **Ctrl + K** to search tools, **F1** for contextual help and the sidebar to switch between simulations and analysis.
 
